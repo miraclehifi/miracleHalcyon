@@ -217,7 +217,7 @@
 | 2 | 边界条件 | 出错时汇总被隐藏 | 先加单测：第 1 页新增 2、失败 1，第 2 页 502 → Alert、汇总"已停止：新增 2、更新 0、失败 1、封面失败 0"、失败条目、主按钮"同步新标记"同时出现。实现上，汇总的显示条件改为"无错误，或已有新增 / 更新 / 失败"；出错时汇总前缀用"已停止："，不显示完成图标；出错后主按钮回到"同步新标记" | `douban-import-dialog.test.tsx` 10 / 10 |
 | 3 | 代码质量 | 阶段切换后焦点掉到 body，Esc 失效 | 先加单测：全量导入完成后焦点仍在对话框内，按 Esc 触发 `onClose`。实现上，对话框容器设 `tabIndex={-1}`；`phase` 变化时，若焦点不在对话框内就拉回对话框 | 同上 |
 
-修复后回归：`npm run lint` 0 problems；`npm run check` 0 errors；`npm test` 179 个文件 907 / 907；`npm run test:build` 19 / 19（修复前跑，修复不涉及读者构建）；`npm run test:e2e`（chromium + webkit）结果见 verify。
+修复后回归：`npm run lint` 0 problems；`npm run check` 0 errors；`npm test` 179 个文件 907 / 907；`npm run test:build` 19 / 19（修复前跑，修复不涉及读者构建）；`npm run test:e2e`：chromium 全部通过；webkit 在全量负载下大面积超时，单独重跑后只剩 `admin-media-import` 两个用例稳定失败。原因是 MUST-FIX 3 的 `dialog.focus()` 在 WebKit 里会滚动可滚动的对话框，之后元素一直不稳定（改动前的版本通过）。已改为 `focus({ preventScroll: true })`（e126278），`admin-media-import` chromium + webkit 12 / 12。
 
 ## 结论
 
