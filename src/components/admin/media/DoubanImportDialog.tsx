@@ -110,7 +110,7 @@ export function DoubanImportDialog({ open, onClose, onFinished }: DoubanImportDi
   // 开始 / 结束时触发按钮被替换卸载，焦点会掉到 body（Esc 与 Tab 陷阱都失效）：拉回对话框
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (open && dialog && !dialog.contains(document.activeElement)) dialog.focus();
+    if (open && dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
   }, [open, phase]);
 
   const categories = sync.uid === uid ? sync.categories : [];
