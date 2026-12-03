@@ -8,6 +8,7 @@ import remarkRehype, { type Options as RemarkRehypeOptions } from "remark-rehype
 import { unified } from "unified";
 import { expressiveCodeOptions, rehypeLanguageWhitelist } from "./ec-config";
 import { rehypeImageFigures, type ImageRef } from "./plugins/image-figures";
+import { rehypeMusicCards } from "./plugins/music-card";
 import { rehypeQuoteAttribution } from "./plugins/quote-attribution";
 import { rehypeSourceLinesApply, rehypeSourceLinesMark } from "./plugins/source-lines";
 import { rehypeUploadPlaceholders } from "./plugins/upload-placeholder";
@@ -44,6 +45,7 @@ const processor = unified()
   .use(rehypeSanitize, sanitizeSchema)
   .use(rehypeAfterSanitize)
   .use(rehypeQuoteAttribution)
+  .use(rehypeMusicCards)
   .use(rehypeUploadPlaceholders)
   .use(rehypeImageFigures)
   .use(rehypeSourceLinesMark)

@@ -6,6 +6,8 @@ import { parseAfilmoryPaste } from "../../../lib/afilmory/paste";
 import { applyEdit, applyFormat, type FormatCommand } from "../../../lib/editor/format-commands";
 import { isMacPlatform, matchShortcut } from "../../../lib/editor/shortcuts";
 import { offsetFromPoint } from "../../../lib/editor/textarea-mirror";
+import { fetchSpotifyTrack } from "../../../lib/spotify/client";
+import { insertMusicPlaceholder, musicMarkdown, parseSpotifyTrackPaste, replaceMusicPlaceholder, trackUrl } from "../../../lib/spotify/paste";
 import { readLivePref, writeLivePref } from "../../../lib/upload/live-pref";
 import { useImageUploads, type UploadView } from "../../../lib/upload/use-image-uploads";
 import { Popover } from "../../ui/Popover";
@@ -103,8 +105,22 @@ export function MarkdownEditor({ title, body, titleInvalid, bodyInvalid, onTitle
     applyEdit(element, applyFormat(element.value, [element.selectionStart, element.selectionEnd], command));
   };
 
+  // Spotify 歌曲（US-14，ADR-012）：单独成段插入占位，取到信息后换成歌曲卡片写法；失败换成歌曲页地址并提示，
+  // 401 走会话过期（占位不改）。等待期间占位被删改时不写入
+  const insertSpotifyTrack = async (element: HTMLTextAreaElement, id: string) => {
+    applyEdit(element, insertMusicPlaceholder(element.value, element.selectionStart, id));
+    const result = await fetchSpotifyTrack(id);
+    if (!result.ok && result.status === 401) {
+      onSessionExpired?.();
+      return;
+    }
+    const edit = replaceMusicPlaceholder(element.value, id, result.ok ? musicMarkdown(result.info) : `<${trackUrl(id)}>`);
+    if (edit) applyEdit(element, edit, { preserveSelection: true });
+    if (!result.ok) showUploadError(result.message);
+  };
+
   // 粘贴图片（US-05）：剪贴板里有文件时按图片上传（不支持的类型给出提示）；整段文本是 Afilmory 分享代码 / 照片页链接时
-  // 插入外链照片（US-13），按标签分享的代码只提示；否则照常粘贴文字
+  // 插入外链照片（US-13），按标签分享的代码只提示；是 Spotify 歌曲链接时插入歌曲卡片（US-14）；否则照常粘贴文字
   const onBodyPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
     const files = [...(event.clipboardData?.files ?? [])];
     if (files.length > 0) {
@@ -112,11 +128,18 @@ export function MarkdownEditor({ title, body, titleInvalid, bodyInvalid, onTitle
       uploadFiles(files);
       return;
     }
-    const pasted = parseAfilmoryPaste(event.clipboardData?.getData("text/plain") ?? "", site.afilmory?.site);
-    if (!pasted) return;
+    const text = event.clipboardData?.getData("text/plain") ?? "";
+    const pasted = parseAfilmoryPaste(text, site.afilmory?.site);
+    if (pasted) {
+      event.preventDefault();
+      if (pasted.kind === "tag") showUploadError(AFILMORY_TAG_MESSAGE);
+      else insertAfilmoryPhotos(pasted.ids);
+      return;
+    }
+    const trackId = parseSpotifyTrackPaste(text);
+    if (!trackId) return;
     event.preventDefault();
-    if (pasted.kind === "tag") showUploadError(AFILMORY_TAG_MESSAGE);
-    else insertAfilmoryPhotos(pasted.ids);
+    void insertSpotifyTrack(event.currentTarget, trackId);
   };
 
   // 拖入图片（US-05）：只响应带文件的拖动；放到源码区按落点换算插入位置，放在标题等其他位置插在光标处

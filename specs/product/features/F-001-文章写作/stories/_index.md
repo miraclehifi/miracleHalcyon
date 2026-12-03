@@ -40,6 +40,7 @@
 | US-11 | live-photo-upload | implemented | 安卓动态照片（JPEG 内嵌视频）识别为实况照片上传；实况开关默认关闭（2026-10-16 增量） |
 | US-12 | image-layout-marks | implemented | 宽图、组图网格 / 手风琴写法，预览图片菜单（Sprint 3）；菜单实况勾选项（2026-10-16 增量） |
 | US-13 | afilmory-photo-embed | implemented | 粘贴 Afilmory 分享代码 / 照片页链接插入外链照片，读者端缩略图 → 主图、实况按字节范围读取（2026-10-19 增量） |
+| US-14 | spotify-music-card | implemented | 粘贴 Spotify 歌曲链接插入歌曲卡片：封面、歌名、歌手，点击跳到 Spotify（2026-12-03 增量） |
 
 ### post-management
 
@@ -64,6 +65,7 @@ US-01 admin-login（基础：所有后台功能的前提）
        │    └─ US-11 live-photo-upload
        ├─ US-12 image-layout-marks（依赖 US-04 预览）
        │    └─ US-13 afilmory-photo-embed（复用 US-05 占位与进度卡片、US-11 实况播放、US-12 图片菜单）
+       ├─ US-14 spotify-music-card（依赖 US-04 预览）
        ├─ US-06 autosave-draft
        ├─ US-10 format-toolbar
        ├─ US-07 post-list
@@ -92,6 +94,7 @@ US-01 admin-login（基础：所有后台功能的前提）
 | 11 | US-02 | admin-logout | 简单独立 |
 | 12 | US-09 | delete-post | 边缘操作 |
 | 13 | US-13 | afilmory-photo-embed | 2026-10-19 增量，依赖 US-05 / US-11 / US-12 |
+| 14 | US-14 | spotify-music-card | 2026-12-03 增量，依赖 US-04 |
 
 ---
 
@@ -104,3 +107,4 @@ US-01 admin-login（基础：所有后台功能的前提）
 | 2026-10-12 | 1.2 | 新增 US-11 live-photo-upload、US-12 image-layout-marks（design-arch 范围变更，[Backlog](../../../../backlog/article-image-display.md)） | miraclehifi |
 | 2026-10-15 | 1.3 | 去掉苹果相关（HEIC、HEIC + MOV、iPhone 说明、同名配对），只保留安卓动态照片（[drop-apple-live-photo](../../../../backlog/drop-apple-live-photo.md)） | miraclehifi |
 | 2026-10-19 | 1.4 | 新增 US-13 afilmory-photo-embed（[afilmory-photo-embed](../../../../backlog/afilmory-photo-embed.md)） | miraclehifi |
+| 2026-12-03 | 1.5 | 新增 US-14 spotify-music-card（[spotify-music-card](../../../../backlog/spotify-music-card.md)） | miraclehifi |

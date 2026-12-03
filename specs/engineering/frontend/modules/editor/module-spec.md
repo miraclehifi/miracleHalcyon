@@ -40,6 +40,8 @@ function applyEdit(textarea: HTMLTextAreaElement, e: Edit): void;
 
 **粘贴 Afilmory 照片**（US-13，[ADR-010](../../../features/F-001-文章写作/architecture/adr/ADR-010-external-photo-storage.md)）：`MarkdownEditor` 的粘贴处理在剪贴板没有文件时，用 `parseAfilmoryPaste(text, site.afilmory.site)`（`src/lib/afilmory/paste.ts`）判断整段文本：`photos` → `preventDefault`，交给 `useImageUploads.insertAfilmoryPhotos(ids)`（与文件上传共用占位槽位与卡片）；`tag` → `preventDefault` + Toast/Error；null → 照常粘贴。图片菜单的"实况"项：外链照片按 `ImageRef.mp` 判断，不发请求。已实现（Sprint 8 任务 4、5）：`MarkdownEditor.tsx`、`MarkdownPreview.tsx`。
 
+**粘贴 Spotify 歌曲**（US-14，[ADR-012](../../../features/F-001-文章写作/architecture/adr/ADR-012-spotify-music-card.md)）：剪贴板没有文件、也不是 Afilmory 时，整段文本（去首尾空白）是 `https://open.spotify.com/[intl-xx/]track/{22 位}[?…]` → 阻止默认粘贴。纯函数在 `src/lib/spotify/paste.ts`：`parseSpotifyTrackPaste(text): string | null`（返回 id）、`insertMusicPlaceholder(text, cursor, id): Edit`（光标行为空则就地插入，否则在该行之后以空行隔开插入，后面还有内容时再补空行；光标落在占位之后）、`musicMarkdown(info): string`（歌名转义反斜杠与方括号，歌手转义反斜杠与双引号，无歌手不写 title）、`replaceMusicPlaceholder(text, id, markdown): Edit | null`（按占位全文 `[正在获取歌曲信息…](https://open.spotify.com/track/{id})` 找第一处，找不到返回 null、不写入）。接口失败时占位替换为 `<https://open.spotify.com/track/{id}>` 并弹错误提示；401 走会话过期、占位不改。写入都经 `applyEdit`（可撤销，`preserveSelection`）。
+
 markdown 模块在预览模式下把空 URL 且 alt 为"处理中…"/"上传中…"/"上传失败"的图片输出为挂载点（见 markdown module-spec §2.1"上传占位"），`MarkdownPreview` 按槽位序号挂载 `UploadCard`：绑定槽位按任务状态显示，空槽位显示 `interrupted`。
 
 ## 2. 自动保存（`useAutosave`）
@@ -109,3 +111,4 @@ idle ──编辑──▶ dirty ──2s 无输入──▶ saving ──200─
 | 2026-10-15 | — | F-002：设置抽屉封面 `CoverField`；`cover` 进入自动保存与本地暂存 | miraclehifi |
 | 2026-10-16 | 1.4 | 上传占位改为槽位模型（绑定 / 空槽位，支持"上传失败"占位与刷新后的孤立占位）；预览挂载 `UploadCard`；`toggleMark` 支持 `live`；菜单实况项检查（[media-upload-experience](../../../../backlog/media-upload-experience.md)） | miraclehifi |
 | 2026-10-19 | 1.x | 粘贴 Afilmory 照片；外链照片的菜单实况项（[ADR-010](../../../features/F-001-文章写作/architecture/adr/ADR-010-external-photo-storage.md)） | miraclehifi |
+| 2026-12-03 | 1.6 | §1：粘贴 Spotify 歌曲（US-14，[spotify-music-card](../../../../backlog/spotify-music-card.md)） | miraclehifi |

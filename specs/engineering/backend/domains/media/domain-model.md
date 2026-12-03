@@ -216,6 +216,22 @@ function summarize(c: { images: ImageRecord[]; videos: ImageRecord[]; protectedC
 | MEDIA-UT-13 | `fetchAfilmoryPhoto`（fake fetch）：非法 id；上游 500 / 302 / 抛错 / 超时；id 不在清单 | 不调用 fetch；502 类错误；`NotFound`；请求地址与 `redirect: "manual"` 正确 |
 | MEDIA-UT-14 | 路由（Workers 集成，替换 `fetch`） | US-13 TC-US13-13 全部行 |
 
+## 11. Spotify 歌曲信息（F-001 US-14）
+
+> [ADR-012](../../../features/F-001-文章写作/architecture/adr/ADR-012-spotify-music-card.md)。只读外部，不建表、不写 R2。实现：`src/domains/media/spotify.ts`（纯函数 + 可注入 fetch）+ `src/pages/api/admin/spotify/tracks/[id].ts`；夹具 `tests/fixtures/spotify/`。
+
+| 函数 | 说明 |
+|------|------|
+| `parseSpotifyTrackPage(html)` | 读 `<meta>` 的 `property` / `name` 与 `content`（属性顺序不限，HTML 实体解码）；`og:title`、`og:image` 缺一或封面不合法 → null |
+| `parseSpotifyOEmbed(json)` | `title`、`thumbnail_url`（同样校验封面）；artist 为空串；不合法 → null |
+| `fetchSpotifyTrack(id, { fetch, timeoutMs })` | 校验 id（`SpotifyValidationError`）→ 歌曲页 200 且解析成功 → 返回；否则请求 oEmbed：200 且解析成功 → 返回；两者都 404 → `SpotifyNotFoundError`；其余 → `SpotifyUpstreamError` |
+
+| UT-ID | 用例 | 预期 |
+|-------|------|------|
+| MEDIA-UT-15 | `parseSpotifyTrackPage`：夹具（实体、两位歌手、content 在 property 之前）；缺 og:image；封面域名不对 | 字段正确、歌手"、"连接；null；null |
+| MEDIA-UT-16 | `fetchSpotifyTrack`（fake fetch）：非法 id；页面 200；页面 500 → oEmbed 200；两者 404；网络错误 | 不调用 fetch；页面结果；oEmbed 结果（artist 空）；NotFound；Upstream |
+| MEDIA-UT-17 | 路由（Workers 集成，替换 `fetch`）：未登录 401、400、200、404、502 | US-14 TC-US14-05 |
+
 ---
 
 ## 变更历史
@@ -228,3 +244,4 @@ function summarize(c: { images: ImageRecord[]; videos: ImageRecord[]; protectedC
 | 2026-10-16 | 1.4 | F-006：新增 §9 存储清理（`StorageService`）、仓储方法 `listAll` / `removeOrphans` / `deleteMany`；不变量 1 允许清理只移除视频（[ADR-009](../../../features/F-006-媒体存储清理/architecture/adr/ADR-009-orphan-detection-in-d1.md)） | miraclehifi |
 | 2026-10-15 | 1.3 | 去掉苹果相关（HEIC、HEIC + MOV、iPhone 说明、同名配对），只保留安卓动态照片（[drop-apple-live-photo](../../../../backlog/drop-apple-live-photo.md)）：只改职责描述，接口与数据结构不变 | miraclehifi |
 | 2026-10-19 | 1.5 | F-001 US-13：新增 §10 Afilmory 照片信息（纯函数 + 只读接口，无表）、MEDIA-UT-11–14（[ADR-010](../../../features/F-001-文章写作/architecture/adr/ADR-010-external-photo-storage.md)） | miraclehifi |
+| 2026-12-03 | 1.6 | F-001 US-14：新增 §11 Spotify 歌曲信息、MEDIA-UT-15–17（[ADR-012](../../../features/F-001-文章写作/architecture/adr/ADR-012-spotify-music-card.md)） | miraclehifi |

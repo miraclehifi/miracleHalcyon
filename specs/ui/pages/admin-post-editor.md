@@ -65,6 +65,7 @@
 - **工具栏**：二级标题、加粗、斜体、链接、行内代码、列表、任务列表、引用 | 插入图片（选文件）、实况照片（开关）。全部为图标按钮（`IconButton/Ghost`），"插入图片"与格式按钮之间用竖线分隔。按钮在光标处插入/包裹 Markdown 语法；名称、快捷键、提示见下方"工具栏与悬停提示"（US-10）
 - **源码区**：等宽字体，支持粘贴 / 拖入图片（含安卓动态照片，自动识别为实况照片；拖入时整个编辑区显示虚线描边 + "松开以上传图片"）
 - **粘贴 Afilmory 照片**（US-13）：粘贴的文本整体是登记站点的单张 / 多张分享代码或照片页链接时，不插入原文，按图片上传同样插入 `![处理中…]()` 占位（多张每张一行），预览显示 `UploadCard`（"正在获取照片信息…"，没有缩略图，进度按时间趋近）；取到信息后替换为外链引用。失败卡片原因为接口文案（"Afilmory 暂时无法访问" / "Afilmory 中没有这张照片"），重试重新获取、移除删行。按标签分享的代码不插入，弹错误提示；其他文本照常粘贴。实况开关开启且为动态照片时引用带 `live`。已实现（Sprint 8）
+- **粘贴 Spotify 歌曲**（US-14）：粘贴的文本整体是 Spotify 歌曲链接（含 `intl-xx` 段、`?si=` 参数）时，不插入原文：光标所在行为空则就地、否则在该行之后单独成段插入 `[正在获取歌曲信息…](https://open.spotify.com/track/{id})`（预览中是普通链接），取到信息后换成歌曲卡片写法，预览显示 `MusicCard`；失败时换成歌曲页地址 `<…>` 并弹 `Toast/Error`（"Spotify 暂时无法访问" / "Spotify 中没有这首歌" / "网络中断"）。专辑、歌单等其他 Spotify 地址照常粘贴（2026-12-03，[spotify-music-card](../../backlog/spotify-music-card.md)）
 - **上传占位**（US-05、US-11）：源码中先插入 `![处理中…]()`（浏览器端压缩、计算主色；实况开关开启且识别为动态照片时还要切视频、转码），开始上传后变为 `![上传中…]()`，完成后替换为引用；失败时变为 `![上传失败]()`（保留在原位，等作者在预览卡片上重试或移除）。进度与操作都在预览区的 `UploadCard` 上，源码区只有占位文本。"插入图片"的文件选择框接受 png、jpg、webp、gif，可多选（不支持 HEIC 与单独的视频文件，2026-10-15）
 - **底栏**：左"Markdown (GFM) · 支持粘贴/拖入图片 · 图片写法"（"图片写法"为文字按钮，见下方"图片写法说明"）；右字数（`tabular-nums`，不计空白的字符数，千分位）
 - 已实现（Sprint 1）：`src/components/admin/editor/MarkdownEditor.tsx`——标题、源码区、底栏字数；底栏左侧在图片上传接入前只显示"Markdown (GFM)"
@@ -272,3 +273,4 @@
 | 2026-10-15 | 设置抽屉新增"封面"（`CoverField`，F-002 US-06；admin.pen 03 同步） | miraclehifi |
 | 2026-10-16 | 上传体验升级（[media-upload-experience](../../backlog/media-upload-experience.md)）：新增"上传进度卡片"（`UploadCard`，取代占位块，失败改为卡片内重试 / 移除）、工具栏"实况照片开关"（`IconButton/Ghost/Checked`）、单图菜单"实况"项；图片错误提示只保留上传前校验，删除"实况照片错误"；admin.pen 03 / 03b、组件区同步 | miraclehifi |
 | 2026-12-03 | 预览区改为读者文章详情同一张纸：共用纸张框、`ArticleHeader`、`prepareArticleHtml` 与 `.article-content`，页面底色（[preview-match-reader](../../backlog/preview-match-reader.md)） | miraclehifi |
+| 2026-12-03 | 新增"粘贴 Spotify 歌曲"（US-14，[spotify-music-card](../../backlog/spotify-music-card.md)） | miraclehifi |

@@ -2,7 +2,7 @@ feature: F-001
 name: "文章写作"
 status: in_progress
 created: 2026-10-10
-updated: 2026-10-19
+updated: 2026-12-03
 backlog: specs/backlog/article-writing.md
 phases:
   feature_overview: done
@@ -34,6 +34,13 @@ increments:
     sprint: sprint-8
     completed_tasks: [add-afilmory-photo-api, render-external-photos, add-external-photo-loading, add-afilmory-paste, add-external-live-playback, add-lightbox-external-main]   # 6 / 6，2026-10-21（validation/sprint-8-task-results.md）
     current_task: null   # 2026-10-21 已发布（版本 cddbd7ac）；verify 中修复 1 项：行内外链照片用缩略图
+  - backlog: specs/backlog/spotify-music-card.md
+    started: 2026-12-03
+    stories: [US-14]
+    done: [user_stories, behaviors, acceptance_tests, ui_design, architecture, domain_design, task_planning, implementation]   # ui_design：MusicCard（admin.pen 文章图片区 Row 11、05 正文）；architecture：ADR-012；domain_design：media §11、api-contract、markdown / editor module-spec
+    sprint: sprint-12
+    completed_tasks: [add-spotify-track-api, render-music-cards, add-spotify-paste]   # 3 / 3，2026-12-03
+    current_task: null   # 待 code-review / verify / 发布；生产 Worker 访问 Spotify 需上线冒烟确认
 notes: "范围决策：含文章管理列表与删除；仅支持 GFM Markdown（不支持 MDX）；不做版本历史、定时发布、图片库；2026-10-12 新增 US-10 format-toolbar（工具栏格式快捷键 + WarmTooltip 悬停提示，backlog/editor-warm-tooltip.md）"
 approvals:
   requirements: true

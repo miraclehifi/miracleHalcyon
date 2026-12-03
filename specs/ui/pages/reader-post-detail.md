@@ -57,6 +57,7 @@
 | 首字下沉 | 仅当正文第一个元素是 `p` 时，对其首字：2.4 倍字号、左浮动、`font-prose-heading`；首段以图片 / 代码 / 标题开头时不下沉（构建时给该段加 `data-dropcap`） |
 | 引用 | 左侧 2px `line-strong`，内边距左 20；`::before` 装饰大号"“"（`ink-faint`，`aria-hidden`）；最后一段以"— "或"—— "开头且引用不止一段时，该段渲染为 `<footer>` 署名，右对齐、`ink-muted`、不缩进 |
 | 链接 | 正文链接默认同正文色 + 1px `line-strong` 底边，悬停 `accent`；外链 `rel="noopener"` |
+| 歌曲卡片 | 独占一段的 Spotify 歌曲链接（写法见 [ADR-012](../../engineering/features/F-001-文章写作/architecture/adr/ADR-012-spotify-music-card.md)）显示为 `MusicCard`，上下与段落间距相同、不缩进；整卡链接到歌曲页，读屏名称"歌名 - 歌手（Spotify）"；不在页面里播放（US-14） |
 | 标题锚点 | h2 / h3 带 `id`（与目录一致），`scroll-margin-top: 24px` |
 | 代码块 | Expressive Code，亮 / 暗两套主题随 `data-theme` 切换，无需刷新 |
 
@@ -126,3 +127,4 @@
 | 日期 | 变更 | 作者 |
 |------|------|------|
 | 2026-10-15 | 初始版本：05 先行稿补左栏同标签文章、文末 `PostPager`、`> cd ..`、"更新于"；05m 目录改为浮动按钮 + 底部抽屉（05m-b），新增进度细条、文末同标签文章 | miraclehifi |
+| 2026-12-03 | 正文新增"歌曲卡片"（`MusicCard`，[spotify-music-card](../../backlog/spotify-music-card.md)） | miraclehifi |

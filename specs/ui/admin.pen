@@ -841,14 +841,17 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon",
-                                  "id": "Ilflu",
+                                  "id": "FwNNp",
+                                  "type": "ref",
+                                  "ref": "wmuzW",
                                   "name": "Icon",
                                   "width": 16,
                                   "height": 16,
-                                  "icon": "circle-dot-dashed",
-                                  "library": "lucide",
-                                  "fill": "$accent"
+                                  "descendants": {
+                                    "uVMRL": {
+                                      "fill": "$accent"
+                                    }
+                                  }
                                 }
                               ]
                             },
@@ -4730,11 +4733,21 @@
                                   "cornerRadius": 4,
                                   "width": 28,
                                   "height": 28,
-                                  "descendants": {
-                                    "wxuvG": {
-                                      "icon": "circle-dot-dashed"
+                                  "children": [
+                                    {
+                                      "id": "gifIM",
+                                      "type": "ref",
+                                      "ref": "wmuzW",
+                                      "name": "Icon",
+                                      "width": 16,
+                                      "height": 16,
+                                      "descendants": {
+                                        "uVMRL": {
+                                          "fill": "$ink-muted"
+                                        }
+                                      }
                                     }
-                                  }
+                                  ]
                                 }
                               ]
                             },
@@ -4895,13 +4908,21 @@
                                   "width": 44,
                                   "height": 44,
                                   "cornerRadius": "$radius",
-                                  "descendants": {
-                                    "wxuvG": {
-                                      "icon": "circle-dot-dashed",
+                                  "children": [
+                                    {
+                                      "id": "yUEnM",
+                                      "type": "ref",
+                                      "ref": "wmuzW",
+                                      "name": "Icon",
                                       "width": 20,
-                                      "height": 20
+                                      "height": 20,
+                                      "descendants": {
+                                        "uVMRL": {
+                                          "fill": "$ink-muted"
+                                        }
+                                      }
                                     }
-                                  }
+                                  ]
                                 }
                               ]
                             },
@@ -10690,6 +10711,78 @@
               "children": [
                 {
                   "type": "frame",
+                  "id": "SMypK",
+                  "name": "LivePhotoIcon",
+                  "layout": "vertical",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "OJCw2",
+                      "name": "Label",
+                      "fill": "$ink-muted",
+                      "content": "LivePhotoIcon",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qAVj7",
+                      "name": "Variants",
+                      "fill": "$surface",
+                      "cornerRadius": 8,
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "gap": 24,
+                      "padding": 16,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "wmuzW",
+                          "name": "LivePhotoIcon",
+                          "reusable": true,
+                          "width": 24,
+                          "height": 24,
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "uVMRL",
+                              "name": "Shape",
+                              "geometry": "M19.8 12a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m-1.719 5.29a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m-4.5 3.27a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m-5.562 0a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m-4.5-3.27a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m-1.719-5.29a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m1.719-5.29a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m4.5-3.27a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m5.562 0a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m4.5 3.27a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z m-12.081 5.29a6 6 0 1 0 12 0 6 6 0 1 0-12 0z m2 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0z m2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0z",
+                              "fillRule": "evenodd",
+                              "viewBox": [
+                                0,
+                                0,
+                                24,
+                                24
+                              ],
+                              "fill": "$ink",
+                              "width": "fill_container",
+                              "height": "fill_container"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "xm82E",
+                          "type": "ref",
+                          "ref": "wmuzW",
+                          "name": "LivePhotoIcon 16",
+                          "width": 16,
+                          "height": 16,
+                          "descendants": {
+                            "uVMRL": {
+                              "fill": "$ink-muted"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
                   "id": "RFAjn",
                   "name": "LiveBadge",
                   "layout": "vertical",
@@ -10720,41 +10813,30 @@
                           "id": "QTNGi",
                           "name": "LiveBadge",
                           "reusable": true,
+                          "width": 24,
+                          "height": 24,
                           "fill": "$overlay",
                           "cornerRadius": 999,
                           "effect": {
                             "type": "background_blur",
                             "radius": 12
                           },
-                          "gap": 4,
-                          "padding": [
-                            4,
-                            9,
-                            4,
-                            7
-                          ],
+                          "padding": 4,
+                          "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon",
-                              "id": "xU7CP",
+                              "id": "Z44pDJ",
+                              "type": "ref",
+                              "ref": "wmuzW",
                               "name": "Icon",
-                              "width": 14,
-                              "height": 14,
-                              "icon": "circle-dot-dashed",
-                              "library": "lucide",
-                              "fill": "$overlay-ink"
-                            },
-                            {
-                              "type": "text",
-                              "id": "PRvNg",
-                              "name": "Text",
-                              "fill": "$overlay-ink",
-                              "content": "LIVE",
-                              "fontFamily": "$font-mono",
-                              "fontSize": 12,
-                              "fontWeight": "600",
-                              "letterSpacing": 1
+                              "width": 16,
+                              "height": 16,
+                              "descendants": {
+                                "uVMRL": {
+                                  "fill": "$overlay-ink"
+                                }
+                              }
                             }
                           ]
                         },
@@ -10763,41 +10845,30 @@
                           "id": "ECsNk",
                           "name": "LiveBadge/Playing",
                           "reusable": true,
+                          "width": 24,
+                          "height": 24,
                           "fill": "$overlay-ink",
                           "cornerRadius": 999,
                           "effect": {
                             "type": "background_blur",
                             "radius": 12
                           },
-                          "gap": 4,
-                          "padding": [
-                            4,
-                            9,
-                            4,
-                            7
-                          ],
+                          "padding": 4,
+                          "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon",
-                              "id": "GIMta",
+                              "id": "oNMpP",
+                              "type": "ref",
+                              "ref": "wmuzW",
                               "name": "Icon",
-                              "width": 14,
-                              "height": 14,
-                              "icon": "circle-dot",
-                              "library": "lucide",
-                              "fill": "$overlay-ink-inverse"
-                            },
-                            {
-                              "type": "text",
-                              "id": "DFUJT",
-                              "name": "Text",
-                              "fill": "$overlay-ink-inverse",
-                              "content": "LIVE",
-                              "fontFamily": "$font-mono",
-                              "fontSize": 12,
-                              "fontWeight": "600",
-                              "letterSpacing": 1
+                              "width": 16,
+                              "height": 16,
+                              "descendants": {
+                                "uVMRL": {
+                                  "fill": "$overlay-ink-inverse"
+                                }
+                              }
                             }
                           ]
                         }
@@ -11241,7 +11312,9 @@
                               "ref": "QTNGi",
                               "name": "LiveBadge",
                               "x": 12,
-                              "y": 12
+                              "y": 12,
+                              "width": 24,
+                              "height": 24
                             }
                           ]
                         },
@@ -11428,7 +11501,9 @@
                               "ref": "ECsNk",
                               "name": "LiveBadge",
                               "x": 12,
-                              "y": 12
+                              "y": 12,
+                              "width": 24,
+                              "height": 24
                             },
                             {
                               "type": "rectangle",
@@ -12061,7 +12136,9 @@
                                           "ref": "QTNGi",
                                           "name": "LiveBadge",
                                           "x": 8,
-                                          "y": 8
+                                          "y": 8,
+                                          "width": 24,
+                                          "height": 24
                                         }
                                       ]
                                     }
@@ -12613,7 +12690,9 @@
                                           "ref": "QTNGi",
                                           "name": "LiveBadge",
                                           "x": 8,
-                                          "y": 8
+                                          "y": 8,
+                                          "width": 24,
+                                          "height": 24
                                         }
                                       ]
                                     }
@@ -13373,7 +13452,9 @@
                                   "ref": "QTNGi",
                                   "name": "LiveBadge",
                                   "x": 12,
-                                  "y": 12
+                                  "y": 12,
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
                                   "type": "frame",
@@ -13611,7 +13692,9 @@
                                   "id": "t2G9Eu",
                                   "type": "ref",
                                   "ref": "QTNGi",
-                                  "name": "LiveBadge"
+                                  "name": "LiveBadge",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
                                   "type": "frame",
@@ -14029,7 +14112,9 @@
                               "ref": "QTNGi",
                               "name": "LiveBadge",
                               "x": 12,
-                              "y": 12
+                              "y": 12,
+                              "width": 24,
+                              "height": 24
                             }
                           ]
                         }
@@ -14333,7 +14418,9 @@
                                   "ref": "QTNGi",
                                   "name": "LiveBadge",
                                   "x": 12,
-                                  "y": 12
+                                  "y": 12,
+                                  "width": 24,
+                                  "height": 24
                                 }
                               ]
                             }
@@ -16719,7 +16806,7 @@
               "clip": true,
               "width": "fill_container",
               "height": "fill_container",
-              "fill": "$surface",
+              "fill": "$bg",
               "layout": "vertical",
               "gap": 16,
               "padding": [
@@ -16739,207 +16826,341 @@
                   "letterSpacing": 1
                 },
                 {
-                  "type": "text",
-                  "id": "XC05C",
-                  "name": "H1",
-                  "fill": "$ink",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "用 Astro 和 Cloudflare D1 搭一个能在线写作的博客",
-                  "lineHeight": 1.3,
-                  "fontFamily": "$font-prose-heading",
-                  "fontSize": 32,
-                  "fontWeight": "700",
-                  "letterSpacing": 0.8
-                },
-                {
-                  "type": "text",
-                  "id": "QXTzV",
-                  "name": "H2",
-                  "fill": "$ink",
-                  "content": "为什么要在线写作",
-                  "fontFamily": "$font-prose-heading",
-                  "fontSize": 24,
-                  "fontWeight": "700",
-                  "letterSpacing": 0.8
-                },
-                {
-                  "type": "text",
-                  "id": "e3YvP6",
-                  "name": "P",
-                  "fill": "$ink",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "以前的博客文章都放在 git 仓库里，每次写作都要打开编辑器、提交、推送。换了台电脑就写不了。",
-                  "lineHeight": 1.8,
-                  "fontFamily": "$font-prose",
-                  "fontSize": 16,
-                  "fontWeight": "normal",
-                  "letterSpacing": 0.14
-                },
-                {
-                  "id": "Qv9PN",
-                  "type": "ref",
-                  "ref": "gpEtG",
-                  "name": "UploadCard 上传中 screenshot-1012.png",
-                  "width": 340,
-                  "descendants": {
-                    "Bmah9": {
-                      "content": "正在上传… 62%"
-                    },
-                    "H8EYa": {
-                      "content": "screenshot-1012.png"
-                    },
-                    "B8wbE": {
-                      "width": 196
-                    }
-                  }
-                },
-                {
-                  "type": "text",
-                  "id": "IEHcZ",
-                  "name": "P2",
-                  "fill": "$ink",
-                  "content": "数据层用 D1 存文章，图片放 R2：",
-                  "lineHeight": 1.8,
-                  "fontFamily": "$font-prose",
-                  "fontSize": 16,
-                  "fontWeight": "normal",
-                  "letterSpacing": 0.14
-                },
-                {
                   "type": "frame",
-                  "id": "hjYQZ",
-                  "name": "Code Block",
+                  "id": "O0DMUU",
+                  "name": "Paper",
                   "width": "fill_container",
-                  "fill": "#2A251F",
                   "cornerRadius": "$radius",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
                   "layout": "vertical",
-                  "gap": 4,
+                  "gap": 40,
                   "padding": [
-                    14,
-                    16
+                    56,
+                    45,
+                    48,
+                    45
                   ],
                   "children": [
                     {
-                      "type": "text",
-                      "id": "ejtVh",
-                      "name": "Code Line",
-                      "fill": "#EDE6D7",
-                      "content": "export const posts = sqliteTable('posts', {",
-                      "lineHeight": 1.5,
-                      "fontFamily": "$font-mono",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "text",
-                      "id": "lIoeq",
-                      "name": "Code Line",
-                      "fill": "#C9BFAE",
-                      "content": "  id: text('id').primaryKey(),",
-                      "lineHeight": 1.5,
-                      "fontFamily": "$font-mono",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "text",
-                      "id": "kRh63",
-                      "name": "Code Line",
-                      "fill": "#C9BFAE",
-                      "content": "  slug: text('slug').notNull().unique(),",
-                      "lineHeight": 1.5,
-                      "fontFamily": "$font-mono",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "text",
-                      "id": "X9pJS4",
-                      "name": "Code Line",
-                      "fill": "#9DBB78",
-                      "content": "  status: text('status').default('draft'),",
-                      "lineHeight": 1.5,
-                      "fontFamily": "$font-mono",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    },
-                    {
-                      "type": "text",
-                      "id": "z21YZf",
-                      "name": "Code Line",
-                      "fill": "#EDE6D7",
-                      "content": "});",
-                      "lineHeight": 1.5,
-                      "fontFamily": "$font-mono",
-                      "fontSize": 13,
-                      "fontWeight": "normal"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "lTdpW",
-                  "name": "Task List",
-                  "layout": "vertical",
-                  "gap": 8,
-                  "children": [
-                    {
                       "type": "frame",
-                      "id": "UMovm",
-                      "name": "Task",
-                      "gap": 8,
-                      "alignItems": "center",
+                      "id": "jB05A",
+                      "name": "ArticleHeader",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "layout": "vertical",
+                      "gap": 16,
+                      "padding": [
+                        0,
+                        0,
+                        28,
+                        0
+                      ],
                       "children": [
                         {
-                          "type": "icon",
-                          "id": "utNEH",
-                          "name": "Icon",
-                          "width": 16,
-                          "height": 16,
-                          "icon": "square-check",
-                          "library": "lucide",
-                          "fill": "$ink-muted"
+                          "type": "text",
+                          "id": "jezl1",
+                          "name": "Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "用 Astro 和 Cloudflare D1 搭一个能在线写作的博客",
+                          "lineHeight": 1.3,
+                          "fontFamily": "$font-prose-heading",
+                          "fontSize": 32,
+                          "fontWeight": "700",
+                          "letterSpacing": 0.8
                         },
                         {
-                          "type": "text",
-                          "id": "y8dqDm",
-                          "name": "Label",
-                          "fill": "$ink",
-                          "content": "登录与会话",
-                          "fontFamily": "$font-prose",
-                          "fontSize": 16,
-                          "fontWeight": "normal"
+                          "type": "frame",
+                          "id": "gCtWc",
+                          "name": "Meta",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "nkjM0",
+                              "name": "Date",
+                              "gap": 10,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GhiEI",
+                                  "name": "Meta 2026年10月8日 星期四",
+                                  "fill": "$ink-faint",
+                                  "content": "2026年10月8日 星期四",
+                                  "fontFamily": "$font-prose",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "fontStyle": "italic"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "NEbN5",
+                                  "name": "Meta ·",
+                                  "fill": "$ink-faint",
+                                  "content": "·",
+                                  "fontFamily": "$font-prose",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "fontStyle": "italic"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "A7ffE",
+                                  "name": "Meta 约 3,200 字 · 阅读 11 分钟",
+                                  "fill": "$ink-faint",
+                                  "content": "约 1,200 字 · 阅读 4 分钟",
+                                  "fontFamily": "$font-prose",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal",
+                                  "fontStyle": "italic"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "gpg89",
+                              "name": "Tags",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "id": "mZ9vL",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "Tag astro",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "astro"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "W7mTk",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "Tag cloudflare",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "cloudflare"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     },
                     {
                       "type": "frame",
-                      "id": "raIjt",
-                      "name": "Task",
-                      "gap": 8,
-                      "alignItems": "center",
+                      "id": "cQE8Y",
+                      "name": "ArticleContent",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
                       "children": [
                         {
-                          "type": "icon",
-                          "id": "thKXx",
-                          "name": "Icon",
-                          "width": 16,
-                          "height": 16,
-                          "icon": "square",
-                          "library": "lucide",
-                          "fill": "$ink-muted"
+                          "type": "text",
+                          "id": "QXTzV",
+                          "name": "H2",
+                          "fill": "$ink",
+                          "content": "为什么要在线写作",
+                          "lineHeight": 1.4,
+                          "fontFamily": "$font-prose-heading",
+                          "fontSize": 24,
+                          "fontWeight": "700",
+                          "letterSpacing": 0.8
                         },
                         {
                           "type": "text",
-                          "id": "Iq9w2",
-                          "name": "Label",
+                          "id": "e3YvP6",
+                          "name": "P",
                           "fill": "$ink",
-                          "content": "自动保存草稿",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "　　以前的博客文章都放在 git 仓库里，每次写作都要打开编辑器、提交、推送。换了台电脑就写不了。",
+                          "lineHeight": 1.8,
                           "fontFamily": "$font-prose",
                           "fontSize": 16,
-                          "fontWeight": "normal"
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.14
+                        },
+                        {
+                          "id": "Qv9PN",
+                          "type": "ref",
+                          "ref": "gpEtG",
+                          "name": "UploadCard 上传中 screenshot-1012.png",
+                          "width": 340,
+                          "descendants": {
+                            "Bmah9": {
+                              "content": "正在上传… 62%"
+                            },
+                            "H8EYa": {
+                              "content": "screenshot-1012.png"
+                            },
+                            "B8wbE": {
+                              "width": 196
+                            }
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "id": "IEHcZ",
+                          "name": "P2",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "　　数据层用 D1 存文章，图片放 R2：",
+                          "lineHeight": 1.8,
+                          "fontFamily": "$font-prose",
+                          "fontSize": 16,
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.14
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hjYQZ",
+                          "name": "Code Block",
+                          "width": "fill_container",
+                          "fill": "#2A251F",
+                          "cornerRadius": "$radius",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": [
+                            14,
+                            16
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ejtVh",
+                              "name": "Code Line",
+                              "fill": "#EDE6D7",
+                              "content": "export const posts = sqliteTable('posts', {",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-mono",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "lIoeq",
+                              "name": "Code Line",
+                              "fill": "#C9BFAE",
+                              "content": "  id: text('id').primaryKey(),",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-mono",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "kRh63",
+                              "name": "Code Line",
+                              "fill": "#C9BFAE",
+                              "content": "  slug: text('slug').notNull().unique(),",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-mono",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "X9pJS4",
+                              "name": "Code Line",
+                              "fill": "#9DBB78",
+                              "content": "  status: text('status').default('draft'),",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-mono",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "z21YZf",
+                              "name": "Code Line",
+                              "fill": "#EDE6D7",
+                              "content": "});",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-mono",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lTdpW",
+                          "name": "Task List",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "UMovm",
+                              "name": "Task",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "utNEH",
+                                  "name": "Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "square-check",
+                                  "library": "lucide",
+                                  "fill": "$ink-muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "y8dqDm",
+                                  "name": "Label",
+                                  "fill": "$ink",
+                                  "content": "登录与会话",
+                                  "fontFamily": "$font-prose",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "raIjt",
+                              "name": "Task",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "thKXx",
+                                  "name": "Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "square",
+                                  "library": "lucide",
+                                  "fill": "$ink-muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Iq9w2",
+                                  "name": "Label",
+                                  "fill": "$ink",
+                                  "content": "自动保存草稿",
+                                  "fontFamily": "$font-prose",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     }
@@ -19976,7 +20197,7 @@
                   "id": "T4o4Mg",
                   "name": "Preview Pane",
                   "width": 800,
-                  "fill": "$surface",
+                  "fill": "$bg",
                   "layout": "vertical",
                   "padding": 24,
                   "children": [
@@ -20033,7 +20254,7 @@
                   "id": "r4KCO",
                   "name": "Preview Pane",
                   "width": 800,
-                  "fill": "$surface",
+                  "fill": "$bg",
                   "layout": "vertical",
                   "padding": 24,
                   "children": [
@@ -20601,7 +20822,7 @@
                   "id": "WuhXI",
                   "name": "Phone Pane",
                   "width": 390,
-                  "fill": "$surface",
+                  "fill": "$bg",
                   "layout": "vertical",
                   "padding": 16,
                   "children": [

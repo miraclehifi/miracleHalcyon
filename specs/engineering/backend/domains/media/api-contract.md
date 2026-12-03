@@ -179,6 +179,36 @@
 | 502 | `UPSTREAM_UNAVAILABLE` | Afilmory 暂时无法访问（网络错误、超时、非 200、重定向、页面无清单 / 清单无法解析、照片字段缺失或越界） |
 | 500 | `SERVER_MISCONFIGURED` | 未登记 Afilmory 站点（`site.ts` 无 `afilmory`） |
 
+## GET /api/admin/spotify/tracks/{id}
+
+> 已实现（Sprint 12 任务 1）：`src/pages/api/admin/spotify/tracks/[id].ts`。F-001 US-14（[ADR-012](../../../features/F-001-文章写作/architecture/adr/ADR-012-spotify-music-card.md)）。需要会话（401 见 auth 契约）。规则见 [domain-model](domain-model.md) §11。
+
+读取一首 Spotify 歌曲的信息，供编辑器生成歌曲卡片引用。服务端请求 `https://open.spotify.com/track/{id}`（失败时退回 oEmbed），超时 10s，不缓存、不写 R2 / D1。
+
+| 路径参数 | 规则 |
+|------|------|
+| `id` | `^[A-Za-z0-9]{22}$` |
+
+**200**
+
+```json
+{ "id": "4uLU6hMCjMI75M1A2tKUQC", "title": "Never Gonna Give You Up", "artist": "Rick Astley", "cover": "ab67616d0000b273255e131abc1410833be95673" }
+```
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `title` | string | `og:title`（HTML 实体已解码，去首尾空白，非空） |
+| `artist` | string | 全部 `music:musician_description` 用"、"连接；oEmbed 兜底时为空串 |
+| `cover` | string | 40 位小写十六进制（`og:image` / oEmbed `thumbnail_url` 为 `https://i.scdn.co/image/{hash}`） |
+
+**错误**
+
+| 状态 | code | message |
+|------|------|---------|
+| 400 | `VALIDATION_FAILED` | 歌曲编号格式不正确 |
+| 404 | `NOT_FOUND` | Spotify 中没有这首歌（歌曲页与 oEmbed 都返回 404） |
+| 502 | `UPSTREAM_UNAVAILABLE` | Spotify 暂时无法访问（网络错误、超时、其他状态码、缺少歌名或封面、封面地址不合法） |
+
 ---
 
 ## 变更历史
@@ -189,3 +219,4 @@
 | 2026-10-14 | 1.1 | `file` 上限 5 MiB → 50 MiB（[raise-image-size-limit](../../../../backlog/raise-image-size-limit.md)） | miraclehifi |
 | 2026-10-16 | 1.2 | F-006：新增 `GET /api/admin/storage/orphans`、`POST /api/admin/storage/cleanup` | miraclehifi |
 | 2026-10-19 | 1.3 | F-001 US-13：新增 `GET /api/admin/afilmory/photos/{id}`（[afilmory-photo-embed](../../../../backlog/afilmory-photo-embed.md)） | miraclehifi |
+| 2026-12-03 | 1.4 | F-001 US-14：新增 `GET /api/admin/spotify/tracks/{id}`（[spotify-music-card](../../../../backlog/spotify-music-card.md)） | miraclehifi |
