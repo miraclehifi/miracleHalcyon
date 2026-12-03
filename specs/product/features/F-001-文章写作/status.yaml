@@ -17,7 +17,7 @@ phases:
   implementation: done   # Sprint 1 完成（72 / 72）；Sprint 2 完成（18 / 18）；Sprint 3 完成（14 / 14，含插入任务 13 raise-image-size-limit、14 fix-jpeg-sniff-large-metadata；2026-10-15 统一回归通过）
   code_review: done   # 2026-10-15 与 F-002 一起审查：6 项 MUST-FIX 已修复，报告 test/features/F-001-文章写作/reviews/code-review.md
   validation: done   # 2026-10-16 Sprint 5 后重新验证：P0 全部有测试并通过；已覆盖 189 / 部分 49 / 无测试 10（P1、P2）/ 线上 8，剩余缺口按作者决定记为已知风险，见 test/features/F-001-文章写作/validation/validation-report.md
-current_phase: deployed   # 2026-12-03 发布版本 a2603fca（提交 5cce283，含 Sprint 10 实况专用图标 + Sprint 11 预览与读者端统一），作者要求提交后直接发布，跳过全量回归 / code-review / verify（Sprint 10、11 均待补）；无迁移，D1 绑定生产库；线上冒烟：首页 / posts / media / api/shelf 200，后台跳登录，未知路径 404，文章详情纸张框与标题区正常；此前 2026-10-21 增量 afilmory-photo-embed 已发布（版本 cddbd7ac，提交 c098a7f）：Sprint 8 实现 6 / 6，全面审查 + verify（含真实链路 6/6）通过；线上冒烟：首页 / posts / 404 / 后台跳登录 / 照片信息与存储接口未登录 401
+current_phase: deployed   # 2026-12-03 发布版本 8e7ef841（提交 76db1f2，Sprint 12 Spotify 歌曲卡片 US-14），作者要求推送并发布，code-review / verify 待补；无迁移，D1 绑定生产库；线上冒烟：首页 / posts / media / api/shelf 200，后台跳登录，歌曲信息接口未登录 401，卡片样式已上线；生产 Worker 访问 Spotify 需作者登录后粘贴一次验证。此前 2026-12-03 发布版本 a2603fca（提交 5cce283，含 Sprint 10 实况专用图标 + Sprint 11 预览与读者端统一），作者要求提交后直接发布，跳过全量回归 / code-review / verify（Sprint 10、11 均待补）；无迁移，D1 绑定生产库；线上冒烟：首页 / posts / media / api/shelf 200，后台跳登录，未知路径 404，文章详情纸张框与标题区正常；此前 2026-10-21 增量 afilmory-photo-embed 已发布（版本 cddbd7ac，提交 c098a7f）：Sprint 8 实现 6 / 6，全面审查 + verify（含真实链路 6/6）通过；线上冒烟：首页 / posts / 404 / 后台跳登录 / 照片信息与存储接口未登录 401
 blockers: []   # 2026-10-16 作者决定：只补 P0（Sprint 5）后发布，其余缺口记为已知风险
 increments:
   - backlog: specs/backlog/media-upload-experience.md

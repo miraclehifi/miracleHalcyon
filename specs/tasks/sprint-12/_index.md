@@ -1,6 +1,6 @@
 # Sprint 12：Spotify 歌曲卡片
 
-**状态**: completed（2026-12-03，未发布）
+**状态**: completed（2026-12-03，已发布 8e7ef841）
 **创建**: 2026-12-03
 **Feature**: F-001 文章写作（增量 US-14，[Backlog: spotify-music-card](../../backlog/spotify-music-card.md)）
 **规划方式**: 增量 SDD（Story / Behaviors / 验收 / UI / ADR-012 / 契约已完成）
