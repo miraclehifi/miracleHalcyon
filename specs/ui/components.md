@@ -454,7 +454,7 @@
 | 图层名 | React 组件 | 所在画板 |
 |-------|-----------|---------|
 | `TagPostsNav` · `TagPostsNav/Mobile` | `TagPostsNav`（已实现：`src/components/reader/TagPostsNav.astro`，`variant` = `aside` / `end`） | 05 文章详情左栏 / 05m 文末（同标签文章，最多 8 篇，不含本文，每项标题 + 共享标签；`/Mobile` 为文末形态，每项高 44） |
-| `ArticleHeader` | `ArticleHeader` | 05 / 05m（标题、日期、字数与阅读时长、更新于（有更新时）、标签） |
+| `ArticleHeader` | `ArticleHeader`（`src/components/article/ArticleHeader.tsx`，React；读者页静态渲染不水合，后台 `MarkdownPreview` 同样使用：`updated` 不传、标签不带 `href`） | 05 / 05m（标题、日期、字数与阅读时长、更新于（有更新时）、标签）；03 预览区 |
 | `ArticleContent` | `ArticleContent` | 05 / 05m（Markdown 渲染：段首缩进、首字下沉、引用署名） |
 | `HomeIntro` | `HomeIntro` | 06 / 06m（头像、问候语、多段简介、GitHub / 摄影 / 邮箱；内容来自 `site.ts`）。已实现：`src/components/reader/HomeIntro.astro` |
 | `PostsHeader` | `PostsHeader` | 07 / 07m（"文章"或"#标签" + 篇数） |

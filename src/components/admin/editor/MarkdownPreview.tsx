@@ -18,8 +18,11 @@ import type { ImageRef } from "../../../lib/markdown/render";
 import type { RenderRequest, RenderResponse } from "../../../lib/markdown/worker";
 import { hasLiveVideo } from "../../../lib/upload/live-video-check";
 import type { UploadView } from "../../../lib/upload/use-image-uploads";
+import { readingStats, type ReadingStats } from "../../../lib/reader/reading-stats";
 import MarkdownWorker from "../../../lib/markdown/worker.ts?worker";
+import { ArticleHeader } from "../../article/ArticleHeader";
 import { ArticleImage } from "../../article/ArticleImage";
+import { ARTICLE_CONTENT, ARTICLE_PAPER } from "../../article/article-paper";
 import type { ExternalSource } from "../../article/external-media";
 import type { LiveSource } from "../../article/live-photo";
 import { ImageGallery, type GalleryImage } from "../../article/ImageGallery";
@@ -30,6 +33,8 @@ import { UploadCard } from "./UploadCard";
 export interface MarkdownPreviewProps {
   title: string;
   body: string;
+  publishedAt: string; // yyyy-MM-dd，标题区日期（未选时由页面传今天）
+  tags: string[];
   uploads?: UploadView[]; // 进行中的上传，按占位出现顺序对应预览中的进度卡片
   // 图片菜单改写源码：compute 拿到当前源码算出 Edit（定位不上返回 null）；返回是否已写入。不传时不显示图片菜单
   onSourceEdit?: (compute: (source: string) => Edit | null) => boolean;
@@ -92,6 +97,7 @@ function hoistExpressiveCodeAssets(html: string): string {
 interface Rendered {
   html: string;
   images: ImageRef[];
+  words: ReadingStats;
 }
 
 // 渲染出错时保留上一次的结果，failed 置 true；下一次渲染成功后清除
@@ -122,7 +128,7 @@ function usePreviewHtml(source: string): { rendered: Rendered | null; failed: bo
         setFailed(true);
         return;
       }
-      setRendered({ html: hoistExpressiveCodeAssets(response.html), images: response.images ?? [] });
+      setRendered({ html: hoistExpressiveCodeAssets(response.html), images: response.images ?? [], words: response.words });
       setFailed(false);
     });
     send(WARMUP_SOURCE);
@@ -227,7 +233,9 @@ const anchors = (anchor: MenuAnchor | null, content: IslandContent) =>
   anchor !== null && anchor.kind === content.kind && anchor.start === leadImage(content).sourceStart && anchor.src === leadImage(content).src;
 const locationOf = (image: ImageRef): ImageLocation => ({ start: image.sourceStart, end: image.sourceEnd, src: image.src });
 
-export function MarkdownPreview({ title, body, uploads = [], onSourceEdit }: MarkdownPreviewProps) {
+const NO_WORDS = readingStats("");
+
+export function MarkdownPreview({ title, body, publishedAt, tags, uploads = [], onSourceEdit }: MarkdownPreviewProps) {
   const { rendered, failed } = usePreviewHtml(body);
   const empty = body.trim() === "";
   const contentRef = useRef<HTMLDivElement>(null);
@@ -243,7 +251,7 @@ export function MarkdownPreview({ title, body, uploads = [], onSourceEdit }: Mar
   // 在下方补占位文件名之前执行：先写入新 HTML
   useLayoutEffect(() => {
     const content = contentRef.current;
-    const next = content ? mountIslands(content, rendered ?? { html: "", images: [] }, islandsRef.current, () => ++lastId.current) : [];
+    const next = content ? mountIslands(content, rendered ?? { html: "", images: [], words: NO_WORDS }, islandsRef.current, () => ++lastId.current) : [];
     islandsRef.current = next;
     setIslands(next);
     const hosts = content ? mountUploadHosts(content, uploadHostsRef.current) : [];
@@ -329,15 +337,21 @@ export function MarkdownPreview({ title, body, uploads = [], onSourceEdit }: Mar
         </div>
       )}
       <article
-        className="mx-auto mt-4 max-w-prose"
+        className={`mx-auto mt-4 ${ARTICLE_PAPER}`}
         onPointerDown={(event) => (press.current = { touch: event.pointerType === "touch", at: event.timeStamp })}
         onClick={onTap}
       >
-        <h1 className="font-prose-heading text-display font-bold text-ink">{title || "无标题"}</h1>
+        {/* 与读者文章详情同一张纸（admin-post-editor.md"预览区"）：不显示"更新于"，标签不可点 */}
+        <ArticleHeader
+          title={title || "无标题"}
+          publishedAt={publishedAt}
+          stats={empty || !rendered ? NO_WORDS : rendered.words}
+          tags={tags.map((label) => ({ label }))}
+        />
         {empty ? (
-          <p className="mt-6 text-ui text-ink-faint">在左侧开始写作，这里会显示预览</p>
+          <p className="text-ui text-ink-faint">在左侧开始写作，这里会显示预览</p>
         ) : (
-          <div ref={contentRef} tabIndex={-1} className="prose mt-6 max-w-none outline-none" />
+          <div ref={contentRef} tabIndex={-1} className={`${ARTICLE_CONTENT} outline-none`} />
         )}
         {islands.map(({ id, host, content }) =>
           createPortal(

@@ -114,8 +114,8 @@
 
 ### 预览区（中）
 
-- `surface` 底色，顶部小标签"预览"，其下以读者端 H1 样式显示文章标题；排版与读者端一致（衬线正文、Expressive Code 代码块）
-- 并排模式下预览区比读者端窄，行宽不代表真实效果；要核对真实行宽切到"预览"模式（预览区内容最大宽度与读者端正文一致，约 680px）
+- 页面底色 `bg`（与读者页相同），顶部小标签"预览"，其下是与读者文章详情相同的纸张：同一纸张框样式（`article-paper.ts`）、同一标题区组件 `ArticleHeader`（标题、发布日期 · 字数 · 阅读时长、标签；不显示"更新于"，标签不可点）、同一正文后处理与版式（`prepareArticleHtml`：正文 h1 降为 h2、首段首字下沉；`.article-content`：段首缩进）。不含纸张外的同标签文章、目录、上一篇 / 下一篇（2026-12-03，[preview-match-reader](../../backlog/preview-match-reader.md)）
+- 并排模式下预览区比读者端窄，纸张随之收窄，行宽不代表真实效果；要核对真实行宽切到"预览"模式（纸张最大 840px，正文宽 748px，与读者端一致）
 - 正文停止输入后 300ms 内更新；与编辑区同步滚动（US-04-6）
 - 渲染失败（US-04 BH-09）：保留上一次的预览内容，"预览"标签下方显示 `Alert/Error`"预览渲染失败，继续编辑会自动重试"；下一次渲染成功后提示消失（已实现，`MarkdownPreview.tsx`）
 - 源码中的上传占位在预览中显示为上传进度卡片 `UploadCard`，规则见下方"上传进度卡片"（原占位块"图片上传中… 文件名"由它取代，2026-10-16）
@@ -271,3 +271,4 @@
 | 2026-10-15 | 去掉苹果相关（HEIC、HEIC + MOV、iPhone 说明、同名配对），只保留安卓动态照片（[drop-apple-live-photo](../../backlog/drop-apple-live-photo.md)）：图片写法说明删去"从 iPhone 上传实况照片"，拖放文案、文件选择框类型、处理中说明、实况照片错误同步 | miraclehifi |
 | 2026-10-15 | 设置抽屉新增"封面"（`CoverField`，F-002 US-06；admin.pen 03 同步） | miraclehifi |
 | 2026-10-16 | 上传体验升级（[media-upload-experience](../../backlog/media-upload-experience.md)）：新增"上传进度卡片"（`UploadCard`，取代占位块，失败改为卡片内重试 / 移除）、工具栏"实况照片开关"（`IconButton/Ghost/Checked`）、单图菜单"实况"项；图片错误提示只保留上传前校验，删除"实况照片错误"；admin.pen 03 / 03b、组件区同步 | miraclehifi |
+| 2026-12-03 | 预览区改为读者文章详情同一张纸：共用纸张框、`ArticleHeader`、`prepareArticleHtml` 与 `.article-content`，页面底色（[preview-match-reader](../../backlog/preview-match-reader.md)） | miraclehifi |

@@ -56,6 +56,7 @@
 | TC-US04-12 | SC-PREVIEW-06 | 宽屏并排与视图切换（含 768 边界） | ui-interaction | P0 |
 | TC-US04-13 | SC-PREVIEW-07 | 窄屏 Tab 切换（含 767 边界） | ui-interaction | P1 |
 | TC-US04-14 | SC-PREVIEW-08 | 编辑区滚动时预览同步滚动 | ui-interaction | P2 |
+| TC-US04-27 | SC-PREVIEW-01, SC-PREVIEW-02 | 预览与读者文章页同一张纸：标题区（唯一 h1、日期 · 字数 · 阅读时长、标签不可点）、正文 h1 降为 h2、首字下沉与段首缩进、预览模式正文宽 748px（2026-12-03，[preview-match-reader](../../../../../backlog/preview-match-reader.md)；`tests/e2e/editor-preview.spec.ts`） | ui-interaction | P1 |
 
 ---
 
@@ -649,7 +650,7 @@ await expect.poll(async () => {
 | SC-PREVIEW-08 | BH-08 | TC-US04-14 |
 | SC-PREVIEW-09 | BH-09 | TC-US04-15 |
 
-**Story 验收标准追溯**：AC1→TC-01/07/09；AC2→TC-02/06/10；AC3→TC-03/04/05；AC4→TC-12；AC5→TC-13；AC6→TC-14；约束"与读者端同一套渲染规则"→TC-06/10。
+**Story 验收标准追溯**：AC1→TC-01/07/09；AC2→TC-02/06/10；AC3→TC-03/04/05；AC4→TC-12；AC5→TC-13；AC6→TC-14；约束"与读者端同一套渲染规则"→TC-06/10/27。
 
 **NFR 追溯**：内容渲染防 XSS→TC-03/05；亮/暗模式→TC-10；移动端可用→TC-13；成功指标"预览延迟 < 300ms"→TC-07。
 
