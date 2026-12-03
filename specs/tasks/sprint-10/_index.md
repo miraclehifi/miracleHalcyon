@@ -1,6 +1,6 @@
 # Sprint 10：实况照片专用图标
 
-**状态**: completed（2026-12-03，未发布）
+**状态**: completed（2026-12-03，未发布；任务 2 去掉 LIVE 文字为作者追加）
 **创建**: 2026-12-03
 **Feature**: F-001 文章写作（增量，[Backlog: live-photo-icon](../../backlog/live-photo-icon.md)）
 **规划方式**: SDD-Lite（单一 UI 调整，无新 Domain、无架构变更、无数据 / 接口变更）
@@ -13,6 +13,7 @@
 | # | Task | 名称 | 类别 | 架构层级 | 依赖 | 状态 |
 |---|------|------|------|---------|------|------|
 | 1 | [use-live-photo-icon](use-live-photo-icon.md) | 新增 `LivePhotoIcon` 并登记为 `live-photo`；`LiveBadge`、`EditorToolbar` 改用 | FRONTEND | 表现层 | — | completed |
+| 2 | [icon-only-live-badge](icon-only-live-badge.md) | `LiveBadge` 去掉 "LIVE" 文字，只留图标（圆形，读屏名称"实况照片"） | FRONTEND | 表现层 | 1 | pending |
 
 ## DoD（Sprint 级）
 

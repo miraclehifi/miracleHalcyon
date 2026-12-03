@@ -2,7 +2,7 @@
 
 | 字段 | 值 |
 |------|-----|
-| 状态 | done（2026-12-03，未发布） |
+| 状态 | scheduled |
 | 类型 | UI 调整 |
 | 优先级 | P3-Low |
 | 来源 | 作者（2026-12-03） |
@@ -20,6 +20,8 @@
 - 实心圆点（r=1）
 
 作者提供的 SVG 是黑色描边，代码里改为 `currentColor`，以便跟随所在位置的文字色。
+
+追加（作者 2026-12-03）：实况标识上不要文字，只有图标。`LiveBadge` 去掉 "LIVE"，改为圆形图标标识，读屏名称"实况照片"。
 
 ## 影响范围
 
@@ -40,6 +42,7 @@
 
 - [x] `LiveBadge` 未播放、播放中都显示新图标（`svg[data-icon="live-photo"]`），颜色跟随文字色
 - [x] 工具栏"实况照片"开关显示新图标，开关行为不变（UT-163 仍通过）
+- [ ] `LiveBadge` 不显示任何文字，只有图标；圆形；读屏读视觉隐藏的"实况照片"（不用 `role="img"`）；播放中仍换底色
 - [ ] 设计稿 admin.pen 同步（作者正在编辑 admin.pen，本次不动，记为待办）
 
 知识去向：图标规格 → components.md `LiveBadge`、`EditorToolbar`；实现 → `src/components/ui/LivePhotoIcon.tsx`（登记为 `live-photo`）
