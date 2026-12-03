@@ -30,4 +30,11 @@ describe("EditorToolbar 实况照片开关", () => {
       switches: screen.getAllByRole("switch").length,
     }).toEqual({ initial: "false", afterClick: "true", tooltip: "实况照片", insertImageRole: null, switches: 1 });
   });
+
+  // live-photo-icon：开关用实况专用图标
+  it("开关图标为 live-photo", () => {
+    render(<Harness />);
+    const toggle = screen.getByRole("switch", { name: "实况照片" });
+    expect([toggle.querySelector("svg[data-icon='live-photo']") !== null, toggle.querySelector("svg.lucide-circle-dot-dashed")]).toEqual([true, null]);
+  });
 });

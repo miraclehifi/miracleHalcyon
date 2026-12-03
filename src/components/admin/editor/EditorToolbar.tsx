@@ -59,7 +59,7 @@ export function EditorToolbar({ onCommand, onInsertImage, live = false, onLiveCh
         </Tooltip>
         {onLiveChange && (
           <Tooltip content="实况照片" side={side}>
-            <IconButton icon="circle-dot-dashed" aria-label="实况照片" checked={live} onMouseDown={keepFocus} onClick={() => onLiveChange(!live)} className={BUTTON_CLASS} />
+            <IconButton icon="live-photo" aria-label="实况照片" checked={live} onMouseDown={keepFocus} onClick={() => onLiveChange(!live)} className={BUTTON_CLASS} />
           </Tooltip>
         )}
       </TooltipGroup>
