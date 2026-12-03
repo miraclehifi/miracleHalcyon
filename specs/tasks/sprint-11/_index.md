@@ -1,6 +1,6 @@
 # Sprint 11：预览与读者端文章页统一
 
-**状态**: completed（2026-12-03，未发布）
+**状态**: completed（2026-12-03，已发布：版本 a2603fca，code-review / verify 待补）
 **创建**: 2026-12-03
 **Feature**: F-001 文章写作（增量，[Backlog: preview-match-reader](../../backlog/preview-match-reader.md)）
 **规划方式**: SDD-Lite（实现偏离规格的修复：单一 US-04，无新 Domain、无数据 / 接口变更；UI 规格已更新 admin-post-editor.md"预览区"）
