@@ -2025,6 +2025,180 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "frame",
+              "id": "YQDXa",
+              "name": "Row 2",
+              "gap": 32,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "eVBOc",
+                  "name": "Checkbox/Checked",
+                  "reusable": true,
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "W72cU",
+                      "name": "Box",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "$accent",
+                      "cornerRadius": 4,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "n3fyDN",
+                          "name": "Check",
+                          "width": 12,
+                          "height": 12,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "lWLJl",
+                      "name": "Label",
+                      "fill": "$ink",
+                      "content": "电影",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hZiF1",
+                      "name": "Hint",
+                      "fill": "$ink-faint",
+                      "content": "10-23 21:30",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mEFiM",
+                  "name": "Checkbox/Default",
+                  "reusable": true,
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "CGlml",
+                      "name": "Box",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "$surface",
+                      "cornerRadius": 4,
+                      "stroke": "$input-border",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "LBZS1",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Check",
+                          "enabled": false,
+                          "width": 12,
+                          "height": 12,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "r4QA5",
+                      "name": "Label",
+                      "fill": "$ink",
+                      "content": "电影",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HsvNW",
+                      "name": "Hint",
+                      "fill": "$ink-faint",
+                      "content": "10-23 21:30",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nFEfj",
+                  "name": "Checkbox/Disabled",
+                  "reusable": true,
+                  "opacity": 0.5,
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LV0f0",
+                      "name": "Box",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "$accent",
+                      "cornerRadius": 4,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "E41oiX",
+                          "name": "Check",
+                          "width": 12,
+                          "height": 12,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ynbm3",
+                      "name": "Label",
+                      "fill": "$ink",
+                      "content": "电影",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XwZDk",
+                      "name": "Hint",
+                      "fill": "$ink-faint",
+                      "content": "10-23 21:30",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -7237,7 +7411,7 @@
                       "fill": "$ink-muted",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "导入你在豆瓣标记过的影视、书、游戏（看过 / 在看，不含想看），连同评分、日期和短评。已录入过的条目会用豆瓣数据更新。",
+                      "content": "导入你在豆瓣标记过的条目（看过 / 在看，不含想看），连同评分、日期和短评。已录入过的条目会用豆瓣数据更新。",
                       "lineHeight": 1.6,
                       "fontFamily": "$font-body",
                       "fontSize": 14,
@@ -7263,27 +7437,148 @@
                     },
                     {
                       "type": "frame",
-                      "id": "x1xQ14",
-                      "name": "LastSync",
-                      "gap": 6,
-                      "alignItems": "center",
+                      "id": "dgZWW",
+                      "name": "Categories",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
                       "children": [
                         {
-                          "type": "icon",
-                          "id": "G2nELr",
-                          "name": "Clock",
-                          "width": 14,
-                          "height": 14,
-                          "icon": "history",
-                          "library": "lucide",
-                          "fill": "$ink-faint"
+                          "type": "text",
+                          "id": "mUORi",
+                          "name": "Categories Label",
+                          "fill": "$ink",
+                          "content": "导入类别",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "q7HbC",
+                          "name": "Cat Row 1",
+                          "width": "fill_container",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "id": "FlBwb",
+                              "type": "ref",
+                              "ref": "eVBOc",
+                              "name": "Cat 电影",
+                              "width": "fill_container",
+                              "descendants": {
+                                "lWLJl": {
+                                  "content": "电影"
+                                },
+                                "hZiF1": {
+                                  "content": "10-23 21:30"
+                                }
+                              }
+                            },
+                            {
+                              "id": "G9lJk",
+                              "type": "ref",
+                              "ref": "eVBOc",
+                              "name": "Cat 剧集",
+                              "width": "fill_container",
+                              "descendants": {
+                                "lWLJl": {
+                                  "content": "剧集"
+                                },
+                                "hZiF1": {
+                                  "content": "未同步"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zmJJd",
+                          "name": "Cat Row 2",
+                          "width": "fill_container",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "id": "K5adv",
+                              "type": "ref",
+                              "ref": "eVBOc",
+                              "name": "Cat 书",
+                              "width": "fill_container",
+                              "descendants": {
+                                "lWLJl": {
+                                  "content": "书"
+                                },
+                                "hZiF1": {
+                                  "content": "10-23 21:30"
+                                }
+                              }
+                            },
+                            {
+                              "id": "l7qF2C",
+                              "type": "ref",
+                              "ref": "eVBOc",
+                              "name": "Cat 漫画",
+                              "width": "fill_container",
+                              "descendants": {
+                                "lWLJl": {
+                                  "content": "漫画"
+                                },
+                                "hZiF1": {
+                                  "content": "10-20 09:05"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "v25v9",
+                          "name": "Cat Row 3",
+                          "width": "fill_container",
+                          "gap": 16,
+                          "children": [
+                            {
+                              "id": "s7j6b",
+                              "type": "ref",
+                              "ref": "eVBOc",
+                              "name": "Cat 游戏",
+                              "width": "fill_container",
+                              "descendants": {
+                                "lWLJl": {
+                                  "content": "游戏"
+                                },
+                                "hZiF1": {
+                                  "content": "10-23 21:30"
+                                }
+                              }
+                            },
+                            {
+                              "id": "uWLFi",
+                              "type": "ref",
+                              "ref": "eVBOc",
+                              "name": "Cat 桌游",
+                              "width": "fill_container",
+                              "descendants": {
+                                "lWLJl": {
+                                  "content": "桌游"
+                                },
+                                "hZiF1": {
+                                  "content": "10-23 21:30"
+                                }
+                              }
+                            }
+                          ]
                         },
                         {
                           "type": "text",
-                          "id": "qpkFF",
-                          "name": "LastSync Text",
-                          "fill": "$ink-faint",
-                          "content": "上次同步：2026-10-23 21:30 · 之后只拉新标记",
+                          "id": "nn1Sg",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Categories Error",
+                          "enabled": false,
+                          "fill": "$danger",
+                          "content": "至少选择一个类别",
                           "fontFamily": "$font-body",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -36340,9 +36635,9 @@
       "id": "v4nyV",
       "x": 16130,
       "y": 11974,
-      "name": "11i 从豆瓣导入（/admin/media 弹窗：首次 / 已同步过 / 进行中 / 完成 / 错误）",
+      "name": "11i 从豆瓣导入（/admin/media 弹窗：首次 / 已同步过 / 进行中（只勾电影、剧集）/ 完成 / 错误 / 未选类别）",
       "clip": true,
-      "width": 1840,
+      "width": 2240,
       "height": 900,
       "fill": "$bg",
       "layout": "vertical",
@@ -36380,7 +36675,7 @@
               "id": "nj2Jh",
               "name": "Note",
               "fill": "#FFFFFF",
-              "content": "列表页点“从豆瓣导入”打开（模态，Esc / 关闭 / 点遮罩关闭；进行中不能关闭，只能“停止”）。首次只有“全量导入”；同步过之后主按钮为“同步新标记”（增量），“全量导入”为次要按钮。",
+              "content": "列表页点“从豆瓣导入”打开（模态，Esc / 关闭 / 点遮罩关闭；进行中不能关闭，只能“停止”）。导入类别 6 项每次打开全勾，旁边是该类别上次同步时间；首次只有“全量导入”，同步过之后主按钮为“同步新标记”。",
               "fontFamily": "$font-body",
               "fontSize": 13,
               "fontWeight": "normal"
@@ -36398,8 +36693,23 @@
                   "name": "首次（无同步记录）",
                   "width": 320,
                   "descendants": {
-                    "x1xQ14": {
-                      "enabled": false
+                    "FlBwb/hZiF1": {
+                      "content": "未同步"
+                    },
+                    "G9lJk/hZiF1": {
+                      "content": "未同步"
+                    },
+                    "K5adv/hZiF1": {
+                      "content": "未同步"
+                    },
+                    "l7qF2C/hZiF1": {
+                      "content": "未同步"
+                    },
+                    "s7j6b/hZiF1": {
+                      "content": "未同步"
+                    },
+                    "uWLFi/hZiF1": {
+                      "content": "未同步"
                     },
                     "BtJPS": {
                       "enabled": false
@@ -36426,6 +36736,41 @@
                     "d4MOB": {
                       "enabled": true
                     },
+                    "dgZWW": {
+                      "opacity": 0.5
+                    },
+                    "K5adv/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "K5adv/n3fyDN": {
+                      "enabled": false
+                    },
+                    "l7qF2C/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "l7qF2C/n3fyDN": {
+                      "enabled": false
+                    },
+                    "s7j6b/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "s7j6b/n3fyDN": {
+                      "enabled": false
+                    },
+                    "uWLFi/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "uWLFi/n3fyDN": {
+                      "enabled": false
+                    },
                     "f0GcOH": {
                       "enabled": true
                     },
@@ -36433,7 +36778,7 @@
                       "content": "已同步 3 条"
                     },
                     "Wzopd": {
-                      "content": "同步新标记 · 影视 → 书 → 游戏"
+                      "content": "只勾了电影、剧集：只同步影视的看过、在看两步"
                     },
                     "YZfW3": {
                       "enabled": false
@@ -36453,9 +36798,6 @@
                   "name": "完成",
                   "width": 320,
                   "descendants": {
-                    "qpkFF": {
-                      "content": "上次同步：2026-10-24 09:12 · 之后只拉新标记"
-                    },
                     "rQxjF": {
                       "enabled": true
                     },
@@ -36477,9 +36819,6 @@
                   "name": "错误",
                   "width": 320,
                   "descendants": {
-                    "x1xQ14": {
-                      "enabled": false
-                    },
                     "gpROK": {
                       "enabled": true
                     },
@@ -36488,6 +36827,72 @@
                     },
                     "b2QV9j/qYTrZ": {
                       "content": "全量导入"
+                    }
+                  }
+                },
+                {
+                  "id": "niBaq",
+                  "type": "ref",
+                  "ref": "S7IhdV",
+                  "name": "未选类别",
+                  "width": 320,
+                  "descendants": {
+                    "FlBwb/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "FlBwb/n3fyDN": {
+                      "enabled": false
+                    },
+                    "G9lJk/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "G9lJk/n3fyDN": {
+                      "enabled": false
+                    },
+                    "K5adv/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "K5adv/n3fyDN": {
+                      "enabled": false
+                    },
+                    "l7qF2C/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "l7qF2C/n3fyDN": {
+                      "enabled": false
+                    },
+                    "s7j6b/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "s7j6b/n3fyDN": {
+                      "enabled": false
+                    },
+                    "uWLFi/W72cU": {
+                      "fill": "$surface",
+                      "stroke": "$input-border",
+                      "strokeWidth": 1
+                    },
+                    "uWLFi/n3fyDN": {
+                      "enabled": false
+                    },
+                    "nn1Sg": {
+                      "enabled": true
+                    },
+                    "BtJPS": {
+                      "opacity": 0.5
+                    },
+                    "b2QV9j": {
+                      "opacity": 0.5
                     }
                   }
                 }

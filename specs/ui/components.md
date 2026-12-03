@@ -24,6 +24,7 @@
 |-----------|-----------|----------------|---------|
 | `Button/Primary` · `Secondary` · `Outline` · `Ghost` · `Danger` · `GhostDanger` | `Button` | `variant`；`icon?`（图标名，lucide）；`children`；底层为 `SpecularButton`，参数见"按钮质感参数" | 全部页面。Outline = 弹窗"取消"；GhostDanger = 设置抽屉"删除文章" |
 | `IconButton/Ghost` · `Outline` · `/Ghost/Checked` | `IconButton` | `variant`；`icon`；`aria-label`（必填）；`size`：`sm` 28px（桌面）/ `touch` 44px（手机）；`checked?`（传了即开关：`role="switch"` + `aria-checked`，为真时 `accent-soft` 底 + `accent` 图标，对应设计稿 `/Ghost/Checked`，**不是 variant**） | 工具栏按钮（含"实况照片"开关）、关闭、列表行"更多操作"（`⋯`）、顶栏图标、轻提示关闭。已实现：`src/components/ui/IconButton.tsx`（图标 `ink-muted`，悬停 `surface-sunken` 底 + `ink`；Outline 1px `line-strong`；父元素可设 `--icon-button-ink` 改图标色，Toast 设为 `currentColor`；`checked` 开关态 Sprint 6 已实现） |
+| `LivePhotoIcon` | `LivePhotoIcon`（`src/components/ui/LivePhotoIcon.tsx`，登记在 `icons.ts` 为 `live-photo`） | 与 lucide 图标相同（`size`、`strokeWidth`、`className` 等）；实况照片专用图标：虚线外圈（r=9）+ 实线中圈（r=5）+ 圆点（r=1），描边 `currentColor`。设计稿为 24×24 图标组件，实例按所在位置改尺寸与描边色 | `LiveBadge` 两种状态、`EditorToolbar` 实况开关 |
 | `StatusBadge/Draft` · `Published` · `Modified` | `StatusBadge` | `status`：`draft` / `published` / `modified`（已发布 · 有未发布修改）；配色见 design-tokens"文章状态配色" | 文章列表、写文章页顶栏、04 主按钮变体。已实现：`src/components/ui/StatusBadge.tsx`（含 `badgeStatus(status, hasUnpublishedChanges)`） |
 | `TagChip` | `TagChip` | `label`（`onRemove` 时带 × "删除标签 X"；`href` 时为链接，读者端标签入口，F-002）。已实现：`src/components/ui/TagChip.tsx`；设置抽屉的 `TagInput` 在 `src/components/admin/editor/TagInput.tsx` | 首页标签入口、设置抽屉标签输入 |
 | `Field` | `Field` | `label`；`hint?`；`error?`；`children`（输入控件） | 登录表单、设置抽屉（slug、日期）、04 校验。已实现：`src/components/ui/Field.tsx`（给唯一子控件补 id / `aria-invalid` / `aria-describedby` 与输入框样式 `FIELD_CONTROL_CLASS`；手机 16px 断点用 `md`（768px），与全站移动端定义一致）。2026-10-22 起标签 `ink`、间距 8，输入框加轻投影与 `accent` 悬停光晕（见 design-tokens"输入框质感"，待 Sprint 9 任务 5 实现） |
@@ -495,8 +496,9 @@
 
 | 日期 | 变更 | 作者 |
 |------|------|------|
+| 2026-12-03 | admin.pen 同步：新增图标组件 `LivePhotoIcon`；`LiveBadge` 两种状态改为圆形只留图标，`EditorToolbar` / `/Mobile` 实况开关改用该图标（[live-photo-icon](../backlog/live-photo-icon.md)） | miraclehifi |
 | 2026-12-03 | `LiveBadge` 去掉 "LIVE" 文字，只保留图标：圆形 24×24，读屏读视觉隐藏的"实况照片"（[live-photo-icon](../backlog/live-photo-icon.md)） | miraclehifi |
-| 2026-12-03 | 实况照片换用专用图标 `live-photo`（`LivePhotoIcon`，登记在图标表）：`LiveBadge` 两种状态、`EditorToolbar` 实况开关（[live-photo-icon](../backlog/live-photo-icon.md)）；admin.pen 待同步 | miraclehifi |
+| 2026-12-03 | 实况照片换用专用图标 `live-photo`（`LivePhotoIcon`，登记在图标表）：`LiveBadge` 两种状态、`EditorToolbar` 实况开关（[live-photo-icon](../backlog/live-photo-icon.md)） | miraclehifi |
 | 2026-10-27 | code-review 清理：`StarRating/Small` 使用方改为 `MediaEntryRow`、`MediaPoster` 背面；海报墙参数去掉对已删 `MediaCard` 与悬停片名的引用 | miraclehifi |
 | 2026-10-27 | 新增基础组件 `Checkbox`（`/Checked`、`/Default`、`/Disabled`，组件区按钮行旁）；`DoubanImportDialog` 加类别勾选（用 `Checkbox`），去掉统一"上次同步"行 | miraclehifi |
 | 2026-10-23 | 新增 `DoubanImportDialog`（组件区业务区块 Row 8，页面 11i；[douban-bulk-import](../backlog/douban-bulk-import.md)） | miraclehifi |

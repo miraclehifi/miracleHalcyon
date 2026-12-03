@@ -43,6 +43,8 @@
 - [x] 预览标题区显示日期 · 字数 · 阅读时长与标签，结构与读者页同一组件
 - [x] 读者页文章详情输出不变（reader-article 等 E2E 通过）
 
+设计稿：admin.pen `03` 预览区已同步（2026-12-03），03b 局部预览面板改页面底色。
+
 知识去向：规则 → admin-post-editor.md"预览区"、components.md `ArticleHeader`、markdown module-spec §4；测试 → US-04 TC-US04-27；实现 → `src/components/article/ArticleHeader.tsx`、`src/components/article/article-paper.ts`、`src/lib/markdown/worker.ts`
 
 ## 估算

@@ -43,7 +43,7 @@
 - [x] `LiveBadge` 未播放、播放中都显示新图标（`svg[data-icon="live-photo"]`），颜色跟随文字色
 - [x] 工具栏"实况照片"开关显示新图标，开关行为不变（UT-163 仍通过）
 - [x] `LiveBadge` 不显示任何文字，只有图标；圆形；读屏读视觉隐藏的"实况照片"（不用 `role="img"`）；播放中仍换底色
-- [ ] 设计稿 admin.pen 同步（作者正在编辑 admin.pen，本次不动，记为待办）
+- [x] 设计稿 admin.pen 同步（2026-12-03）：组件区新增 `LivePhotoIcon`（.pen 无虚线描边，外圈用 10 个小圆点表示）；`LiveBadge` / `LiveBadge/Playing` 改为 24×24 圆形只留图标；`IconButton/Ghost/Checked`、`EditorToolbar`、`EditorToolbar/Mobile` 实况开关改用该图标
 
 知识去向：图标规格 → components.md `LiveBadge`、`EditorToolbar`；实现 → `src/components/ui/LivePhotoIcon.tsx`（登记为 `live-photo`）
 
