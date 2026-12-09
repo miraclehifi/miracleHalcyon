@@ -61,11 +61,17 @@ npx wrangler secret put SITE_ORIGIN
 
 取数失败时构建失败，线上保持上一版。
 
-**发布后自动重建**：在 Workers Builds 为生产分支创建 Deploy Hook，把它的地址写入 Worker Secret（发布 / 发布更新 / 撤回 / 删除已发布文章后，后台会 POST 这个地址；失败只记日志，可在控制台手动重建）：
+**自动构建与发布后重建**（Workers Builds，Worker → 设置 → 构建）：
 
-```bash
-npx wrangler secret put DEPLOY_HOOK_URL
-```
+| 项 | 值 |
+|----|----|
+| Git 仓库 / 生产分支 | `miraclehifi/miracleHalcyon` / `main`（push 到 `main` 即自动构建部署） |
+| 构建命令 / 部署命令 | `npm run build` / `npx wrangler deploy` |
+| 构建变量 | `READER_API_ORIGIN`（站点地址） |
+| 预览构建 | 关闭（预览环境会绑定生产 D1 / R2） |
+| Deploy Hook | `publish-rebuild`，分支 `main` |
+
+把 Deploy Hook 地址写入**运行时**密钥 `DEPLOY_HOOK_URL`（控制台"运行时变量和密钥"，或 `npx wrangler secret put DEPLOY_HOOK_URL`）。发布 / 发布更新 / 撤回 / 删除已发布文章、书影音条目变化后，后台会 POST 这个地址触发重建；失败只记日志，可在控制台手动重建。
 
 **首次部署**：线上还没有接口时，构建变量设 `READER_BOOTSTRAP=1` 与 `READER_API_ORIGIN`；站点上线后删除 `READER_BOOTSTRAP`。部署前先执行待执行的 D1 迁移（[ddl-changes](specs/deploy/ddl-changes.md)）。
 
