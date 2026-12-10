@@ -46,3 +46,4 @@
 
 - 2026-12-10 完成：Sprint 13 任务 add-page-transitions；规则已吸收到 reader-shell.md"页面切换"、design-tokens.md"过渡"、US-01 BH-10 / TC-US01-10
 - SDD-Lite：单一 US（F-002 US-01）增量，无新 Domain、无架构变更。F-002 处于 validation，任务排入 Sprint 13（[add-page-transitions](../tasks/sprint-13/add-page-transitions.md)）
+- 2026-12-10 发布：push 33057f8 触发 Workers Builds，版本 a030d78c；线上冒烟与 TC-US01-10（chromium + webkit 8/8）通过

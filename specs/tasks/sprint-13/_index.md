@@ -1,6 +1,6 @@
 # Sprint 13：读者端页面切换过渡
 
-**状态**: completed（2026-12-10，待 code-review）
+**状态**: completed（2026-12-10，已发布 a030d78c，待 code-review）
 **创建**: 2026-12-10
 **Feature**: F-002 博客首页与阅读（增量 US-01 BH-10，[Backlog: page-transitions](../../backlog/page-transitions.md)）
 **规划方式**: SDD-Lite 增量（Story / Behaviors / 验收 / 页面规格已更新；无新 Domain、无架构变更）
