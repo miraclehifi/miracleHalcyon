@@ -19,7 +19,7 @@
 - [x] Worker `miracle-halcyon` 的 Workers Builds 连接 GitHub `miraclehifi/miracleHalcyon`，生产分支 `main`；构建命令 `npm run build`、部署命令 `npx wrangler deploy`
 - [x] 构建变量 `READER_API_ORIGIN=https://miracle-halcyon.miracle-halcyon.workers.dev`；不设 `READER_BOOTSTRAP`
 - [x] 为 `main` 创建 Deploy Hook，地址写入 Worker Secret `DEPLOY_HOOK_URL`
-- [ ] 手动触发一次 Deploy Hook，构建成功并上线新版本，读者页正常
+- [x] Workers Builds 首次构建成功并上线新版本，读者页正常（由 push 触发，验证构建流水线；Hook 触发见下一项）
 - [ ] 作者登录后发布 / 修改一篇文章，读者页自动更新（ADR-007 TC-US03-10 重建时长线上实测）
 
 ## 影响分析
@@ -34,6 +34,8 @@ SDD-Lite（运维配置，无代码变更，不建 Sprint 任务；与历次 dep
 ## 进展
 
 2026-12-09：控制台完成 Workers Builds 连接（GitHub 应用只授权本仓库）、构建变量、关闭预览构建、Deploy Hook `publish-rebuild`；作者在控制台写入运行时密钥 `DEPLOY_HOOK_URL`（`wrangler secret list` 确认存在）。README 补配置表。
+
+2026-12-09：push 提交 de1b6a5 触发首次 Workers Builds 构建，2 分 2 秒，版本 e556452f；D1 绑定生产库，四个运行时密钥保留；冒烟：/、/posts（3 篇）、/media、/api/shelf、/api/posts 200，/admin 302 跳登录，未知路径 404。
 
 ## 估算
 
