@@ -9,7 +9,7 @@ interface Props {
 const { current } = Astro.props;
 ---
 
-<header class="border-b border-line">
+<header data-site-header class="border-b border-line">
   <div class="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-[50px] max-md:h-[60px] max-md:pr-2 max-md:pl-5">
     <a href="/" class="font-body text-title-sm font-semibold text-ink">miracleHalcyon</a>
     <SiteNav current={current} />

@@ -5,6 +5,7 @@ import SiteFooter from "../components/reader/SiteFooter.astro";
 import SiteHeader from "../components/reader/SiteHeader.astro";
 import type { NavCurrent } from "../lib/reader/nav";
 import BaseLayout from "./BaseLayout.astro";
+import "../styles/page-transition.css";
 
 interface Props {
   title: string;
@@ -13,12 +14,38 @@ interface Props {
   back?: string; // `> cd ..` 的目标；首页不传
   clipX?: boolean; // 主体横向裁切（overflow-x: clip，不形成滚动容器）：书影音分类导航 GooeyNav 画布外扩 72px，手机上会撑出横向滚动
   width?: "narrow" | "list" | "wide" | "full"; // 主体版心：首页 640、列表 896、详情三栏 1338；full 满宽，左右 50（手机 20），与 SiteHeader 对齐
+  pageTransition?: boolean; // 是否参与页面切换过渡（reader-shell.md"页面切换"）：跨文档过渡要新旧两页都声明，不声明的页面进出都直接跳转
 }
-const { title, description, current, back, width = "list", clipX = false } = Astro.props;
+const { title, description, current, back, width = "list", clipX = false, pageTransition = true } = Astro.props;
 const widths = { narrow: "max-w-[640px]", list: "max-w-[896px]", wide: "max-w-[1338px]", full: "md:px-[50px]" };
 ---
 
 <BaseLayout title={title} description={description}>
+  <!-- 页面切换（reader-shell.md"页面切换"）：声明跨文档过渡（动画样式见 page-transition.css）；
+       顶栏只在换页时、且在视口内才单独分层，过渡结束或从往返缓存恢复后清除；放在 head 里，保证 pagereveal 监听在首帧前注册 -->
+  {pageTransition && <style is:inline slot="head">@view-transition { navigation: auto; }</style>}
+  <script is:inline slot="head">
+    (() => {
+      const header = () => document.querySelector("[data-site-header]");
+      const clear = () => {
+        const el = header();
+        if (el) el.style.viewTransitionName = "";
+      };
+      const name = (event) => {
+        const el = header();
+        if (!event.viewTransition || !el) return;
+        const { top, bottom } = el.getBoundingClientRect();
+        if (bottom <= 0 || top >= window.innerHeight) return;
+        el.style.viewTransitionName = "site-header";
+        event.viewTransition.finished.then(clear, clear);
+      };
+      addEventListener("pageswap", name);
+      addEventListener("pagereveal", name);
+      addEventListener("pageshow", (event) => {
+        if (event.persisted) clear();
+      });
+    })();
+  </script>
   <SiteHeader current={current} />
   <slot name="before-main" />
   <main class:list={["mx-auto w-full px-5 pt-14 pb-20 max-md:pt-8", widths[width], clipX && "overflow-x-clip"]}>

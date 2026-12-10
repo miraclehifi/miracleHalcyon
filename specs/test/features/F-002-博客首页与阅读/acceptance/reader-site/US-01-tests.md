@@ -3,8 +3,8 @@
 **US ID**: US-01
 **Story**: [story.md](../../../../../product/features/F-002-博客首页与阅读/stories/reader-site/US-01-reader-shell/story.md)
 **Behaviors**: [behaviors.md](../../../../../product/features/F-002-博客首页与阅读/stories/reader-site/US-01-reader-shell/behaviors.md)
-**最后更新**: 2026-10-15
-**Version Tag**: v1.0
+**最后更新**: 2026-12-10
+**Version Tag**: v1.1
 
 > 验收规格（非可执行代码）。数据见 [_fixtures.md](../_fixtures.md) `reader-fixture`；组件名以 design-ui 为准。
 > 导航结构见 [site-map.md](../../../../../ui/site-map.md)"全局导航"。
@@ -24,6 +24,7 @@
 | TC-US01-07 | SC-SHELL-08 | 未知路径返回 404 页 | P0 | e2e |
 | TC-US01-08 | SC-SHELL-09 | 读者端无后台入口 | P1 | e2e |
 | TC-US01-09 | SC-SHELL-02 | 读者页无交互区域不加载 React 运行时 | P1 | performance |
+| TC-US01-10 | SC-SHELL-10 | 站内换页过渡（顶栏分层、减弱动效、后台不启用） | P2 | ui-interaction |
 
 ---
 
@@ -308,6 +309,51 @@ await expect(page.getByRole('link', { name: '> cd ..' })).toHaveAttribute('href'
 
 ---
 
+### TC-US01-10: 站内换页过渡（顶栏分层、减弱动效、后台不启用）
+
+| 字段 | 值 |
+|------|------|
+| TC-ID | TC-US01-10 |
+| covers | SC-SHELL-10 |
+| Scenario | 站内换页过渡 |
+| Priority | P2 |
+| Version Tag | v1.0 |
+| Automation Feasibility | ✅ 适合自动化（只断言过渡发生与动画参数，不比对画面） |
+| type | ui-interaction |
+| Change History | 2026-12-10 v1.0 初始创建（[page-transitions](../../../../../backlog/page-transitions.md)） |
+
+**前置条件：**
+- 【环境前置】Chromium 与 WebKit；初始化脚本在每个新页面监听 `pagereveal`，记录 `event.viewTransition` 是否存在、过渡就绪时顶栏的 `view-transition-name` 与 `::view-transition-*(root)` 动画关键帧
+
+**步骤：**
+1. 访问 `/posts`，点顶栏站点名
+2. 在新页面执行 `history.back()`
+3. `/posts/hello` 滚到底部，点 `> cd ..`
+4. 以 `reducedMotion: 'reduce'` 从 `/posts` 点顶栏站点名
+4b. 从 `/posts` 点"书影音"，再点"文章"
+5. 进入 `/posts` 后点主题切换，读取切换中顶栏的 `view-transition-name`
+6. 访问 `/admin/login`，检查样式表
+
+**预期结果：**
+- 支持跨文档 View Transitions 的浏览器：步骤 1、2 新页面 `pagereveal` 带过渡；顶栏 `view-transition-name` 为 `site-header`，过渡结束后清除；新页 root 动画含 `translateY(8px)` → 无位移的关键帧
+- 不支持的浏览器：跳转正常完成，无报错（断言按 `CSSViewTransitionRule` 是否存在分支）
+- 步骤 3：新页面过渡中顶栏 `view-transition-name` 为 `site-header`，旧页顶栏不在视口内时不命名（新页过渡就绪时 `::view-transition-old(site-header)` 不存在）
+- 步骤 4：root 动画关键帧无 `transform`
+- 步骤 4b：进入 `/media` 与回到 `/posts` 的 `pagereveal` 均不带过渡
+- 步骤 5：主题切换期间顶栏 `view-transition-name` 为 `none`
+- 步骤 6：后台页样式表中没有 `@view-transition` 规则
+
+**playwright_hint：**
+```ts
+await page.addInitScript(() => addEventListener('pagereveal', (e) => { (window as any).vt = !!e.viewTransition; }));
+await page.getByRole('banner').getByRole('link', { name: 'miracleHalcyon' }).click();
+await expect.poll(() => page.evaluate(() => (window as any).vt)).toBe(true);
+```
+
+**清理：** 无（只读夹具）
+
+---
+
 ## 覆盖矩阵
 
 | SC-ID | TC |
@@ -321,6 +367,7 @@ await expect(page.getByRole('link', { name: '> cd ..' })).toHaveAttribute('href'
 | SC-SHELL-07 | TC-US01-06 |
 | SC-SHELL-08 | TC-US01-07 |
 | SC-SHELL-09 | TC-US01-08 |
+| SC-SHELL-10 | TC-US01-10 |
 
 ---
 
@@ -329,3 +376,4 @@ await expect(page.getByRole('link', { name: '> cd ..' })).toHaveAttribute('href'
 | 日期 | 版本 | 变更内容 | 作者 |
 |------|------|----------|------|
 | 2026-10-15 | 1.0 | 初始版本 | miraclehifi |
+| 2026-12-10 | 1.1 | 新增 TC-US01-10 站内换页过渡（[page-transitions](../../../../../backlog/page-transitions.md)） | miraclehifi |

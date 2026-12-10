@@ -17,10 +17,11 @@ const entries = groupShelf(data.entries)[type];
 const inProgress = entries.filter((e) => e.status === "in_progress").length;
 const tabs = SHELF_TYPES.map((t) => ({ label: TYPE_LABELS[t], href: shelfPath(t) }));
 const posters = entries.length > 0; // 有条目才挂海报墙岛与"按时间"按钮槽
+// 不参与页面切换过渡（reader-shell.md"页面切换"）：海报墙与分类导航自带入场动效；且 WebKit 在过渡中渲染海报墙会崩溃
 const title = type === "book" ? "书影音 · miracleHalcyon" : `${TYPE_LABELS[type]} · 书影音 · miracleHalcyon`;
 ---
 
-<ReaderLayout title={title} current="media" back="/" width="full" clipX>
+<ReaderLayout title={title} current="media" back="/" width="full" clipX pageTransition={false}>
   <div class="flex flex-col gap-8">
     <MediaHeader count={countLabel(type, entries.length, inProgress)} toggleSlot={posters} />
     <div class="flex items-start justify-between gap-4">

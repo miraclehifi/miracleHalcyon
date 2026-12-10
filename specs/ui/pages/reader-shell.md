@@ -37,6 +37,24 @@
 
 > 已实现（Sprint 4，add-theme-toggle；2026-10-15 改两态 + 扩散动画，[animated-theme-toggle](../../backlog/animated-theme-toggle.md)）：`src/layouts/BaseLayout.astro` 内联脚本、`src/components/reader/ThemeToggle.astro`（原生脚本）、`src/lib/reader/theme-toggle.ts`、`src/styles/global.css`（过渡样式）。
 
+## 页面切换
+
+读者端站内跳转（点链接、浏览器前进 / 后退）用浏览器原生跨文档 View Transitions 过渡，不引入客户端路由。
+
+| 项 | 规则 |
+|----|------|
+| 分层 | 顶栏单独一层（`view-transition-name: site-header`），其余内容为整页一层；页脚、`> cd ..` 随整页过渡 |
+| 整页 | 旧页淡出 120ms `cubic-bezier(0.4, 0, 1, 1)`；新页延迟 90ms 后淡入并从下方 8px 上移到位，260ms `cubic-bezier(0.2, 0, 0, 1)`；总时长约 350ms |
+| 顶栏 | 位置不动，新旧顶栏交叉淡化 200ms `ease`（只有当前项高亮变化可见） |
+| 顶栏命名时机 | 只在换页时（旧页 `pageswap`、新页 `pagereveal`）且顶栏在视口内才命名，过渡结束或页面从往返缓存恢复后清除；顶栏不在视口内的一侧不命名，避免顶栏从屏幕外飞入 / 飞出，也不影响主题切换的扩散动画 |
+| 减弱动效 | `prefers-reduced-motion: reduce` 时新旧页同时交叉淡化 200ms `ease`，无位移、无延迟 |
+| 降级 | 不支持跨文档 View Transitions 的浏览器照常整页跳转 |
+| 范围 | 只在读者端（`ReaderLayout`）启用；后台不启用；页内锚点（目录）不触发 |
+| 书影音页不参与 | `/media`、`/media/{type}` 不声明过渡，进出都直接跳转：海报墙与分类导航已有入场动效，叠加整页淡入是重复动效；且 WebKit 在过渡中渲染海报墙会崩溃（2026-12-10 实测 Playwright WebKit） |
+| 设计稿 | 画不出动画，不改设计稿 |
+
+> 已实现（Sprint 13，add-page-transitions，[page-transitions](../../backlog/page-transitions.md)）：`src/styles/page-transition.css`、`src/layouts/ReaderLayout.astro`（`pageTransition` 属性、head 内联声明与脚本）、`src/components/reader/MediaPage.astro`（不参与）、`src/layouts/BaseLayout.astro`（`head` 插槽）。
+
 ## 页脚 `SiteFooter`
 
 站点名、签名一句话、版权"© 2026 miracleHalcyon"、RSS / GitHub 文字链接；上边框 `line`，内边距 32px 0 48px。
@@ -76,3 +94,4 @@
 | 日期 | 变更 | 作者 |
 |------|------|------|
 | 2026-10-15 | 初始版本（F-002 design-ui） | miraclehifi |
+| 2026-12-10 | 新增"页面切换"（[page-transitions](../../backlog/page-transitions.md)） | miraclehifi |

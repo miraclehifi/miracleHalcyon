@@ -90,7 +90,7 @@
 |----|------|
 | 焦点环 | `:focus-visible` 时 2px `focus` 实线描边，外扩 2px（`outline: 2px solid; outline-offset: 2px`）；鼠标点击不显示；强制颜色模式下保留系统颜色 |
 | 链接 | 默认无下划线；hover 时出现 1px 底边线（`border-block-end: 1px solid currentColor`） |
-| 过渡 | 统一 `0.2s ease`，只过渡颜色、透明度、边框；例外：按钮边缘光跟随指针、按下缩放到 0.97（`0.25s`）；文章卡片 `PostCard` 悬停的双层错位（`transform` 位移 4px，`0.3s ease-out`）、动态照片播放时放大 1.06 倍（`0.3s ease-out`）、书影音卡片封面悬停放大 1.04 倍（`0.3s ease`）、组图网格悬停聚光（见"组图网格"）、组图手风琴展开（见"组图手风琴"）、灯箱层叠切换（见"灯箱层叠"）、图片加载渐显（见"图片加载"）、悬停提示弹出与组内滑动（见"悬停提示"）、输入框悬停光晕（见"输入框质感"）、评分星切换（滑动、拉伸、弹跳、眨眼，见 components.md"评分动效参数"）、文章列表入场（行从下方 12px 缩放 0.8 弹入，弹簧曲线 620ms，逐行错开 50ms，只在列表首次进入视口及筛选 / 翻页后播放，见 components.md"列表动效参数"）、后台列表行滑动（跟手位移、松手弹簧 0.3s、删除块跃出、删除后高度折叠 200ms，见 components.md"行滑动参数"）；`prefers-reduced-motion` 时例外项都去掉位移 / 缩放，只保留颜色或透明度变化（按钮边缘光停在静止位置，列表入场只渐显、不错开，行滑动松手后 0.2s ease-out 归位、无回弹无跃出） |
+| 过渡 | 统一 `0.2s ease`，只过渡颜色、透明度、边框；例外：按钮边缘光跟随指针、按下缩放到 0.97（`0.25s`）；文章卡片 `PostCard` 悬停的双层错位（`transform` 位移 4px，`0.3s ease-out`）、动态照片播放时放大 1.06 倍（`0.3s ease-out`）、书影音卡片封面悬停放大 1.04 倍（`0.3s ease`）、组图网格悬停聚光（见"组图网格"）、组图手风琴展开（见"组图手风琴"）、灯箱层叠切换（见"灯箱层叠"）、图片加载渐显（见"图片加载"）、悬停提示弹出与组内滑动（见"悬停提示"）、输入框悬停光晕（见"输入框质感"）、评分星切换（滑动、拉伸、弹跳、眨眼，见 components.md"评分动效参数"）、文章列表入场（行从下方 12px 缩放 0.8 弹入，弹簧曲线 620ms，逐行错开 50ms，只在列表首次进入视口及筛选 / 翻页后播放，见 components.md"列表动效参数"）、读者端页面切换（旧页淡出、新页上移 8px 淡入，约 350ms，见 reader-shell.md"页面切换"）、后台列表行滑动（跟手位移、松手弹簧 0.3s、删除块跃出、删除后高度折叠 200ms，见 components.md"行滑动参数"）；`prefers-reduced-motion` 时例外项都去掉位移 / 缩放，只保留颜色或透明度变化（按钮边缘光停在静止位置，列表入场只渐显、不错开，页面切换只交叉淡化，行滑动松手后 0.2s ease-out 归位、无回弹无跃出） |
 | 可点区域 | 桌面 ≥ 28×28px；触屏 ≥ 44×44px（图标保持 16–20px，可点框扩大） |
 | 轻提示 | 成功类 4 秒后自动消失（`role="status"`）；带撤销的（`Toast/Undo`）6 秒后消失，悬停或聚焦时暂停计时（`role="status"`）；错误类常驻，直到用户点 × 关闭或重新操作（`role="alert"`）；警示类（"做成了但打了折扣"，如实况视频被丢弃）同样常驻、可关闭，`role="status"` |
 
@@ -244,3 +244,4 @@
 | 2026-10-22 | 强调色由暖棕改为蓝：`accent` / `focus` `#2563EB` / `#60A5FA`，`accent-soft` `#EFF6FF` / `#1E2B3F`；对比度重新验证（[Backlog](../backlog/restyle-blue-accent.md)） | miraclehifi |
 | 2026-10-22 | 新增 `flip-surface`、`flip-ink` 与"海报墙"一节，视觉例外补海报墙（[media-poster-wall](../backlog/media-poster-wall.md)） | miraclehifi |
 | 2026-10-22 | 新增 `rating-star`、`rating-face`；过渡例外补评分星切换（[Backlog](../backlog/rating-face-stars.md)） | miraclehifi |
+| 2026-12-10 | "过渡"例外补读者端页面切换（跨文档 View Transitions），减弱动效时只交叉淡化（[Backlog](../backlog/page-transitions.md)） | miraclehifi |
