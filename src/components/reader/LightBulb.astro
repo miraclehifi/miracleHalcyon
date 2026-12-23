@@ -1,5 +1,6 @@
 ---
 // LightBulb（components.md"读者端区块"，admin.pen 组件区）：完整 #bulb / 破碎 #bulb-broken 两个图形，页面上每个灯泡用 <use> 引用
+// 破碎即熄灭：玻璃填页面底色（不透明，避免透出后面的灯泡），只有灯丝保留主题色
 // 坐标系取自作者给的原图；线宽换算：46px 宽时 1 单位 ≈ 0.06px
 const viewBox = "370 354 760 1290";
 const right = "C955 361 1122 532 1122 742 C1122 860 1060 970 990 1090 C972 1120 962 1145 959 1185 C955 1235 940 1270 910 1298 Z";
@@ -52,7 +53,7 @@ const threads = [0, 45, 89]
         <path
           stroke-width="18"
           stroke-linejoin="miter"
-          style="fill: var(--bulb-glass)"
+          style="fill: var(--bg)"
           d={`${neck} C460 1005 420 935 397 855 L476 908 L515 889 L531 910 L546 874 L589 824 L574 783 L564 678 L577 648 L632 616 L534 610 L516 590 L528 551 L453 514 C520 420 630 361 750 361 ${right}`}
         ></path>
         <path

@@ -1,0 +1,15 @@
+---
+// BlackoutScene（reader-post-list.md"停电彩蛋"）：两侧灯泡全碎后显示，行为见 blackout.ts。垂灯引用 LightBulb 的 #bulb 图形
+import "../../styles/blackout.css";
+---
+
+<div data-blackout hidden class="blackout">
+  <div class="blackout-dark" aria-hidden="true"></div>
+  <div class="blackout-drop">
+    <button type="button" class="blackout-lamp">
+      <span class="blackout-wire" aria-hidden="true"></span>
+      <svg viewBox="0 0 46 78" aria-hidden="true" focusable="false"><use href="#bulb"></use></svg>
+      <span class="blackout-label font-mono text-ui">&gt; lights --on</span>
+    </button>
+  </div>
+</div>

@@ -33,6 +33,22 @@
   --flip-surface: light-dark(#ffffff, #27272a);
   --flip-ink: light-dark(#262626, #f5f5f5);
   --bulb-glass: light-dark(#bfe5ff, #6f9bbf);
+  --bulb-glass-red: light-dark(#ff9999, #cc6666);
+  --bulb-glass-orange: light-dark(#ffcc99, #cc9966);
+  --bulb-glass-yellow: light-dark(#ffff99, #999966);
+  --bulb-glass-green: light-dark(#ccff99, #669966);
+  --bulb-glass-teal: light-dark(#99ffcc, #669999);
+  --bulb-glass-blue: light-dark(#99ccff, #6699cc);
+  --bulb-glass-purple: light-dark(#cc99ff, #9966cc);
+  --bulb-glass-pink: light-dark(#ff99cc, #cc6699);
+  --bulb-filament-red: light-dark(#cc0000, #990000);
+  --bulb-filament-orange: light-dark(#cc6600, #993300);
+  --bulb-filament-yellow: light-dark(#999900, #666600);
+  --bulb-filament-green: light-dark(#339900, #006600);
+  --bulb-filament-teal: light-dark(#009966, #006666);
+  --bulb-filament-blue: light-dark(#0066ff, #003399);
+  --bulb-filament-purple: light-dark(#6600cc, #330099);
+  --bulb-filament-pink: light-dark(#cc0066, #990066);
   --bulb-line: light-dark(#000000, #ffffff);
   --bulb-filament: light-dark(#0050ff, #b8f1ff);
 

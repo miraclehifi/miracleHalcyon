@@ -52,4 +52,33 @@ describe("灯泡堆叠", () => {
     expect(pile.bulbs[0].y).toBeGreaterThan(start);
     expect(pile.settled).toBe(false);
   });
+
+  it.each([1, 7])("落定后弹起会重新落下，再次落定时仍在墙内、互不重叠（种子 %i）", (seed) => {
+    const pile = createPile(496, seeded(seed));
+    pile.settle(20, 1080);
+    const top = () => Math.min(...pile.bulbs.map(({ y }) => y));
+    const before = top();
+
+    pile.toss();
+    expect(pile.settled).toBe(false);
+    let highest = before;
+    for (let i = 0; i < 1200 && !pile.settled; i++) {
+      pile.toss(); // 连续滚动：还在空中的不再弹，不会越飞越高
+      if (i > 120) break;
+      pile.step();
+      highest = Math.min(highest, top());
+    }
+    expect(highest).toBeLessThan(before - 60);
+    expect(highest).toBeGreaterThan(-700);
+
+    pile.settle(20, 1080);
+    expect(pile.bulbs).toHaveLength(20);
+    for (const { x, y } of pile.bulbs) {
+      expect(x).toBeGreaterThan(15);
+      expect(x).toBeLessThan(481);
+      expect(y).toBeLessThan(-15);
+      expect(y).toBeGreaterThan(-320);
+    }
+    expect(maxOverlap(pile.bodies)).toBeLessThan(3);
+  });
 });

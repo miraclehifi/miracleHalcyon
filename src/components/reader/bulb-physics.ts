@@ -6,7 +6,8 @@ const { Bodies, Body, Composite, Engine, Sleeping, Vertices } = Matter;
 
 const STEP = 1000 / 60;
 const DROP_EVERY = 10; // 相邻两次投放至少间隔的步数
-const MAX_QUIET_STEPS = 600; // 最后一次投放后仍有灯泡微微晃动时，到点直接视为落定，避免一直占用动画帧
+const MAX_QUIET_STEPS = 600; // 最后一次投放或弹起后仍有灯泡微微晃动时，到点直接视为落定，避免一直占用动画帧
+const TOSS_AGAIN = 60; // 同一个灯泡两次弹起至少间隔的步数，避免连续滚动时越飞越高
 const HALF = { width: 23, height: 39 }; // 图形 46×78 的一半
 
 // 刚体外形（图形左上角为原点）：玻璃是圆，颈部、灯头、触点是三段凸多边形
@@ -40,6 +41,7 @@ export interface Pile {
   readonly bodies: readonly Matter.Body[];
   readonly settled: boolean;
   drop(height: number): void; // 从地面以上 height 处再往上投放一个
+  toss(): void; // 把落在堆里的灯泡弹起，让它们重新落下；还在空中的不动
   step(): void;
   request(total: number): void; // 累计要投放到 total 个，由 advance 按间隔投放
   advance(height: number): void; // 走一步，需要时投放
@@ -66,6 +68,9 @@ export function createPile(width: number, random: () => number = Math.random): P
   let toCenter = { x: 0, y: 0 }; // 质心 → 图形中心（未旋转时）；每个灯泡外形相同
   let requested = 0;
   let sinceDrop = DROP_EVERY;
+  let quiet = 0; // 距上次投放或弹起的步数
+  let clock = 0;
+  const tossedAt = new Map<Matter.Body, number>();
 
   const pile: Pile = {
     bodies,
@@ -82,7 +87,7 @@ export function createPile(width: number, random: () => number = Math.random): P
     },
     get settled() {
       if (bodies.length < requested) return false;
-      return sinceDrop >= MAX_QUIET_STEPS || bodies.every((body) => body.isSleeping);
+      return quiet >= MAX_QUIET_STEPS || bodies.every((body) => body.isSleeping);
     },
     drop(height) {
       const parts = [Bodies.circle(23, 23.3, 23.1), polygon(NECK), polygon(BASE), polygon(TIP)];
@@ -96,10 +101,23 @@ export function createPile(width: number, random: () => number = Math.random): P
       Composite.add(engine.world, body);
       requested = Math.max(requested, bodies.length);
       sinceDrop = 0;
+      quiet = 0;
+    },
+    toss() {
+      for (const body of bodies) {
+        if (body.speed > 3 || clock - (tossedAt.get(body) ?? -TOSS_AGAIN) < TOSS_AGAIN) continue;
+        Sleeping.set(body, false);
+        Body.setVelocity(body, { x: (random() - 0.5) * 3, y: -6 - random() * 6 });
+        Body.setAngularVelocity(body, (random() - 0.5) * 0.16);
+        tossedAt.set(body, clock);
+        quiet = 0;
+      }
     },
     step() {
       Engine.update(engine, STEP);
       sinceDrop++;
+      quiet++;
+      clock++;
     },
     request(total) {
       requested = Math.max(requested, total);

@@ -1,6 +1,6 @@
 # Sprint 14：文章列表页两侧灯泡
 
-**状态**: completed（2026-12-23，待 code-review、发布）
+**状态**: completed（2026-12-23，随提交发布，待 code-review）
 **创建**: 2026-12-23
 **Feature**: F-002 博客首页与阅读（增量 US-04 BH-11–14，[Backlog: falling-bulbs](../../backlog/falling-bulbs.md)）
 **规划方式**: SDD-Lite 增量（Story / Behaviors / 验收 / 页面规格与设计稿已更新；无新 Domain、无架构变更）
@@ -14,6 +14,8 @@
 |---|------|------|------|---------|------|------|
 | 1 | [add-falling-bulbs](add-falling-bulbs.md) | 两侧灯泡滚动下落、堆叠、窄屏与减弱动效 | FRONTEND | 表现层 | — | completed |
 | 2 | [break-bulb-on-click](break-bulb-on-click.md) | 点击灯泡碎裂 | FRONTEND | 表现层 | 1 | completed |
+| 3 | [toss-bulbs-on-scroll](toss-bulbs-on-scroll.md) | 灯泡固定在屏幕底部、每次滚动重新落下、破碎后熄灭 | FRONTEND | 表现层 | 1、2 | completed |
+| 4 | [add-blackout-easter-egg](add-blackout-easter-egg.md) | 连锁碎裂与停电彩蛋 | FRONTEND | 表现层 | 3 | completed |
 
 ## DoD（Sprint 级）
 

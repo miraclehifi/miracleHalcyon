@@ -19,7 +19,7 @@
 | [Sprint 11](sprint-11/_index.md) | completed（已发布，待 code-review） | 预览与读者端统一 | F-001 增量：写文章页预览改用读者文章详情同一张纸——纸张框、`ArticleHeader`、`prepareArticleHtml`、`.article-content`（[preview-match-reader](../backlog/preview-match-reader.md)） | 1 |
 | [Sprint 12](sprint-12/_index.md) | completed（已发布 8e7ef841） | Spotify 歌曲卡片 | F-001 增量 US-14：歌曲信息接口、`rehypeMusicCards` 卡片渲染、粘贴歌曲链接（[spotify-music-card](../backlog/spotify-music-card.md)） | 3 |
 | [Sprint 13](sprint-13/_index.md) | completed（已发布 a030d78c，待 code-review） | 读者端页面切换过渡 | F-002 增量 US-01 BH-10：跨文档 View Transitions，顶栏不动、旧页淡出新页上移淡入（[page-transitions](../backlog/page-transitions.md)） | 1 |
-| [Sprint 14](sprint-14/_index.md) | completed（待 code-review，未发布） | 文章列表页两侧灯泡 | F-002 增量 US-04 BH-11–14：滚动时两侧灯泡下落堆叠、减弱动效与窄屏处理、点击碎裂（[falling-bulbs](../backlog/falling-bulbs.md)） | 2 |
-| [Sprint 15](sprint-15/_index.md) | completed（待 code-review、发布） | 文章卡片细线框样式 | F-002 增量 US-04 BH-02、BH-09：`PostCard` 改为直角细线框 + 四角十字标记（[post-card-blueprint](../backlog/post-card-blueprint.md)） | 1 |
+| [Sprint 14](sprint-14/_index.md) | completed（已发布，待 code-review） | 文章列表页两侧灯泡 | F-002 增量 US-04 BH-11–14：滚动时两侧灯泡下落堆叠、减弱动效与窄屏处理、点击碎裂；BH-15 停电彩蛋（[falling-bulbs](../backlog/falling-bulbs.md)） | 4 |
+| [Sprint 15](sprint-15/_index.md) | completed（已发布 76f5de7，待 code-review） | 文章卡片细线框样式 | F-002 增量 US-04 BH-02、BH-09：`PostCard` 改为直角细线框 + 四角十字标记（[post-card-blueprint](../backlog/post-card-blueprint.md)） | 1 |
 
 规划方式：迭代递进（2026-10-13 作者选择）——只详细拆当前 Sprint，下一个 Sprint 在上一个完成后基于最新设计拆分。

@@ -11276,7 +11276,7 @@
                                       "stroke": "$bulb-line",
                                       "strokeWidth": 1.09,
                                       "strokeLinecap": "round",
-                                      "fill": "$bulb-glass",
+                                      "fill": "$bg",
                                       "geometry": "M590 1298c-30-28-45-63-49-113-3-40-13-65-31-95-50-85-90-155-113-235l79 53 39-19 16 21 15-36 43-50-15-41-10-105 13-30 55-32-98-6-18-20 12-39-75-37c67-94 177-153 297-153 205 0 372 171 372 381 0 118-62 228-132 348-18 30-28 55-31 95-4 50-19 85-49 113z",
                                       "viewBox": [
                                         370,
@@ -40857,7 +40857,11 @@
                       "type": "ref",
                       "ref": "c5X20",
                       "name": "SiteFooter",
-                      "width": "fill_container"
+                      "width": "fill_container",
+                      "padding": [
+                        32,
+                        462
+                      ]
                     }
                   ]
                 }
@@ -41300,7 +41304,7 @@
           "id": "NKr1g",
           "x": 6488,
           "y": 18001,
-          "name": "07c 文章 /posts · 两侧灯泡（滚到底，落定）",
+          "name": "07c 文章 /posts · 两侧灯泡（滚到底，堆在屏幕底部）",
           "theme": {
             "mode": "dark"
           },
@@ -41703,7 +41707,11 @@
                       "type": "ref",
                       "ref": "c5X20",
                       "name": "SiteFooter",
-                      "width": "fill_container"
+                      "width": "fill_container",
+                      "padding": [
+                        32,
+                        462
+                      ]
                     }
                   ]
                 }
@@ -41725,7 +41733,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 1",
                   "x": 330.91,
-                  "y": 881.4,
+                  "y": 1028.4,
                   "rotation": 285.9,
                   "descendants": {
                     "z7YCdC": {
@@ -41739,7 +41747,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 2",
                   "x": 240.32,
-                  "y": 881.5,
+                  "y": 1028.5,
                   "rotation": 285.7,
                   "descendants": {
                     "z7YCdC": {
@@ -41753,7 +41761,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 3",
                   "x": 360.09,
-                  "y": 925.64,
+                  "y": 1072.64,
                   "rotation": 74.1,
                   "descendants": {
                     "z7YCdC": {
@@ -41767,7 +41775,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 4",
                   "x": 143.78,
-                  "y": 881.56,
+                  "y": 1028.56,
                   "rotation": 285.6,
                   "descendants": {
                     "z7YCdC": {
@@ -41781,7 +41789,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 5",
                   "x": 249.04,
-                  "y": 917.75,
+                  "y": 1064.75,
                   "rotation": 105.8,
                   "descendants": {
                     "z7YCdC": {
@@ -41795,7 +41803,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 6",
                   "x": 150.94,
-                  "y": 851.2,
+                  "y": 998.2,
                   "rotation": 348.5,
                   "descendants": {
                     "z7YCdC": {
@@ -41809,7 +41817,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 7",
                   "x": 488.79,
-                  "y": 938.57,
+                  "y": 1085.57,
                   "rotation": 164.3,
                   "descendants": {
                     "z7YCdC": {
@@ -41823,7 +41831,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 8",
                   "x": 69.88,
-                  "y": 881.56,
+                  "y": 1028.56,
                   "rotation": 285.6,
                   "descendants": {
                     "z7YCdC": {
@@ -41837,7 +41845,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 9",
                   "x": 72.15,
-                  "y": 908.77,
+                  "y": 1055.77,
                   "rotation": 103.5,
                   "descendants": {
                     "z7YCdC": {
@@ -41851,7 +41859,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 10",
                   "x": 410.21,
-                  "y": 909.44,
+                  "y": 1056.44,
                   "rotation": 111.6,
                   "descendants": {
                     "z7YCdC": {
@@ -41865,7 +41873,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 11",
                   "x": 335.24,
-                  "y": 851.96,
+                  "y": 998.96,
                   "rotation": 351.6,
                   "descendants": {
                     "z7YCdC": {
@@ -41879,7 +41887,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 12",
                   "x": 413.78,
-                  "y": 847.82,
+                  "y": 994.82,
                   "rotation": 75,
                   "descendants": {
                     "z7YCdC": {
@@ -41893,7 +41901,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 13",
                   "x": 194.1,
-                  "y": 892.18,
+                  "y": 1039.18,
                   "rotation": 100.60000000000001,
                   "descendants": {
                     "z7YCdC": {
@@ -41907,7 +41915,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 14",
                   "x": 418.86,
-                  "y": 817.07,
+                  "y": 964.07,
                   "rotation": 274.1,
                   "descendants": {
                     "z7YCdC": {
@@ -41921,7 +41929,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 15",
                   "x": 262.61,
-                  "y": 866.34,
+                  "y": 1013.34,
                   "rotation": 84.9,
                   "descendants": {
                     "z7YCdC": {
@@ -41935,7 +41943,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 16",
                   "x": 227.17,
-                  "y": 853.34,
+                  "y": 1000.34,
                   "rotation": 108.6,
                   "descendants": {
                     "z7YCdC": {
@@ -41949,7 +41957,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 17",
                   "x": 293.62,
-                  "y": 828.94,
+                  "y": 975.94,
                   "rotation": 78.6,
                   "descendants": {
                     "z7YCdC": {
@@ -41963,7 +41971,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 18",
                   "x": 190.51,
-                  "y": 802.69,
+                  "y": 949.69,
                   "rotation": 293,
                   "descendants": {
                     "z7YCdC": {
@@ -41977,7 +41985,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 19",
                   "x": 10.71,
-                  "y": 905.9,
+                  "y": 1052.9,
                   "rotation": 113.2,
                   "descendants": {
                     "z7YCdC": {
@@ -41991,11 +41999,11 @@
                   "ref": "uUFQN",
                   "name": "Broken Bulb 20",
                   "x": 128.62,
-                  "y": 786.08,
+                  "y": 933.08,
                   "rotation": 311.7,
                   "descendants": {
                     "Kx9B0": {
-                      "fill": "$bulb-glass"
+                      "fill": "$bg"
                     }
                   }
                 }
@@ -42017,7 +42025,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 1",
                   "x": 334.81,
-                  "y": 881.4,
+                  "y": 1028.4,
                   "rotation": 285.9,
                   "descendants": {
                     "z7YCdC": {
@@ -42031,7 +42039,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 2",
                   "x": 340.65,
-                  "y": 925.96,
+                  "y": 1072.96,
                   "rotation": 74.4,
                   "descendants": {
                     "z7YCdC": {
@@ -42045,7 +42053,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 3",
                   "x": -5.59,
-                  "y": 925.71,
+                  "y": 1072.71,
                   "rotation": 74.2,
                   "descendants": {
                     "z7YCdC": {
@@ -42059,7 +42067,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 4",
                   "x": 88.13,
-                  "y": 925.79,
+                  "y": 1072.79,
                   "rotation": 74.3,
                   "descendants": {
                     "z7YCdC": {
@@ -42073,7 +42081,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 5",
                   "x": 240.36,
-                  "y": 881.45,
+                  "y": 1028.45,
                   "rotation": 285.8,
                   "descendants": {
                     "z7YCdC": {
@@ -42087,7 +42095,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 6",
                   "x": 74.55,
-                  "y": 922.9,
+                  "y": 1069.9,
                   "rotation": 134.3,
                   "descendants": {
                     "z7YCdC": {
@@ -42101,7 +42109,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 7",
                   "x": 106.56,
-                  "y": 868.06,
+                  "y": 1015.06,
                   "rotation": 42.2,
                   "descendants": {
                     "z7YCdC": {
@@ -42115,7 +42123,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 8",
                   "x": 68.37,
-                  "y": 811,
+                  "y": 958,
                   "rotation": 314.8,
                   "descendants": {
                     "z7YCdC": {
@@ -42129,7 +42137,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 9",
                   "x": 249.69,
-                  "y": 919.1,
+                  "y": 1066.1,
                   "rotation": 105.9,
                   "descendants": {
                     "z7YCdC": {
@@ -42143,7 +42151,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 10",
                   "x": 386.54,
-                  "y": 877.78,
+                  "y": 1024.78,
                   "rotation": 32.8,
                   "descendants": {
                     "z7YCdC": {
@@ -42157,7 +42165,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 11",
                   "x": 228.73,
-                  "y": 832.15,
+                  "y": 979.15,
                   "rotation": 302.5,
                   "descendants": {
                     "z7YCdC": {
@@ -42171,7 +42179,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 12",
                   "x": 500.35,
-                  "y": 926.32,
+                  "y": 1073.32,
                   "rotation": 191.9,
                   "descendants": {
                     "z7YCdC": {
@@ -42185,7 +42193,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 13",
                   "x": 321.88,
-                  "y": 895.45,
+                  "y": 1042.45,
                   "rotation": 92.6,
                   "descendants": {
                     "z7YCdC": {
@@ -42199,7 +42207,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 14",
                   "x": 234.25,
-                  "y": 859.9,
+                  "y": 1006.9,
                   "rotation": 73.4,
                   "descendants": {
                     "z7YCdC": {
@@ -42213,7 +42221,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 15",
                   "x": 458.81,
-                  "y": 817.52,
+                  "y": 964.52,
                   "rotation": 277,
                   "descendants": {
                     "z7YCdC": {
@@ -42227,7 +42235,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 16",
                   "x": 5.14,
-                  "y": 806.2,
+                  "y": 953.2,
                   "rotation": 348.5,
                   "descendants": {
                     "z7YCdC": {
@@ -42241,7 +42249,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 17",
                   "x": 264.68,
-                  "y": 817.91,
+                  "y": 964.91,
                   "rotation": 53.4,
                   "descendants": {
                     "z7YCdC": {
@@ -42255,7 +42263,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 18",
                   "x": 171.2,
-                  "y": 877.52,
+                  "y": 1024.52,
                   "rotation": 122.40000000000002,
                   "descendants": {
                     "z7YCdC": {
@@ -42269,7 +42277,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 19",
                   "x": 254.58,
-                  "y": 833.87,
+                  "y": 980.87,
                   "rotation": 154.9,
                   "descendants": {
                     "z7YCdC": {
@@ -42286,7 +42294,7 @@
           "id": "HqUVj",
           "x": 8488,
           "y": 18001,
-          "name": "07d 文章 /posts · 两侧灯泡（1440，亮色，落定）",
+          "name": "07d 文章 /posts · 两侧灯泡（1440，亮色，堆在屏幕底部）",
           "theme": {
             "mode": "light"
           },
@@ -42689,7 +42697,11 @@
                       "type": "ref",
                       "ref": "c5X20",
                       "name": "SiteFooter",
-                      "width": "fill_container"
+                      "width": "fill_container",
+                      "padding": [
+                        32,
+                        222
+                      ]
                     }
                   ]
                 }
@@ -42711,7 +42723,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 1",
                   "x": 249.29,
-                  "y": 701.67,
+                  "y": 848.67,
                   "rotation": 285.4,
                   "descendants": {
                     "z7YCdC": {
@@ -42725,7 +42737,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 2",
                   "x": 174.98,
-                  "y": 701.66,
+                  "y": 848.66,
                   "rotation": 285.6,
                   "descendants": {
                     "z7YCdC": {
@@ -42739,7 +42751,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 3",
                   "x": 100.87,
-                  "y": 702.04,
+                  "y": 849.04,
                   "rotation": 284.2,
                   "descendants": {
                     "z7YCdC": {
@@ -42753,7 +42765,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 4",
                   "x": 7.19,
-                  "y": 670.61,
+                  "y": 817.61,
                   "rotation": 344.2,
                   "descendants": {
                     "z7YCdC": {
@@ -42767,7 +42779,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 5",
                   "x": 142.38,
-                  "y": 653.48,
+                  "y": 800.48,
                   "rotation": 319.7,
                   "descendants": {
                     "z7YCdC": {
@@ -42781,7 +42793,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 6",
                   "x": 109.5,
-                  "y": 653.32,
+                  "y": 800.32,
                   "rotation": 293.8,
                   "descendants": {
                     "z7YCdC": {
@@ -42795,7 +42807,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 7",
                   "x": 237.44,
-                  "y": 651.82,
+                  "y": 798.82,
                   "rotation": 304.6,
                   "descendants": {
                     "z7YCdC": {
@@ -42809,7 +42821,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 8",
                   "x": 82.41,
-                  "y": 650.67,
+                  "y": 797.67,
                   "rotation": 249.3,
                   "descendants": {
                     "z7YCdC": {
@@ -42823,7 +42835,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 9",
                   "x": 122.1,
-                  "y": 622.63,
+                  "y": 769.63,
                   "rotation": 253.1,
                   "descendants": {
                     "z7YCdC": {
@@ -42837,7 +42849,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 10",
                   "x": 180.99,
-                  "y": 700.14,
+                  "y": 847.14,
                   "rotation": 124.49999999999999,
                   "descendants": {
                     "z7YCdC": {
@@ -42863,7 +42875,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 1",
                   "x": 89.62,
-                  "y": 701.6,
+                  "y": 848.6,
                   "rotation": 285.7,
                   "descendants": {
                     "z7YCdC": {
@@ -42877,7 +42889,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 2",
                   "x": 118.31,
-                  "y": 745.71,
+                  "y": 892.71,
                   "rotation": 74.2,
                   "descendants": {
                     "z7YCdC": {
@@ -42891,7 +42903,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 3",
                   "x": 82.62,
-                  "y": 677.51,
+                  "y": 824.51,
                   "rotation": 6.2,
                   "descendants": {
                     "z7YCdC": {
@@ -42905,7 +42917,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 4",
                   "x": 247.27,
-                  "y": 758.9,
+                  "y": 905.9,
                   "rotation": 163.1,
                   "descendants": {
                     "z7YCdC": {
@@ -42919,7 +42931,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 5",
                   "x": 26.27,
-                  "y": 664.52,
+                  "y": 811.52,
                   "rotation": 329,
                   "descendants": {
                     "z7YCdC": {
@@ -42933,7 +42945,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 6",
                   "x": 136.99,
-                  "y": 687.98,
+                  "y": 834.98,
                   "rotation": 42.1,
                   "descendants": {
                     "z7YCdC": {
@@ -42947,7 +42959,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 7",
                   "x": 208.63,
-                  "y": 631.6,
+                  "y": 778.6,
                   "rotation": 343.1,
                   "descendants": {
                     "z7YCdC": {
@@ -42961,7 +42973,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 8",
                   "x": 24.73,
-                  "y": 670.39,
+                  "y": 817.39,
                   "rotation": 74.3,
                   "descendants": {
                     "z7YCdC": {
@@ -42975,7 +42987,7 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 9",
                   "x": 166.36,
-                  "y": 653.34,
+                  "y": 800.34,
                   "rotation": 237.9,
                   "descendants": {
                     "z7YCdC": {
@@ -42989,13 +43001,1104 @@
                   "ref": "nHZ6n",
                   "name": "Bulb 10",
                   "x": 212.09,
-                  "y": 653.29,
+                  "y": 800.29,
                   "rotation": 210.7,
                   "descendants": {
                     "z7YCdC": {
                       "fill": "$bulb-glass"
                     }
                   }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "EsZIj",
+          "x": 6488,
+          "y": 19201,
+          "name": "07e 文章 /posts · 停电彩蛋（灯泡全碎）",
+          "theme": {
+            "mode": "dark"
+          },
+          "width": 1920,
+          "height": 1080,
+          "fill": "$bg",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "g47cNV",
+              "x": 0,
+              "y": -477,
+              "name": "Page (scrolled)",
+              "width": 1920,
+              "fill": "$bg",
+              "layout": "vertical",
+              "clip": true,
+              "children": [
+                {
+                  "id": "YiyzL",
+                  "type": "ref",
+                  "ref": "v8Pxr",
+                  "name": "SiteHeader",
+                  "width": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "vBOjh",
+                  "name": "Body",
+                  "width": "fill_container",
+                  "padding": [
+                    56,
+                    0,
+                    80,
+                    0
+                  ],
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "DXqIl",
+                      "name": "Main",
+                      "width": 896,
+                      "layout": "vertical",
+                      "gap": 32,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ObNLS",
+                          "name": "PostsHeader",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mzWFt",
+                              "name": "Title",
+                              "fill": "$ink",
+                              "fontFamily": "$font-body",
+                              "fontSize": 32,
+                              "fontWeight": "600",
+                              "letterSpacing": 0.8,
+                              "content": "文章"
+                            },
+                            {
+                              "type": "text",
+                              "id": "pthuV",
+                              "name": "Count",
+                              "fill": "$ink-faint",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "content": "41 篇文章"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hSOpc",
+                          "name": "TagIndex",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "rH4hU",
+                              "name": "Kicker",
+                              "fill": "$ink-faint",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal",
+                              "content": "按标签浏览"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "T8xCQ",
+                              "name": "Tags",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "id": "iqSwM",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "TagChip astro",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "# astro · 6"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "SW5ah",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "TagChip cloudflare",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "# cloudflare · 4"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "Vrpd8",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "TagChip react",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "# react · 5"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "CuqIv",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "TagChip typescript",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "# typescript · 3"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "c2uYQ",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "TagChip 读书",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "# 读书 · 7"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "cCNS7",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "TagChip 随笔",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "# 随笔 · 9"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "bdWXq",
+                                  "type": "ref",
+                                  "ref": "aHSje",
+                                  "name": "TagChip 工具",
+                                  "descendants": {
+                                    "zawDL": {
+                                      "content": "# 工具 · 2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "R01vas",
+                          "name": "PostCardList",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 24,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "O1ki9",
+                              "name": "PostList",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 20,
+                              "children": [
+                                {
+                                  "id": "lbrVg",
+                                  "type": "ref",
+                                  "ref": "vfxjS",
+                                  "name": "PostCard（悬停）",
+                                  "descendants": {
+                                    "GT4dB/iwqn6": {
+                                      "content": "用 Astro 搭一个能在线写作的博客"
+                                    },
+                                    "GT4dB/NSzk0": {
+                                      "content": "2026年10月8日"
+                                    },
+                                    "GT4dB/FqmLV": {
+                                      "content": "读者页预渲染、写作页走 SSR，这篇记下 Astro 5 混合渲染在 Cloudflare 上的取舍，以及 D1 存文章、R2 存图片的整体结构。"
+                                    },
+                                    "GT4dB/ZlxvS": {
+                                      "content": "#astro"
+                                    },
+                                    "GT4dB/HuDZp": {
+                                      "content": "#cloudflare"
+                                    },
+                                    "GT4dB/tNXh3": {
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "https://images.unsplash.com/photo-1540206911447-40b1545a8b76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTE2MjY2Nzh8&ixlib=rb-4.1.0&q=80&w=1080",
+                                        "mode": "cover"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "ucRci",
+                                  "type": "ref",
+                                  "ref": "pmlYY",
+                                  "name": "PostCard",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "iwqn6": {
+                                      "content": "D1 + R2：一个人的博客后端"
+                                    },
+                                    "NSzk0": {
+                                      "content": "2026年9月21日"
+                                    },
+                                    "FqmLV": {
+                                      "content": "不想维护服务器，又想要在线写作。把文章放进 D1、图片丢进 R2，Workers 负责中间那层薄薄的接口，月账单是零。"
+                                    },
+                                    "ZlxvS": {
+                                      "content": "#cloudflare"
+                                    },
+                                    "WjgJE": {
+                                      "enabled": false
+                                    },
+                                    "HuDZp": {
+                                      "enabled": false
+                                    },
+                                    "tNXh3": {
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "https://images.unsplash.com/photo-1680992046617-e2e35451bcdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTE2MjY2NzB8&ixlib=rb-4.1.0&q=80&w=1080",
+                                        "mode": "cover"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "lDBdT",
+                                  "type": "ref",
+                                  "ref": "pmlYY",
+                                  "name": "PostCard",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "iwqn6": {
+                                      "content": "读《设计中的设计》"
+                                    },
+                                    "NSzk0": {
+                                      "content": "2026年9月2日"
+                                    },
+                                    "FqmLV": {
+                                      "content": "原研哉说设计是“把已知的东西陌生化”。读完重新看了一遍自己的博客首页，删掉了三分之一的元素。"
+                                    },
+                                    "ZlxvS": {
+                                      "content": "#读书"
+                                    },
+                                    "WjgJE": {
+                                      "enabled": false
+                                    },
+                                    "HuDZp": {
+                                      "enabled": false
+                                    },
+                                    "tNXh3": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "Nj1OX",
+                                  "type": "ref",
+                                  "ref": "pmlYY",
+                                  "name": "PostCard",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "iwqn6": {
+                                      "content": "Expressive Code 配置笔记"
+                                    },
+                                    "NSzk0": {
+                                      "content": "2026年8月17日"
+                                    },
+                                    "FqmLV": {
+                                      "content": "代码块的行号、高亮行、文件名标签、亮暗两套主题，以及和 Tailwind Typography 放在一起时要注意的几处样式冲突。"
+                                    },
+                                    "ZlxvS": {
+                                      "content": "#astro"
+                                    },
+                                    "HuDZp": {
+                                      "content": "#工具"
+                                    },
+                                    "tNXh3": {
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "https://images.unsplash.com/photo-1608759991391-370fb9fbf7b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTE2MjY2NzB8&ixlib=rb-4.1.0&q=80&w=1080",
+                                        "mode": "cover"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "eSLEX",
+                                  "type": "ref",
+                                  "ref": "pmlYY",
+                                  "name": "PostCard",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "iwqn6": {
+                                      "content": "给 Astro 站点加上暗色模式"
+                                    },
+                                    "NSzk0": {
+                                      "content": "2026年7月30日"
+                                    },
+                                    "FqmLV": {
+                                      "content": "跟随系统、手动切换、刷新不闪烁三件事要一起处理。这里记录一个不依赖框架的最小实现。"
+                                    },
+                                    "ZlxvS": {
+                                      "content": "#astro"
+                                    },
+                                    "HuDZp": {
+                                      "content": "#react"
+                                    },
+                                    "tNXh3": {
+                                      "fill": {
+                                        "type": "image",
+                                        "enabled": true,
+                                        "url": "https://images.unsplash.com/photo-1761227783771-12313a9b2840?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTE2MjY2NzB8&ixlib=rb-4.1.0&q=80&w=1080",
+                                        "mode": "cover"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "yWxim",
+                              "type": "ref",
+                              "ref": "XlZHq",
+                              "name": "Pagination",
+                              "width": "fill_container",
+                              "descendants": {
+                                "PfZCn": {
+                                  "content": "第 1–10 篇，共 23 篇"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "SrQaa",
+                          "type": "ref",
+                          "ref": "ZEW8M",
+                          "name": "BackLink"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "r6qPW",
+                  "name": "Footer Wrap",
+                  "width": "fill_container",
+                  "padding": [
+                    0,
+                    50
+                  ],
+                  "children": [
+                    {
+                      "id": "kWpVw",
+                      "type": "ref",
+                      "ref": "c5X20",
+                      "name": "SiteFooter",
+                      "width": "fill_container",
+                      "padding": [
+                        32,
+                        462
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Vta68",
+              "x": 0,
+              "y": 0,
+              "name": "FallingBulbs Left",
+              "width": 496,
+              "height": 1080,
+              "layout": "none",
+              "children": [
+                {
+                  "id": "e3ren",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 1",
+                  "x": 330.91,
+                  "y": 1028.4,
+                  "rotation": 285.9
+                },
+                {
+                  "id": "em0t5",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 2",
+                  "x": 240.32,
+                  "y": 1028.5,
+                  "rotation": 285.7
+                },
+                {
+                  "id": "w1Yaq",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 3",
+                  "x": 360.09,
+                  "y": 1072.64,
+                  "rotation": 74.1
+                },
+                {
+                  "id": "lUgd8",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 4",
+                  "x": 143.78,
+                  "y": 1028.56,
+                  "rotation": 285.6
+                },
+                {
+                  "id": "lW4RV",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 5",
+                  "x": 249.04,
+                  "y": 1064.75,
+                  "rotation": 105.8
+                },
+                {
+                  "id": "eMTdm",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 6",
+                  "x": 150.94,
+                  "y": 998.2,
+                  "rotation": 348.5
+                },
+                {
+                  "id": "LGJpI",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 7",
+                  "x": 488.79,
+                  "y": 1085.57,
+                  "rotation": 164.3
+                },
+                {
+                  "id": "Lyu9x",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 8",
+                  "x": 69.88,
+                  "y": 1028.56,
+                  "rotation": 285.6
+                },
+                {
+                  "id": "aNiQg",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 9",
+                  "x": 72.15,
+                  "y": 1055.77,
+                  "rotation": 103.5
+                },
+                {
+                  "id": "kRSxP",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 10",
+                  "x": 410.21,
+                  "y": 1056.44,
+                  "rotation": 111.6
+                },
+                {
+                  "id": "sT2xt",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 11",
+                  "x": 335.24,
+                  "y": 998.96,
+                  "rotation": 351.6
+                },
+                {
+                  "id": "x3W31",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 12",
+                  "x": 413.78,
+                  "y": 994.82,
+                  "rotation": 75
+                },
+                {
+                  "id": "FWYkV",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 13",
+                  "x": 194.1,
+                  "y": 1039.18,
+                  "rotation": 100.60000000000001
+                },
+                {
+                  "id": "ovghC",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 14",
+                  "x": 418.86,
+                  "y": 964.07,
+                  "rotation": 274.1
+                },
+                {
+                  "id": "v40qr5",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 15",
+                  "x": 262.61,
+                  "y": 1013.34,
+                  "rotation": 84.9
+                },
+                {
+                  "id": "SDZk9",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 16",
+                  "x": 227.17,
+                  "y": 1000.34,
+                  "rotation": 108.6
+                },
+                {
+                  "id": "K699FQ",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 17",
+                  "x": 293.62,
+                  "y": 975.94,
+                  "rotation": 78.6
+                },
+                {
+                  "id": "BeFLB",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 18",
+                  "x": 190.51,
+                  "y": 949.69,
+                  "rotation": 293
+                },
+                {
+                  "id": "z6Kkpn",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 19",
+                  "x": 10.71,
+                  "y": 1052.9,
+                  "rotation": 113.2
+                },
+                {
+                  "id": "YpOfA",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 20",
+                  "x": 128.62,
+                  "y": 933.08,
+                  "rotation": 311.7,
+                  "descendants": {
+                    "Kx9B0": {
+                      "fill": "$bg"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "slLNp",
+              "x": 1424,
+              "y": 0,
+              "name": "FallingBulbs Right",
+              "width": 496,
+              "height": 1080,
+              "layout": "none",
+              "children": [
+                {
+                  "id": "fC28M",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 1",
+                  "x": 334.81,
+                  "y": 1028.4,
+                  "rotation": 285.9
+                },
+                {
+                  "id": "ZuYMH",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 2",
+                  "x": 340.65,
+                  "y": 1072.96,
+                  "rotation": 74.4
+                },
+                {
+                  "id": "FQOIF",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 3",
+                  "x": -5.59,
+                  "y": 1072.71,
+                  "rotation": 74.2
+                },
+                {
+                  "id": "u11dU5",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 4",
+                  "x": 88.13,
+                  "y": 1072.79,
+                  "rotation": 74.3
+                },
+                {
+                  "id": "qY5Xa",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 5",
+                  "x": 240.36,
+                  "y": 1028.45,
+                  "rotation": 285.8
+                },
+                {
+                  "id": "SPtrU",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 6",
+                  "x": 74.55,
+                  "y": 1069.9,
+                  "rotation": 134.3
+                },
+                {
+                  "id": "r1jsWP",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 7",
+                  "x": 106.56,
+                  "y": 1015.06,
+                  "rotation": 42.2
+                },
+                {
+                  "id": "t7oaK",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 8",
+                  "x": 68.37,
+                  "y": 958,
+                  "rotation": 314.8
+                },
+                {
+                  "id": "LQ0Aw",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 9",
+                  "x": 249.69,
+                  "y": 1066.1,
+                  "rotation": 105.9
+                },
+                {
+                  "id": "eNbYc",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 10",
+                  "x": 386.54,
+                  "y": 1024.78,
+                  "rotation": 32.8
+                },
+                {
+                  "id": "SXbEz",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 11",
+                  "x": 228.73,
+                  "y": 979.15,
+                  "rotation": 302.5
+                },
+                {
+                  "id": "REOTy",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 12",
+                  "x": 500.35,
+                  "y": 1073.32,
+                  "rotation": 191.9
+                },
+                {
+                  "id": "uWKvN",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 13",
+                  "x": 321.88,
+                  "y": 1042.45,
+                  "rotation": 92.6
+                },
+                {
+                  "id": "QAkwp",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 14",
+                  "x": 234.25,
+                  "y": 1006.9,
+                  "rotation": 73.4
+                },
+                {
+                  "id": "gRie8",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 15",
+                  "x": 458.81,
+                  "y": 964.52,
+                  "rotation": 277
+                },
+                {
+                  "id": "v7o7Pk",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 16",
+                  "x": 5.14,
+                  "y": 953.2,
+                  "rotation": 348.5
+                },
+                {
+                  "id": "Jo1Of",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 17",
+                  "x": 264.68,
+                  "y": 964.91,
+                  "rotation": 53.4
+                },
+                {
+                  "id": "yhhyL",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 18",
+                  "x": 171.2,
+                  "y": 1024.52,
+                  "rotation": 122.40000000000002
+                },
+                {
+                  "id": "KfHeH",
+                  "type": "ref",
+                  "ref": "uUFQN",
+                  "name": "Broken Bulb 19",
+                  "x": 254.58,
+                  "y": 980.87,
+                  "rotation": 154.9
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "g8397f",
+              "x": 0,
+              "y": 0,
+              "name": "Dark + Torch",
+              "width": 1920,
+              "height": 1080,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "radial",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "width": 0.23,
+                  "height": 0.41
+                },
+                "colors": [
+                  {
+                    "color": "#00000000",
+                    "position": 0
+                  },
+                  {
+                    "color": "#00000000",
+                    "position": 0.4
+                  },
+                  {
+                    "color": "#000000F7",
+                    "position": 1
+                  }
+                ],
+                "center": {
+                  "x": 0.42,
+                  "y": 0.52
+                }
+              }
+            },
+            {
+              "type": "ellipse",
+              "id": "obQiS",
+              "x": 680,
+              "y": -90,
+              "name": "Lamp Glow",
+              "width": 560,
+              "height": 560,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "radial",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "width": 1,
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#B8F1FF42",
+                    "position": 0
+                  },
+                  {
+                    "color": "#B8F1FF00",
+                    "position": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "rectangle",
+              "id": "bHiNP",
+              "x": 959,
+              "y": 0,
+              "name": "Lamp Wire",
+              "width": 2,
+              "height": 112,
+              "fill": "$bulb-line"
+            },
+            {
+              "type": "frame",
+              "id": "x6ZCT6",
+              "x": 994.5,
+              "y": 227,
+              "name": "Lamp",
+              "rotation": 180,
+              "width": 69,
+              "height": 117,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "xzNR4",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Glass",
+                  "width": 69,
+                  "height": 117,
+                  "stroke": "$bulb-line",
+                  "strokeWidth": 1.09,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "fill": "#B8F1FF",
+                  "geometry": "M590 1298c-30-28-45-63-49-113-3-40-13-65-31-95-70-120-132-230-132-348 0-210 167-381 372-381 205 0 372 171 372 381 0 118-62 228-132 348-18 30-28 55-31 95-4 50-19 85-49 113z",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "oRmcL",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Stem",
+                  "width": 69,
+                  "height": 117,
+                  "stroke": "$bulb-line",
+                  "strokeWidth": 0.43,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M681 1298v-163c9-20 34-39 69-39 35 0 60 19 69 39v163m-133-176v-82c19-15 39-21 64-21 25 0 45 6 64 21v82m-91 176v-208c0-15 12-23 27-23 15 0 27 8 27 23v208m-54-279v-121m54 121v-121",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "QLMof",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Hooks",
+                  "width": 69,
+                  "height": 117,
+                  "stroke": "$bulb-line",
+                  "strokeWidth": 0.4,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M720 886l-35-118c-10-8-17-23-8-28 9-2 11 15 17 25-2 7-8 7-9 3m95 118l47-168m-15 24c8-7 18-4 14 8-2 8-7 10-10 5",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "CjuFg",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Crossbar",
+                  "width": 69,
+                  "height": 117,
+                  "stroke": "$bulb-line",
+                  "strokeWidth": 0.94,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M709 893h81",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "sIq9w",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Supports",
+                  "width": 69,
+                  "height": 117,
+                  "stroke": "$bulb-line",
+                  "strokeWidth": 0.86,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M590 764c55 66 75 156 108 266m203-273c-41 103-81 173-99 273",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "y0xmo",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Filament",
+                  "width": 69,
+                  "height": 117,
+                  "stroke": "#0050FF",
+                  "strokeWidth": 1.09,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M584 762c26-22 48-44 72-44 34 0 24 37 52 37 22 0 37-20 49-26 0 16-12 26-11 46 1 25 16 35 32 35 22 0 34-25 34-70 6 20 16 35 30 34 23-2 6-50 22-50 16 0 31 21 52 40",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "XT9Up",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Base",
+                  "width": 69,
+                  "height": 117,
+                  "stroke": "$bulb-line",
+                  "strokeWidth": 0.51,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M588 1300v56c0 16 10 25 24 25h276c14 0 24-9 24-25v-56m-301 81v162l46 51m232-213v162l-46 51",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "o0lx6H",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Threads",
+                  "width": 69,
+                  "height": 117,
+                  "stroke": "$bulb-line",
+                  "strokeWidth": 0.43,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "geometry": "M602 1418l296-20a10 10 0 0 1 0 20l-296 20a10 10 0 0 1 0-20z m0 45l296-20a10 10 0 0 1 0 20l-296 20a10 10 0 0 1 0-20z m0 44l296-20a10 10 0 0 1 0 20l-296 20a10 10 0 0 1 0-20z",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "D18a4",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Contact",
+                  "width": 69,
+                  "height": 117,
+                  "fill": "$bulb-line",
+                  "geometry": "M657 1594h186l-37 49h-112z",
+                  "viewBox": [
+                    370,
+                    354,
+                    760,
+                    1290
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "PlXVX",
+              "x": 900,
+              "y": 243,
+              "name": "Lamp Label",
+              "fill": "#000000",
+              "padding": [
+                4,
+                10
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "F76Ajn",
+                  "name": "Lamp Text",
+                  "fill": "$ink",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "content": "> lights --on"
                 }
               ]
             }
@@ -43546,6 +44649,278 @@
         },
         {
           "value": "#B8F1FF",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-glass-red": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FF9999",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#CC6666",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-glass-orange": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFCC99",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#CC9966",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-glass-yellow": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFF99",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#999966",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-glass-green": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CCFF99",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#669966",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-glass-teal": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#99FFCC",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#669999",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-glass-blue": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#99CCFF",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#6699CC",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-glass-purple": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CC99FF",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#9966CC",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-glass-pink": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FF99CC",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#CC6699",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-filament-red": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CC0000",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#990000",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-filament-orange": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CC6600",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#993300",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-filament-yellow": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#999900",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#666600",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-filament-green": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#339900",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#006600",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-filament-teal": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#009966",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#006666",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-filament-blue": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#0066FF",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#003399",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-filament-purple": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#6600CC",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#330099",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bulb-filament-pink": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#CC0066",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#990066",
           "theme": {
             "mode": "dark"
           }

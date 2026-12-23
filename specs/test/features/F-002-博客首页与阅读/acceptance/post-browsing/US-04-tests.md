@@ -24,10 +24,11 @@
 | TC-US04-08 | SC-BROWSE-08 | 空列表 | P1 | build |
 | TC-US04-09 | SC-BROWSE-09 | 卡片悬停、触屏与减弱动效 | P2 | ui-interaction |
 | TC-US04-10 | SC-BROWSE-10 | 标签索引 | P1 | e2e |
-| TC-US04-11 | SC-BROWSE-11 | 滚动时灯泡落下、堆住、不收回 | P2 | ui-interaction |
+| TC-US04-11 | SC-BROWSE-11 | 灯泡落下后堆在屏幕底部，每次滚动都重新落下 | P2 | ui-interaction |
 | TC-US04-12 | SC-BROWSE-12 | 窄视口与标签页没有灯泡 | P2 | ui-interaction |
 | TC-US04-13 | SC-BROWSE-13 | 减弱动效直接显示堆好的灯泡 | P2 | ui-interaction |
 | TC-US04-14 | SC-BROWSE-14 | 点击灯泡碎裂 | P3 | ui-interaction |
+| TC-US04-16 | SC-BROWSE-15 | 灯泡全碎后停电与恢复 | P3 | ui-interaction |
 | TC-US04-15 | SC-BROWSE-02 | 卡片细线框与四角标记 | P2 | ui-interaction |
 
 ---
@@ -381,13 +382,13 @@ await expect(card('Hello Halcyon')).toHaveCSS('translate', '0px -3px');
 
 ---
 
-### TC-US04-11: 滚动时灯泡落下、堆住、不收回
+### TC-US04-11: 灯泡落下后堆在屏幕底部，每次滚动都重新落下
 
 | 字段 | 值 |
 |------|------|
 | TC-ID | TC-US04-11 |
 | covers | SC-BROWSE-11 |
-| Scenario | 滚动时灯泡落下、堆住、不收回 |
+| Scenario | 灯泡落下后堆在屏幕底部，每次滚动都重新落下 |
 | Priority | P2 |
 | Version Tag | v1.1 |
 | Automation Feasibility | ✅ 适合自动化 |
@@ -404,8 +405,8 @@ await expect(card('Hello Halcyon')).toHaveCSS('translate', '0px -3px');
 
 **预期结果：**
 - 顶部时灯泡数为 0；中部时大于 0；到底后每侧 20 个
-- 落定后每个灯泡都在正文列之外、视口之内，且不低于页脚上边线
-- 滚回顶部后仍为每侧 20 个
+- 落定后每个灯泡都在正文列之外，堆在视口底部；页脚文字在正文列内
+- 滚回顶部时灯泡离开原位重新落下，落定后仍为每侧 20 个、仍在视口底部
 - 不足一屏的页面不滚动也会落下
 - 页面没有横向滚动
 
@@ -488,8 +489,39 @@ await expect(card('Hello Halcyon')).toHaveCSS('translate', '0px -3px');
 1. 点击一个灯泡的玻璃；再点一次
 
 **预期结果：**
-- 只有它带 `data-broken`，图形换成破碎版；再点仍为破碎
+- 它带 `data-broken`，图形换成破碎版；再点数量不变（挨着的可能一起碎）
+- 破碎图形的玻璃为页面底色，不含 `bulb-glass`；灯丝为 `bulb-filament`
 - 灯泡层 `aria-hidden="true"`，内部没有可聚焦元素
+
+**清理：** 无（只读夹具）
+
+---
+
+### TC-US04-16: 灯泡全碎后停电与恢复
+
+| 字段 | 值 |
+|------|------|
+| TC-ID | TC-US04-16 |
+| covers | SC-BROWSE-15 |
+| Scenario | 灯泡全碎后停电与恢复 |
+| Priority | P3 |
+| Version Tag | v1.1 |
+| Automation Feasibility | ✅ 适合自动化 |
+| type | ui-interaction |
+| Change History | 2026-12-23 v1.1 初始创建 |
+
+**前置条件：**
+- 【环境前置】1920×1080 视口；正常动效与减弱动效各一次
+
+**步骤：**
+1. 打碎全部灯泡；移动鼠标；点垂下的灯泡（正常动效）
+2. 打碎全部灯泡；按 Esc（减弱动效）
+
+**预期结果：**
+- 没碎完时不停电；全碎后停电层显示，亮圈跟随鼠标，正文链接仍能点中
+- 恢复后停电层隐藏，两侧共 40 个灯泡、都不破碎、玻璃颜色多于 1 种，灯丝颜色与玻璃一一对应
+- 彩色灯泡再次全碎后，灯丝同样熄灭
+- 减弱动效时没有闪烁与摇晃动画
 
 **清理：** 无（只读夹具）
 
@@ -513,6 +545,7 @@ await expect(card('Hello Halcyon')).toHaveCSS('translate', '0px -3px');
 | SC-BROWSE-12 | TC-US04-12 |
 | SC-BROWSE-13 | TC-US04-13 |
 | SC-BROWSE-14 | TC-US04-14 |
+| SC-BROWSE-15 | TC-US04-16 |
 
 ---
 

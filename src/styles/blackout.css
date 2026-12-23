@@ -1,0 +1,144 @@
+/* 停电彩蛋（reader-post-list.md"停电彩蛋"）：只由 BlackoutScene 引入。时间轴：灯丝闪两下 0.9s → 变暗 0.5s → 1.6s 垂灯；
+   data-state="dark" 停电中，"lit" 正在恢复。场景固定用暗色令牌，亮暗主题下看起来一样 */
+
+/* 亮圈半径注册为 <length> 才能过渡 */
+@property --torch-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --lamp-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* 灯丝：闪两下后熄灭。--filament-on 是亮着时的颜色，外层取默认值（避免 --bulb-filament 引用自己），彩色灯泡在自身上覆盖 */
+[data-falling-bulbs] {
+  --filament-on: var(--bulb-filament);
+}
+[data-bulb] {
+  --bulb-filament: var(--filament-on);
+}
+[data-falling-bulbs][data-dark] [data-bulb] {
+  --bulb-filament: transparent;
+  animation: blackout-flicker 0.9s step-end;
+}
+@keyframes blackout-flicker {
+  0%, 40%, 80% { --bulb-filament: var(--filament-on); }
+  20%, 60%, 100% { --bulb-filament: transparent; }
+}
+
+.blackout {
+  --lamp-y: 190px;
+  color-scheme: dark;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.blackout-dark {
+  --torch-r: 220px;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 280px at 50% var(--lamp-y), color-mix(in srgb, var(--bulb-filament) 26%, transparent), transparent),
+    rgb(0 0 0 / 97%);
+  mask-image:
+    radial-gradient(circle var(--torch-r) at var(--torch-x, 50%) var(--torch-y, 50%), transparent 40%, #000 100%),
+    radial-gradient(circle var(--lamp-r) at 50% var(--lamp-y), transparent 85%, #000 100%);
+  mask-composite: intersect;
+  transition:
+    --torch-r 0.25s ease,
+    --lamp-r 0.7s ease-in;
+  animation: blackout-fade 0.5s ease 0.9s backwards;
+}
+/* 指向垂灯时手电筒收起，灯自己照亮 */
+.blackout:has(.blackout-lamp:is(:hover, :focus-visible)) .blackout-dark {
+  --torch-r: 0px;
+}
+.blackout[data-state="lit"] .blackout-dark {
+  --lamp-r: 130vmax;
+}
+
+.blackout-drop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  animation: blackout-drop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 1.6s backwards;
+  transition: opacity 0.3s ease;
+}
+.blackout[data-state="lit"] .blackout-drop {
+  opacity: 0;
+}
+
+.blackout-lamp {
+  /* 亮着的灯泡：玻璃换成最亮的灯丝色，灯丝用白 */
+  --bulb-glass: var(--bulb-filament);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: top center;
+  animation: blackout-swing 1.8s ease-in-out 1.6s infinite alternate;
+}
+.blackout[data-state="lit"] .blackout-lamp {
+  pointer-events: none;
+}
+.blackout-wire {
+  width: 2px;
+  height: 112px;
+  background: var(--bulb-line);
+}
+.blackout-lamp svg {
+  width: 69px;
+  height: 117px;
+  margin-top: -2px;
+  overflow: visible;
+  rotate: 180deg;
+  filter: drop-shadow(0 0 18px var(--bulb-filament));
+}
+.blackout-lamp use {
+  --bulb-filament: #0050ff;
+}
+.blackout-label {
+  margin-top: 16px;
+  padding: 2px 10px;
+  background: #000;
+}
+.blackout-lamp:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@keyframes blackout-fade {
+  from { opacity: 0; }
+}
+@keyframes blackout-drop {
+  from { transform: translateY(-110%); }
+}
+@keyframes blackout-swing {
+  from { rotate: -3deg; }
+  to { rotate: 3deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-falling-bulbs][data-dark] [data-bulb],
+  .blackout-lamp {
+    animation: none;
+  }
+  .blackout-dark,
+  .blackout-drop {
+    animation: blackout-fade 0.3s ease;
+    transition: opacity 0.3s ease;
+  }
+  .blackout[data-state="lit"] .blackout-dark {
+    --lamp-r: 0px;
+    opacity: 0;
+  }
+}
