@@ -12,8 +12,12 @@
 | BH-06 | SC-BROWSE-06 | 第 1 页没有单独地址 | 边界 |
 | BH-07 | SC-BROWSE-07 | 超出范围的页码 | 错误 |
 | BH-08 | SC-BROWSE-08 | 空列表 | 边界 |
-| BH-09 | SC-BROWSE-09 | 悬停错位效果 | UI |
+| BH-09 | SC-BROWSE-09 | 卡片悬停效果 | UI |
 | BH-10 | SC-BROWSE-10 | 标签索引 | 正常 |
+| BH-11 | SC-BROWSE-11 | 滚动时两侧灯泡落下并堆住 | UI |
+| BH-12 | SC-BROWSE-12 | 两侧空间不足或标签页没有灯泡 | 边界 |
+| BH-13 | SC-BROWSE-13 | 减弱动效时灯泡直接堆好 | UI |
+| BH-14 | SC-BROWSE-14 | 点击灯泡碎裂 | UI |
 
 ---
 
@@ -35,7 +39,8 @@ Then 依次显示 B、C、A
 ```gherkin
 Given 文章 "Hello" 带标签 Astro、Cloudflare
 When 我查看它的卡片
-Then 看到标题、摘要、日期、#Astro、#Cloudflare
+Then 看到标题、右侧日期、摘要、#Astro、#Cloudflare
+  And 卡片为直角细线框，四角各有一个十字标记
   And 点击卡片进入 /posts/hello，点击 #Astro 进入 /tags/astro
 ```
 
@@ -103,17 +108,20 @@ When 我访问 /posts
 Then 显示空态文案"还没有文章"，不显示分页
 ```
 
-## BH-09: 悬停错位效果
+## BH-09: 卡片悬停效果
 
 **SC-ID**: SC-BROWSE-09
 
 ```gherkin
 Given 我用鼠标访问 /posts
 When 鼠标移入一张卡片
-Then 卡片下两层虚线框分别向左上、右下移动 4px（0.3s）
-Given 系统开启减弱动效，或我用触屏
-When 移入或点按卡片
-Then 虚线框不移动
+Then 卡片底色叠一层浅强调色并上移 3px（0.25s）
+Given 系统开启减弱动效
+When 移入卡片
+Then 只变底色，不移动
+Given 我用触屏
+When 点按卡片
+Then 底色与位置都不变
 ```
 
 ## BH-10: 标签索引
@@ -130,6 +138,60 @@ When 我访问 /posts/page/2
 Then 不显示标签索引
 ```
 
+## BH-11: 滚动时两侧灯泡落下并堆住
+
+**SC-ID**: SC-BROWSE-11
+
+```gherkin
+Given 视口 1920×1080，/posts 页面可以滚动，停在页面顶部
+Then 两侧没有灯泡
+When 我向下滚动
+Then 左右两侧各有灯泡从视口上沿外落下，数量随滚动进度增加，落到底部后堆住
+When 我滚到底
+Then 每侧 20 个灯泡全部落定，最低处在页脚上边线，不盖住页脚，也不进入正文列
+When 我滚回顶部
+Then 灯泡数量不减少
+Given 页面内容不足一屏、无法滚动
+When 我打开页面
+Then 灯泡直接落下
+```
+
+## BH-12: 两侧空间不足或标签页没有灯泡
+
+**SC-ID**: SC-BROWSE-12
+
+```gherkin
+Given 视口宽 1280（单侧不足 200px）
+When 我访问 /posts 并滚到底
+Then 没有灯泡，不请求物理引擎脚本
+When 我把窗口拉宽到 1920
+Then 灯泡出现；再缩回 1280 后消失
+Given 视口宽 1920
+When 我访问 /tags/astro 并滚到底
+Then 没有灯泡
+```
+
+## BH-13: 减弱动效时灯泡直接堆好
+
+**SC-ID**: SC-BROWSE-13
+
+```gherkin
+Given 系统开启减弱动效，视口 1920×1080
+When 我访问 /posts，不滚动
+Then 两侧直接显示堆好的灯泡，之后位置不再变化
+```
+
+## BH-14: 点击灯泡碎裂
+
+**SC-ID**: SC-BROWSE-14
+
+```gherkin
+Given 两侧有落定的灯泡
+When 我点击其中一个
+Then 只有它变成破碎的样子，再次点击保持破碎
+  And 灯泡对读屏软件隐藏，也不能用 Tab 聚焦
+```
+
 ---
 
 ## 变更历史
@@ -138,3 +200,5 @@ Then 不显示标签索引
 |------|------|----------|------|
 | 2026-10-15 | 1.0 | 初始版本 | miraclehifi |
 | 2026-10-15 | 1.1 | 新增 BH-10 标签索引 | miraclehifi |
+| 2026-12-23 | 1.3 | BH-02 补卡片外框，BH-09 改为底色 + 上移（post-card-blueprint） | miraclehifi |
+| 2026-12-23 | 1.2 | 新增 BH-11–14 两侧灯泡 | miraclehifi |

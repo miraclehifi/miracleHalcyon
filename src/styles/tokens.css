@@ -32,6 +32,9 @@
   --rating-face: #121621;
   --flip-surface: light-dark(#ffffff, #27272a);
   --flip-ink: light-dark(#262626, #f5f5f5);
+  --bulb-glass: light-dark(#bfe5ff, #6f9bbf);
+  --bulb-line: light-dark(#000000, #ffffff);
+  --bulb-filament: light-dark(#0050ff, #b8f1ff);
 
   /* 图片浮层（亮暗相同） */
   --overlay: rgb(0 0 0 / 55%);

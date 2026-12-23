@@ -22,8 +22,13 @@
 | TC-US04-06 | SC-BROWSE-05 | 分页导航 | P0 | ui-interaction |
 | TC-US04-07 | SC-BROWSE-06, SC-BROWSE-07 | 非法页码 404 | P1 | e2e |
 | TC-US04-08 | SC-BROWSE-08 | 空列表 | P1 | build |
-| TC-US04-09 | SC-BROWSE-09 | 悬停错位、触屏与减弱动效 | P2 | ui-interaction |
+| TC-US04-09 | SC-BROWSE-09 | 卡片悬停、触屏与减弱动效 | P2 | ui-interaction |
 | TC-US04-10 | SC-BROWSE-10 | 标签索引 | P1 | e2e |
+| TC-US04-11 | SC-BROWSE-11 | 滚动时灯泡落下、堆住、不收回 | P2 | ui-interaction |
+| TC-US04-12 | SC-BROWSE-12 | 窄视口与标签页没有灯泡 | P2 | ui-interaction |
+| TC-US04-13 | SC-BROWSE-13 | 减弱动效直接显示堆好的灯泡 | P2 | ui-interaction |
+| TC-US04-14 | SC-BROWSE-14 | 点击灯泡碎裂 | P3 | ui-interaction |
+| TC-US04-15 | SC-BROWSE-02 | 卡片细线框与四角标记 | P2 | ui-interaction |
 
 ---
 
@@ -313,37 +318,178 @@ await expect(page).toHaveURL('/posts/page/3');
 
 ---
 
-### TC-US04-09: 悬停错位、触屏与减弱动效
+### TC-US04-09: 卡片悬停、触屏与减弱动效
 
 | 字段 | 值 |
 |------|------|
 | TC-ID | TC-US04-09 |
 | covers | SC-BROWSE-09 |
-| Scenario | 悬停错位、触屏与减弱动效 |
+| Scenario | 卡片悬停、触屏与减弱动效 |
 | Priority | P2 |
-| Version Tag | v1.0 |
+| Version Tag | v1.1 |
 | Automation Feasibility | ✅ 适合自动化 |
 | type | ui-interaction |
-| Change History | 2026-10-15 v1.0 初始创建 |
+| Change History | 2026-10-15 v1.0 初始创建；2026-12-23 v1.1 双层错位改为底色 + 上移 3px |
 
 **前置条件：**
 - 【环境前置】1440 视口
 
 **步骤：**
-1. 鼠标移入 Hello 卡片，等待 0.3s，读取两层虚线框的 transform
+1. 鼠标移入 Hello 卡片，等待 0.3s，读取卡片外框的 `translate` 与底色
 2. `reducedMotion: 'reduce'` 下重复
 3. `hasTouch` 视口点按卡片前读取
 
 **预期结果：**
-- 移入后上层 `translate(-4px, -4px)`、下层 `translate(4px, 4px)`
-- 减弱动效下 transform 为 none
-- 触屏下虚线框不移动（悬停样式只在 `(hover: hover)` 下生效）
+- 移入后 `translate` 为 `0px -3px`，底色不再透明
+- 减弱动效下不移动，底色仍变化
+- 触屏下位置与底色都不变（悬停样式只在 `(hover: hover)` 下生效）
 
 **playwright_hint：**
 ```ts
 await card('Hello Halcyon').hover();
-await expect(card('Hello Halcyon').locator('[data-layer="top"]')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, -4, -4)');
+await expect(card('Hello Halcyon')).toHaveCSS('translate', '0px -3px');
 ```
+
+**清理：** 无（只读夹具）
+
+---
+
+### TC-US04-15: 卡片细线框与四角标记
+
+| 字段 | 值 |
+|------|------|
+| TC-ID | TC-US04-15 |
+| covers | SC-BROWSE-02 |
+| Scenario | 卡片细线框与四角标记 |
+| Priority | P2 |
+| Version Tag | v1.0 |
+| Automation Feasibility | ✅ 适合自动化 |
+| type | ui-interaction |
+| Change History | 2026-12-23 v1.0 初始创建 |
+
+**前置条件：**
+- 【环境前置】1440 视口与 390 视口各一次
+
+**步骤：**
+1. 读取 Hello 卡片外框样式、四个角标与标题 / 日期的位置
+
+**预期结果：**
+- 外框 1px 实线、圆角 0；四个角标 11×11，中心与卡片四角相差不超过 1px
+- 1440 下日期在标题右侧同一行；390 下页面没有横向滚动
+
+**清理：** 无（只读夹具）
+
+---
+
+### TC-US04-11: 滚动时灯泡落下、堆住、不收回
+
+| 字段 | 值 |
+|------|------|
+| TC-ID | TC-US04-11 |
+| covers | SC-BROWSE-11 |
+| Scenario | 滚动时灯泡落下、堆住、不收回 |
+| Priority | P2 |
+| Version Tag | v1.1 |
+| Automation Feasibility | ✅ 适合自动化 |
+| type | ui-interaction |
+| Change History | 2026-12-23 v1.1 初始创建 |
+
+**前置条件：**
+- 【环境前置】1920×1080 视口
+
+**步骤：**
+1. 访问 `/posts`，停在顶部
+2. 滚到中部；滚到底，等落定；滚回顶部
+3. 访问 `/posts/page/3`（不足一屏）
+
+**预期结果：**
+- 顶部时灯泡数为 0；中部时大于 0；到底后每侧 20 个
+- 落定后每个灯泡都在正文列之外、视口之内，且不低于页脚上边线
+- 滚回顶部后仍为每侧 20 个
+- 不足一屏的页面不滚动也会落下
+- 页面没有横向滚动
+
+**清理：** 无（只读夹具）
+
+---
+
+### TC-US04-12: 窄视口与标签页没有灯泡
+
+| 字段 | 值 |
+|------|------|
+| TC-ID | TC-US04-12 |
+| covers | SC-BROWSE-12 |
+| Scenario | 窄视口与标签页没有灯泡 |
+| Priority | P2 |
+| Version Tag | v1.1 |
+| Automation Feasibility | ✅ 适合自动化 |
+| type | ui-interaction |
+| Change History | 2026-12-23 v1.1 初始创建 |
+
+**前置条件：**
+- 【环境前置】1280×800 与 1920×1080 视口
+
+**步骤：**
+1. 1280 宽访问 `/posts` 滚到底；拉宽到 1920；缩回 1280
+2. 1920 宽访问 `/tags/astro` 滚到底
+
+**预期结果：**
+- 1280 宽：灯泡数为 0，没有请求 matter 脚本
+- 拉宽后出现灯泡，缩回后消失
+- 标签页灯泡数为 0
+
+**清理：** 无（只读夹具）
+
+---
+
+### TC-US04-13: 减弱动效直接显示堆好的灯泡
+
+| 字段 | 值 |
+|------|------|
+| TC-ID | TC-US04-13 |
+| covers | SC-BROWSE-13 |
+| Scenario | 减弱动效直接显示堆好的灯泡 |
+| Priority | P2 |
+| Version Tag | v1.1 |
+| Automation Feasibility | ✅ 适合自动化 |
+| type | ui-interaction |
+| Change History | 2026-12-23 v1.1 初始创建 |
+
+**前置条件：**
+- 【环境前置】1920×1080 视口，`reducedMotion: "reduce"`
+
+**步骤：**
+1. 访问 `/posts`，不滚动；间隔 500ms 读两次位置
+
+**预期结果：**
+- 每侧 20 个，两次位置相同
+
+**清理：** 无（只读夹具）
+
+---
+
+### TC-US04-14: 点击灯泡碎裂
+
+| 字段 | 值 |
+|------|------|
+| TC-ID | TC-US04-14 |
+| covers | SC-BROWSE-14 |
+| Scenario | 点击灯泡碎裂 |
+| Priority | P3 |
+| Version Tag | v1.1 |
+| Automation Feasibility | ✅ 适合自动化 |
+| type | ui-interaction |
+| Change History | 2026-12-23 v1.1 初始创建 |
+
+**前置条件：**
+- 【环境前置】1920×1080 视口，减弱动效（位置固定）
+
+**步骤：**
+1. 点击一个灯泡的玻璃；再点一次
+
+**预期结果：**
+- 只有它带 `data-broken`，图形换成破碎版；再点仍为破碎
+- 灯泡层 `aria-hidden="true"`，内部没有可聚焦元素
 
 **清理：** 无（只读夹具）
 
@@ -354,7 +500,7 @@ await expect(card('Hello Halcyon').locator('[data-layer="top"]')).toHaveCSS('tra
 | SC-ID | TC |
 |-------|----|
 | SC-BROWSE-01 | TC-US04-01 |
-| SC-BROWSE-02 | TC-US04-02 |
+| SC-BROWSE-02 | TC-US04-02, TC-US04-15 |
 | SC-BROWSE-03 | TC-US04-03, TC-US04-04 |
 | SC-BROWSE-04 | TC-US04-05 |
 | SC-BROWSE-05 | TC-US04-06 |
@@ -363,6 +509,10 @@ await expect(card('Hello Halcyon').locator('[data-layer="top"]')).toHaveCSS('tra
 | SC-BROWSE-08 | TC-US04-08 |
 | SC-BROWSE-09 | TC-US04-09 |
 | SC-BROWSE-10 | TC-US04-10 |
+| SC-BROWSE-11 | TC-US04-11 |
+| SC-BROWSE-12 | TC-US04-12 |
+| SC-BROWSE-13 | TC-US04-13 |
+| SC-BROWSE-14 | TC-US04-14 |
 
 ---
 
@@ -371,3 +521,5 @@ await expect(card('Hello Halcyon').locator('[data-layer="top"]')).toHaveCSS('tra
 | 日期 | 版本 | 变更内容 | 作者 |
 |------|------|----------|------|
 | 2026-10-15 | 1.0 | 初始版本 | miraclehifi |
+| 2026-12-23 | 1.2 | TC-US04-09 改为新悬停效果，新增 TC-US04-15（post-card-blueprint） | miraclehifi |
+| 2026-12-23 | 1.1 | 新增 TC-US04-11–14 两侧灯泡 | miraclehifi |

@@ -116,7 +116,7 @@
 | `RecognizeBox` | `RecognizeBox`（F-005） | `excludeId?`（编辑时排除自身做去重）；`onRecognized(fields, filled, missing)`；`onDuplicate(entry)`。标签"豆瓣分享内容" + 多行输入框（圆角 12、`input-border` 描边，质感同 `Field`（见 design-tokens"输入框质感"），框内右下清空 ✕、`Button/Secondary`"识别" `scan-text`）+ 可识别类型小卡片 6 个（书 / 漫画 / 电影 / 剧集 / 游戏 / 桌游，手机隐藏）+ 结果卡（预览行：缩略图 32×48 + 标题 + 分类 · 作者 · 年份，失败时无；结果行：已识别 `circle-check` `ok` / 未识别 `circle-alert` `warn` / 失败 `circle-x` `danger` / 重复 `copy` `warn` + "去编辑 →"）；识别中按钮 `loader-circle` + "识别中…"；状态与文案见 [admin-media.md](pages/admin-media.md)"RecognizeBox" | 书影音录入表单 |
 | `DoubanImportDialog` | `DoubanImportDialog`（F-005） | `open`；`onClose`；`onFinished(changed)`（列表刷新）。模态 `role="dialog"`、宽 440（手机左右 16px 全宽）、样式同 `ConfirmDialog`（`surface`、圆角 12、阴影）。依次：头部 `download` + "从豆瓣导入" + 关闭 `IconButton/Ghost` ✕；说明文字；`Field`"豆瓣用户 ID"（说明"豆瓣个人主页 douban.com/people/ID/ 中的 ID"，格式错时 `danger` 提示）；进度区（"影视 · 看过" + `font-mono`"120 / 614"或增量"已同步 3 条"、6px 进度条 `accent` 于 `surface-sunken`，`aria-live="polite"`）；汇总区（`circle-check` `ok` + "导入完成：…"或增量"同步完成：新增 X、更新 Y、失败 Z、封面失败 W"，停止时"已停止：…"；失败列表 `surface-sunken` 底、12px `ink-muted`）；`Alert/Error`；"导入类别"6 个 `Checkbox`（电影 / 剧集、书 / 漫画、游戏 / 桌游 两列三行，默认全选，每项后 12px `ink-faint` 显示该类别上次同步 `MM-dd HH:mm` 或"未同步"，全部取消时 `danger`"至少选择一个类别"）；操作区 `Button/Outline`"关闭" + `Button/Outline`"全量导入" + `Button/Primary`"同步新标记"（无同步记录时只有"关闭" + `Button/Primary`"全量导入"；进行中只剩"停止"；完成后主按钮"再次同步"）。状态见 [admin-media.md](pages/admin-media.md)"从豆瓣导入"；设计稿组件区业务区块 Row 8、页面 11i。已实现：`src/components/admin/media/DoubanImportDialog.tsx`（文案与进度纯函数 `src/lib/admin/douban-import.ts`；手机三个按钮时隐藏文字"关闭"、只留 ✕，两个导入按钮各占一半），Sprint 9 任务 20 | 书影音列表页 |
 | `StarRating` · `StarRating/Small` | `StarRating`（F-005） | `value`（1–5 / `null`）；`onChange?`；`size?`：`md`（默认）/ `sm`（对应设计稿 `/Small`，**不是 variant**）；`readOnly?`。5 颗表情星，累计点亮前 N 颗：`rating-star` 实心底 + `rating-face` 表情（每颗保留自己的表情），其余 `input-border` 底 + `line` 表情。`md`：36×34、间距 16，手机同尺寸，右侧 "N / 5"（`font-mono` 12px，空值"未评分"），`role="radiogroup"`，方向键改值，再点当前星取消评分（无"清除"按钮），切换动效见"评分动效参数"。`sm` + `readOnly`：16×15、间距 2（总宽 88），无文字、无动画，`role="img"` `aria-label="评分 N / 5"`；有评分时 5 颗都渲染（未点亮的为灰色占位），**空值不渲染**（调用方保留列宽）；静态 HTML 即可（读者页不水合） | `md`：书影音录入表单；`sm`：后台 `MediaEntryRow`、读者端 `MediaPoster` 背面 |
-| `PostListItem` · `PostListItem/Mobile` · `/Open` · `/Mobile/Open` · `/Mobile/Commit` | `PostListItem` | `post`（`title`、`status`、`updatedAt`）；`onDelete`；`active`（由 `PostList` 传入，为真时显示悬停态，见"列表动效参数"）；`open` / `onOpenChange`（抽屉开合，由 `PostList` 控制，同一时间只开一行）；外框与 `PostCard` 一致（悬停同 `PostCard/Hover`），内容只有标题、状态徽标 + 更新时间和右侧 `IconButton/Ghost`（`⋯` 更多操作）。卡片本身是 SwipeRow 的拖动面，左滑露出抽屉"编辑 / 删除"，参数见"行滑动参数"。`/Open`（抽屉展开）、`/Mobile/Commit`（全滑、删除块铺满）是运行时状态，**不是 prop**；规则见 [admin-post-list.md](pages/admin-post-list.md)"行操作"。已实现：`src/components/admin/PostListItem.tsx`——外框、`active` 双层错位、标题链接、徽标 + 相对时间（Sprint 1）；SwipeRow 抽屉、`⋯`、全滑删除、删除后撤销（Sprint 2；`onDelete(post, index)` 带删除前位置，撤销时插回） | 文章列表 |
+| `PostListItem` · `PostListItem/Mobile` · `/Open` · `/Mobile/Open` · `/Mobile/Commit` | `PostListItem` | `post`（`title`、`status`、`updatedAt`）；`onDelete`；`active`（由 `PostList` 传入，为真时显示悬停态，见"列表动效参数"）；`open` / `onOpenChange`（抽屉开合，由 `PostList` 控制，同一时间只开一行）；外框为 1px 虚线 `line-strong`、圆角 12px，悬停为双层错位（两层虚线框各移 4px，与读者端 `PostCard` 不同），内容只有标题、状态徽标 + 更新时间和右侧 `IconButton/Ghost`（`⋯` 更多操作）。卡片本身是 SwipeRow 的拖动面，左滑露出抽屉"编辑 / 删除"，参数见"行滑动参数"。`/Open`（抽屉展开）、`/Mobile/Commit`（全滑、删除块铺满）是运行时状态，**不是 prop**；规则见 [admin-post-list.md](pages/admin-post-list.md)"行操作"。已实现：`src/components/admin/PostListItem.tsx`——外框、`active` 双层错位、标题链接、徽标 + 相对时间（Sprint 1）；SwipeRow 抽屉、`⋯`、全滑删除、删除后撤销（Sprint 2；`onDelete(post, index)` 带删除前位置，撤销时插回） | 文章列表 |
 | `ImageMenu` · `ImageMenu/Gallery` · `ImageMenu/Mobile` | `ImageMenu` | `kind`：`image` / `gallery`；`wide?`（单图）；`live?`（单图 URL 片段含 `live`）、`hasLiveVideo?`（`true` 时显示"实况"勾选项）、`onToggleLive`（单图）；`mode?`：`grid` / `accordion`，`count`（组图）；`onToggleWide` / `onModeChange` / `onSplit`。由触发按钮 `OverlayButton`（`size` 32）+ `Menu` 组成；`/Gallery` 对应 `kind="gallery"`，`/Mobile` 为触屏形态（菜单项 44px），**都不是 variant**；规则见 [admin-post-editor.md](pages/admin-post-editor.md)"图片菜单"。已实现：`src/components/admin/editor/ImageMenu.tsx`（开合由 `MarkdownPreview` 按图片 / 组图首张的源码起点 + 地址记录，改写后重新挂载仍打开并停在原项；改写经 `src/lib/editor/image-marks.ts` 双重定位；挂在 `ArticleImage` / `ImageGallery` 的 `actions` 插槽，即右上角内侧 8px；`/Mobile`：< 768px 时按钮 44、菜单项 44，点按图片 / 组图直接展开，按压超过 300ms 不算点按）；"实况"项（Sprint 6）：`hasLiveVideo` 为检查函数，菜单打开时调用，检查中与结果为 false 时不显示 | 写文章页 `MarkdownPreview` |
 | `EditorToolbar` · `EditorToolbar/Mobile` | `EditorToolbar` | `onCommand`；桌面 8 个格式按钮 + 插入图片（9 个都是 `IconButton/Ghost`，插入图片前加竖分隔线）；手机 7 个、固定在键盘上方；全部按钮包在一个 `TooltipGroup` 里，每个按钮一个 `Tooltip`（桌面 `side="bottom"`，手机 `side="top"`），名称与快捷键见 [admin-post-editor.md](pages/admin-post-editor.md)"工具栏与悬停提示"；末尾"实况照片"开关（`IconButton` `checked`，图标 `live-photo`，`live` / `onLiveChange`，Sprint 6 已实现） | 写文章页 |
 
@@ -146,7 +146,7 @@
 | `SiteNav` · `SiteNav/Mobile` | `SiteNav` | `current?`（`posts` / `media`，首页、404 不传）；摄影 / GitHub 地址来自 `site.ts`，为空的项不渲染；桌面：文字项 文章 / 书影音（当前项 `accent` + 600）+ 图标 摄影（外链）/ GitHub / RSS / 主题切换（`IconButton/Ghost`，图标 18px）；手机：全部为 44px 图标按钮 文章 / 书影音 / 摄影 / 主题切换，GitHub / RSS 不显示，当前项图标 `accent`；文章详情、标签页传 `posts`（见 [site-map.md](site-map.md)"全局导航"） | `SiteHeader` 内 |
 | `SiteHeader` · `SiteHeader/Mobile` | `SiteHeader` | `current?`（透传给 `SiteNav`）；左侧站点名（回首页），右侧 `SiteNav` / `SiteNav/Mobile` | 读者端全部页面 |
 | `PostPager` | `PostPager`（已实现：`src/components/reader/PostPager.astro`） | `prev?`、`next?`（`title`、`slug`）；缺一侧时该侧留空，两侧都没有时不渲染；手机两项上下排列 | 文章详情页文末 |
-| `PostCard` · `PostCard/Hover` · `PostCard/Mobile` | `PostCard`（已实现：`src/components/reader/PostCard.tsx`、列表 `PostCardList.tsx`，Sprint 4） | `post`（`title`、`excerpt`、`publishedAt`、`tags`、`cover?`）；整卡可点进入详情；`excerpt`：有 `summary` 用 `summary`，否则由正文渲染后取纯文本前约 120 字，最多 3 行，为空时不渲染；没有 `cover` 时不显示右侧图片；`/Hover` 是悬停与键盘聚焦态（上层左上移 4px、下层右下移 4px，边框不换色，保持 `line-strong`），在列表中由 `active` 控制（见"列表动效参数"）；手机端标题与 72px 封面同行，摘要在下 | 文章列表页 `/posts` |
+| `PostCard` · `PostCard/Hover` · `PostCard/Mobile` | `PostCard`（已实现：`src/components/reader/PostCard.tsx`、列表 `PostCardList.tsx`，Sprint 4） | `post`（`title`、`excerpt`、`publishedAt`、`tags`、`cover?`）；整卡可点进入详情；`excerpt`：有 `summary` 用 `summary`，否则由正文渲染后取纯文本前约 120 字，最多 3 行，为空时不渲染；没有 `cover` 时不显示右侧图片；外框为直角细线 + 四角十字标记，日期在标题右侧，标签为直角色块（见 [reader-post-list.md](pages/reader-post-list.md)"文章卡片"）；`/Hover` 是悬停与键盘聚焦态（底色叠 6% `accent`、上移 3px，边框不换色），在列表中由 `active` 控制（见"列表动效参数"）；手机端标题与 72px 封面同行，摘要在下 | 文章列表页 `/posts` |
 | `SiteFooter` | `SiteFooter` | —（站点名、签名一句话、版权、RSS / GitHub 链接）。已实现：`src/components/reader/SiteFooter.astro`（与 `SiteHeader`、`SiteNav`、`BackLink`、`NotFound` 同为 Astro 组件，不水合） | 读者端全部页面 |
 | （SiteNav 内的主题切换按钮） | `ThemeToggle`（已实现：`src/components/reader/ThemeToggle.astro`，原生脚本，不加载 React） | —；`IconButton/Ghost`，亮 / 暗两态翻转 + 圆形扩散动画（View Transitions），图标固定为半填充圆（自绘 SVG），`aria-label="主题：…"`；规则见 [reader-shell.md](pages/reader-shell.md)"主题切换" | `SiteNav`、`SiteNav/Mobile` |
 | `BackLink` | `BackLink` | `href`；文字 `> cd ..`，`font-mono` 14px `ink-muted`，上下内边距 12（可点高度 ≥ 44） | 读者端子页主体末尾（05、05m、07、07m、09、09m；首页不用） |
@@ -159,6 +159,8 @@
 | `YearBadge` | `YearBadge`（F-005；已实现：`src/components/reader/YearBadge.tsx`，Sprint 9 任务 15） | `year`（四位数字）。样式同 `PlatformBadge`（高 22 胶囊、内边距 0 9、`#171A21` 85% 底 + 背景模糊 8、0.5px 白 18% 描边），内容只有年份：`font-mono` 600 11px `#E6EDF3`；`aria-hidden`（年份已在翻面控件 `aria-label` 中：`《黑神话：悟空》，PS5，2024`） | `MediaPoster/Hover` 内（仅游戏，右下角） |
 | `MediaTimeBasis` | `MediaTimeBasis`（F-005；已实现：`src/components/reader/MediaTimeBasis.tsx`，Sprint 9 任务 15；`aria-label="分段依据"`） | `value`：`marked` / `release`；`onChange`；`type`（决定文案：书 / 漫画 读过时间 / 出版年份，电影 看过时间 / 上映年份，剧集 看过时间 / 首播年份，游戏 玩过时间 / 发售年份，桌游 玩过时间 / 发行年份）。高 30 分段控件：`surface-sunken` 底、圆角 `radius`、内边距 3、间距 2；项内边距 0 10、13px，选中项 `bg` 底 + `0 1px 2px` 黑 10% 投影、`ink` 500，未选 `ink-muted`；`role="radiogroup"`，项 `role="radio"`，方向键切换。只在"按时间"打开时渲染，位于 `MediaTimeToggle` 右侧（间距 8），与按钮一起挂到页面槽位 | 所有分类页 |
 | `MediaTimeToggle/On` · `MediaTimeToggle/Off` | `MediaTimeToggle`（F-005；已实现，任务 10） | `pressed`、`onChange`。`<button aria-pressed>`，`calendar-days` 图标 16px + "按时间"（14px 500），内边距 6 12，圆角 `radius`，间距 6；`/Off`：`bg` 底、1px `line` 描边、`ink-muted`；`/On`：`accent-soft` 底、1px `accent` 描边、`accent` 字与图标（不用反色，避免与选中的分类胶囊混淆）；悬停 `/Off` 字变 `ink` | 电影、剧集页：桌面在分类标签行右端，手机在标题行计数右侧 |
+| `LightBulb/Default` · `LightBulb/Broken` | `LightBulb.astro`（F-002，已实现，`#bulb` / `#bulb-broken` 图形供 `<use>` 引用；[falling-bulbs](../backlog/falling-bulbs.md)） | `broken?`（对应设计稿 `/Broken`，**不是 variant**）。46×78，细线框灯泡，按作者 2026-12-23 提供的两张灯泡图转成矢量：线条亮色黑、暗色白，轮廓 1.1px，内部支架 / 灯头 / 裂纹 0.4–0.95px；灯头为三圈螺纹线，触点实心；两种状态玻璃都单色平涂、灯丝完整。`/Broken` 左侧大缺口 + 缺口内露出后侧玻璃边（60% 不透明）+ 向上、向下两组分叉裂纹，不画碎片。颜色用 `bulb-*` 令牌（见 design-tokens"颜色"）；纯装饰，`aria-hidden` | `FallingBulbs` |
+| `FallingBulbs`（页面稿 07b / 07c / 07d，未做成设计稿组件） | `FallingBulbs.astro`（F-002，已实现） | 灯泡层，内含多个 `LightBulb`；规则见 [reader-post-list.md](pages/reader-post-list.md)"两侧灯泡" | `/posts`、`/posts/page/:n` 两侧 |
 
 ### 列表动效参数
 
@@ -166,7 +168,7 @@
 
 已实现（后台 `PostList`，Sprint 2）：`src/components/admin/PostList.tsx`、`src/components/vendor/react-bits/AnimatedList.tsx`（另去掉 Enter / 空格选择与内部滚动跟随，见文件头）。
 
-"选中行"就是 `PostCard/Hover` 状态：`renderItem(post, index, selected)` 把 `selected` 传给卡片的 `active`，卡片不再自己响应 `:hover` / `:focus-within`，保证同一时间只有一行处于该状态。
+"选中行"就是卡片的悬停态（读者端 `PostCard/Hover`，后台为双层错位）：`renderItem(post, index, selected)` 把 `selected` 传给卡片的 `active`，卡片不再自己响应 `:hover` / `:focus-within`，保证同一时间只有一行处于该状态。
 
 | Prop | 取值 | 说明 |
 |------|------|------|
@@ -178,7 +180,7 @@
 | `animation` / `animateOnce` / `stagger` | `"pop"` / `true` / `0.05` | — |
 | `frame` / `showGradients` / `displayScrollbar` | `false` / `false` / `false` | 随页面滚动，没有内部滚动 |
 | `maxHeight` / `width` | `"none"` / `"100%"` | 宽度由外层 896px 主体决定 |
-| `gap` / `radius` | `20` / `12` | 与卡片间距、圆角一致 |
+| `gap` / `radius` | `20` / `12`（读者端 `0`） | 与卡片间距、圆角一致 |
 | `key`（外层） | 筛选条件 + 页码 | 筛选、搜索、翻页后重新挂载，整页重新入场 |
 
 **需要在源码上补的改动**（implement 阶段，保留原组件其余行为）：
@@ -188,7 +190,7 @@
 | 新增 `bare`：行不加底色、阴影、内描边和 `filter`，不渲染选中框（indicator / ring），也不注入主题变量 | 外观交给卡片 |
 | 去掉 `listbox` / `option` / `aria-activedescendant` / `aria-selected`，容器改为 `role="list"`、行 `role="listitem"`，容器不再 `tabIndex=0` | 行内有链接和按钮，选项里不能放可交互元素；Tab 顺序保持"标题 → 更多操作"（抽屉打开时再到"编辑 → 删除"） |
 | 方向键只在焦点位于列表内时响应（去掉"鼠标悬停 + 焦点在 body"分支）；↑ / ↓ / Home / End 选中后把焦点移到该行第一个链接 | 鼠标停在列表上时方向键要能滚动页面 |
-| 行内元素获得焦点（`focusin`）时选中该行；指针离开列表且焦点不在列表内时选中清为 `-1` | 键盘聚焦与悬停共用 `PostCard/Hover`，离开后卡片复原 |
+| 行内元素获得焦点（`focusin`）时选中该行；指针离开列表且焦点不在列表内时选中清为 `-1` | 键盘聚焦与悬停共用悬停态，离开后卡片复原 |
 | `prefers-reduced-motion` 时只渐显透明度（原 `fade` 仍有 4px 位移），不错开 | 对齐 design-tokens"焦点与交互" |
 | 删除 `DEFAULT_ITEMS`，`items` 改为必填，去掉 `@hugeicons/*` 依赖 | 项目图标统一用 lucide |
 | 行的 `exit` 动画不用；删除的行由 SwipeRow 自己折叠后再从 `items` 移除，撤销时按原下标插回并播放单行入场 | 避免折叠与退场叠加两次 |
@@ -209,7 +211,7 @@
 | `radius` | `12` | 与卡片圆角一致 |
 | `actionColor` / 删除文字 | `danger` / `danger-ink` | — |
 | `drawerColor` / 编辑底色与文字 | `surface-sunken` / `ink` | — |
-| `rowColor` / `textColor` | `transparent` / `ink` | 底色 `bg` 由卡片外框自己画（与 `PostCard` 一致），拖动面不再铺底色 |
+| `rowColor` / `textColor` | `transparent` / `ink` | 底色 `bg` 由卡片外框自己画，拖动面不再铺底色 |
 | `commitAt` / `fullSwipe` | `0.6` / `true` | 拖过 60% 行宽删除块跃出，松手即删 |
 | `snapBounce` / `resistance` / `collapseMs` | `0.2` / `0.55` / `200` | 默认值 |
 | `closeOnAction` / `haptic` | `true` / `true` | — |
@@ -220,7 +222,7 @@
 | 改动 | 原因 |
 |------|------|
 | 颜色 prop 接受 CSS 变量；去掉 `onColor()` 按 hex 推算文字色，改为显式 `actionInk` / 每个 action 的 `ink` | 令牌是 CSS 变量，且要随亮暗主题切换 |
-| 拖动面加卡片外框：1px 虚线 `line-strong`、圆角 12px、内边距 20px 28px（手机 16px 20px）；`active` 时渲染 `PostCard/Hover` 的双层错位 | 外观仍是纸质卡片 |
+| 拖动面加卡片外框：1px 虚线 `line-strong`、圆角 12px、内边距 20px 28px（手机 16px 20px）；`active` 时渲染双层错位 | 外观仍是纸质卡片 |
 | 关闭且不在拖动时，裁剪容器 `overflow: visible`、抽屉 `visibility: hidden`；开始拖动或抽屉打开时才裁剪，此时 `active` 视为假（双层错位收回） | 否则双层错位的 4px 被裁掉 |
 | 根节点的 `overflow: hidden` 只在 `phase=collapsing` 时生效 | 同上 |
 | 拖动过（`moved`）的这次 pointerup 之后吞掉一次 `click`；抽屉打开时点卡片只收起，不跳转；标题链接设 `draggable="false"` | 拖完不能误进写文章页，也不出现浏览器拖链接的残影 |
@@ -490,7 +492,7 @@
 | `IconButton` 圆角 | 编辑器工具栏、轻提示关闭按钮的实例覆盖为 4px，其余为 `radius`（8px） | 实现时统一为 `radius` |
 | `ConfirmDialog` 遮罩 | 设计稿为 `#2A251F` 35%（未用令牌） | 实现用 `scrim` 令牌 37%（`bg-scrim/37`），亮暗主题通用 |
 | 轻提示关闭按钮尺寸 | 设计稿为 24×24、图标 14px | 实现用 `IconButton` `sm`（28×28、图标 16px），满足桌面可点区域 ≥ 28px（design-tokens"焦点与交互"） |
-| `PostCard` 边框 | 参考站是 1px 虚线，Pencil 不支持虚线描边，设计稿画成实线 | 实现时用 `border-dashed`，颜色 `line-strong` |
+| `PostListItem` 边框 | 1px 虚线，Pencil 不支持虚线描边，设计稿画成实线 | 实现时用 `border-dashed`，颜色 `line-strong` |
 | 视图切换选中项字重 | 套用 `SegmentedItem/Selected` 后从 400 变为 500，与文章列表筛选一致 | 保持统一 |
 
 ## 变更历史
@@ -552,3 +554,5 @@
 | 2026-10-16 | 新增 `UploadCard`（上传进度卡片，四种设计稿状态）、`IconButton` 加 `checked`（`/Ghost/Checked`，工具栏"实况照片"开关）、`ImageMenu` 加实况勾选项；admin.pen `EditorToolbar` / `EditorToolbar/Mobile` 末尾加实况按钮（[media-upload-experience](../backlog/media-upload-experience.md)） | miraclehifi |
 | 2026-10-16 | F-006 design-ui：新增 `StatCard`（含 `/Highlight`）、页面区块 `StoragePage`；`AdminHeader` 加导航"文章 / 存储"与 `current`；admin.pen 新增 09 / 09m 存储页（[media-orphan-cleanup](../backlog/media-orphan-cleanup.md)） | miraclehifi |
 | 2026-10-19 | `UploadCard` 加 `fetching` 状态；`ArticleImage` 加 `external`、`live.range` / `live.codec`（Afilmory 外链照片，[afilmory-photo-embed](../backlog/afilmory-photo-embed.md)）；无新组件、设计稿不变 | miraclehifi |
+| 2026-12-23 | `PostCard` 改为直角细线框 + 四角十字标记，悬停改为底色 + 上移；`PostListItem` 保持虚线框与双层错位，不再与 `PostCard` 共用外框（[post-card-blueprint](../backlog/post-card-blueprint.md)） | miraclehifi |
+| 2026-12-23 | 新增 `LightBulb`（`/Default`、`/Broken`，文章列表页两侧装饰，仅设计稿；[falling-bulbs](../backlog/falling-bulbs.md)） | miraclehifi |

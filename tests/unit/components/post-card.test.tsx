@@ -36,4 +36,11 @@ describe("PostCard", () => {
     expect(screen.getByRole("link", { name: "Hello" }).getAttribute("href")).toBe("/posts/hello");
     expect(screen.getByRole("link", { name: "#Astro" }).closest("a[href='/posts/hello']")).toBeNull();
   });
+
+  it("[TC-US04-15] 四个角标只作装饰，对读屏隐藏", () => {
+    render(<PostCard card={card()} />);
+    const corners = [...document.querySelectorAll("[data-corner]")];
+    expect(corners).toHaveLength(4);
+    expect(corners.every((el) => el.getAttribute("aria-hidden") === "true")).toBe(true);
+  });
 });

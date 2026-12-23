@@ -1,0 +1,70 @@
+---
+// LightBulb（components.md"读者端区块"，admin.pen 组件区）：完整 #bulb / 破碎 #bulb-broken 两个图形，页面上每个灯泡用 <use> 引用
+// 坐标系取自作者给的原图；线宽换算：46px 宽时 1 单位 ≈ 0.06px
+const viewBox = "370 354 760 1290";
+const right = "C955 361 1122 532 1122 742 C1122 860 1060 970 990 1090 C972 1120 962 1145 959 1185 C955 1235 940 1270 910 1298 Z";
+const neck = "M590 1298 C560 1270 545 1235 541 1185 C538 1145 528 1120 510 1090";
+const threads = [0, 45, 89]
+  .map((d) => `M602 ${1418 + d} L898 ${1398 + d} A10 10 0 0 1 898 ${1418 + d} L602 ${1438 + d} A10 10 0 0 1 602 ${1418 + d} Z`)
+  .join(" ");
+---
+
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="bulb-core" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--bulb-line)">
+      <path
+        stroke-width="7"
+        d="M681 1298 V1135 C690 1115 715 1096 750 1096 C785 1096 810 1115 819 1135 V1298 M686 1122 V1040 C705 1025 725 1019 750 1019 C775 1019 795 1025 814 1040 V1122 M723 1298 V1090 C723 1075 735 1067 750 1067 C765 1067 777 1075 777 1090 V1298 M723 1019 V898 M777 1019 V898"
+      ></path>
+      <path
+        stroke-width="6.6"
+        d="M720 886 L685 768 C675 760 668 745 677 740 C686 738 688 755 694 765 C692 772 686 772 685 768 M780 886 L827 718 M812 742 C820 735 830 738 826 750 C824 758 819 760 816 755"
+      ></path>
+      <path stroke-width="15.5" d="M709 893 H790"></path>
+      <path stroke-width="14" d="M590 764 C645 830 665 920 698 1030 M901 757 C860 860 820 930 802 1030"></path>
+      <path
+        stroke-width="18"
+        style="stroke: var(--bulb-filament)"
+        d="M584 762 C610 740 632 718 656 718 C690 718 680 755 708 755 C730 755 745 735 757 729 C757 745 745 755 746 775 C747 800 762 810 778 810 C800 810 812 785 812 740 C818 760 828 775 842 774 C865 772 848 724 864 724 C880 724 895 745 916 764"
+      ></path>
+      <path
+        stroke-width="8.4"
+        d="M588 1300 V1356 C588 1372 598 1381 612 1381 H888 C902 1381 912 1372 912 1356 V1300 M611 1381 V1543 L657 1594 M889 1381 V1543 L843 1594"
+      ></path>
+      <path stroke-width="7" d={threads}></path>
+      <path stroke="none" style="fill: var(--bulb-line); stroke: none" d="M657 1594 H843 L806 1643 H694 Z"></path>
+    </g>
+    <symbol id="bulb" viewBox={viewBox}>
+      <path
+        stroke-width="18"
+        style="fill: var(--bulb-glass); stroke: var(--bulb-line)"
+        d={`${neck} C440 970 378 860 378 742 C378 532 545 361 750 361 ${right}`}
+      ></path>
+      <use href="#bulb-core"></use>
+    </symbol>
+    <symbol id="bulb-broken" viewBox={viewBox}>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--bulb-line)">
+        <path
+          opacity="0.6"
+          stroke-width="10.3"
+          d="M524 605 L502 655 L552 737 L541 876 L502 872 L474 903 L441 849 L400 860"
+        ></path>
+        <path
+          stroke-width="18"
+          stroke-linejoin="miter"
+          style="fill: var(--bulb-glass)"
+          d={`${neck} C460 1005 420 935 397 855 L476 908 L515 889 L531 910 L546 874 L589 824 L574 783 L564 678 L577 648 L632 616 L534 610 L516 590 L528 551 L453 514 C520 420 630 361 750 361 ${right}`}
+        ></path>
+        <path
+          stroke-width="8.4"
+          d="M516 590 L581 573 L599 521 L679 495 L713 453 M599 521 L652 553 L689 555 L710 610 L772 622 M476 912 L467 964 L491 1000 L482 1033 M589 824 L579 925 L619 994"
+        ></path>
+        <path
+          stroke-width="6.6"
+          d="M713 453 L753 463 M679 495 L682 427 L655 401 M710 610 L699 650 L659 665 L632 720 L645 772 M532 912 V978 L514 1051 L554 1126 L624 1184 V1222 M589 1157 L583 1191 M532 978 L568 1046 L561 1096 M542 996 L585 1025 L588 1045 L621 1087 L646 1092 L653 1077 M579 925 L574 972 L600 1011 V1031 L628 1052 L626 1075"
+        ></path>
+      </g>
+      <use href="#bulb-core"></use>
+    </symbol>
+  </defs>
+</svg>

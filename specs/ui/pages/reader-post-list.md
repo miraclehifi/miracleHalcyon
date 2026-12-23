@@ -2,7 +2,7 @@
 
 **路由**: `/posts`、`/posts/page/:n`（n ≥ 2）、`/tags/:tag`、`/tags/:tag/page/:n`
 **状态**: draft
-**关联**: F-002 · US-04、US-05 · 设计稿 [admin.pen](../admin.pen) 07 / 07m · 外壳见 [reader-shell.md](reader-shell.md)
+**关联**: F-002 · US-04、US-05 · 设计稿 [admin.pen](../admin.pen) 07 / 07b / 07c / 07d / 07m · 外壳见 [reader-shell.md](reader-shell.md)
 
 ## 页面用途
 
@@ -28,21 +28,24 @@
 4. **分页 `Pagination`**：左"第 21–40 篇，共 41 篇"，右"上一页 1 2 3 下一页"；只有 1 页时不显示
 5. `> cd ..`
 
-> 已实现（Sprint 4，add-post-list-page）：`src/pages/posts/index.astro`、`posts/page/[page].astro`、`src/components/reader/{PostListView,PostsHeader}.astro`、`PostCardList.tsx`（React 岛 `client:visible`）、`PostCard.tsx`；`Pagination` 在 SSR 中静态输出（不水合）。正文截取摘要（`excerptOf`）、封面、手机布局与悬停只在 `(hover: hover)` 且未开启减弱动效时错位已实现（add-post-card-details）。
+> 已实现（Sprint 4，add-post-list-page）：`src/pages/posts/index.astro`、`posts/page/[page].astro`、`src/components/reader/{PostListView,PostsHeader}.astro`、`PostCardList.tsx`（React 岛 `client:visible`）、`PostCard.tsx`；`Pagination` 在 SSR 中静态输出（不水合）。正文截取摘要（`excerptOf`）、封面、手机布局已实现（add-post-card-details）。
 
 ## 文章卡片 `PostCard`
 
 | 区域 | 桌面 | 手机（`PostCard/Mobile`） |
 |------|------|-----------------------|
-| 外框 | 1px 虚线 `line-strong`，圆角 12，内边距 28，底 `bg` | 内边距 16 20 |
+| 外框 | 1px 实线 `line-strong`，直角，底透明，内边距 22 20，行距 14 | 同左 |
+| 四角标记 | 11×11 十字，1px 线，`ink-faint`，中心压在边框角上；纯装饰，`aria-hidden` | 同左 |
 | 标题 | 20px 600，最多 2 行 | 18px，与封面同行 |
+| 日期 | 标题右侧，12px `font-mono` `ink-faint`（`yyyy-MM-dd`，`time[datetime]`） | 同左；有封面时在标题下方 |
 | 摘要 | 14px `ink-muted`，最多 3 行；为空时不渲染 | 在标题 / 封面下方 |
-| 元信息 | 12px：日期（`yyyy-MM-dd`，`time[datetime]`）· `#标签`（`font-mono`，链接，悬停虚线下划线） | 同左 |
-| 封面 | 右侧 128×128，圆角 8，`object-fit: cover`，`alt=""`、`loading="lazy"`；无封面不渲染、文字占满 | 72×72 |
+| 标签 | `#标签` 直角色块：12px `font-mono` `ink-muted`，底 `surface-sunken`，内边距 3 10，间距 7；链接，悬停文字变 `ink`；没有标签时不渲染 | 同左 |
+| 封面 | 右侧 128×128，直角，`object-fit: cover`，`alt=""`、`loading="lazy"`；无封面不渲染、文字占满 | 72×72 |
 
 - **摘要**：`summary` 非空用 `summary`；否则取正文渲染后的纯文本（去掉标题符号、强调符号、图片、代码块、HTML），前 120 字，截断处加"…"
 - **结构**：`<article>`；标题是 `<a href="/posts/:slug">`，用伪元素把可点区域扩到整卡；标签链接叠在伪元素之上，不嵌套在标题链接里；Tab 顺序"标题 → 各标签"
-- **悬停**（`PostCard/Hover`，只在 `(hover: hover)` 下）：上层虚线框左上移 4px、下层右下移 4px，0.3s ease-out；键盘焦点在卡片内时同样触发；同一时间只有一张（AnimatedList 选中行）。减弱动效时不移动，只把上层边框换成 `ink-faint`
+- **悬停**（`PostCard/Hover`，只在 `(hover: hover)` 下）：底色叠 6% `accent`、整卡上移 3px，0.25s ease；键盘焦点在卡片内时同样触发；同一时间只有一张（AnimatedList 选中行）。减弱动效时不移动，只变底色
+- 样式来源：作者指定的 [mahialjaber.github.io](https://mahialjaber.github.io/) TOOLCHAIN 卡片（[post-card-blueprint](../../backlog/post-card-blueprint.md)）
 - 草稿、已撤回文章不会出现在列表中
 
 ## 标签地址
@@ -50,6 +53,24 @@
 `/tags/{tagSlug}`：标签名转小写，非字母数字的连续字符换成 `-`，去掉首尾 `-`（"C# 与 .NET/Core" → `/tags/c-与-net-core`）；不同标签得到同一地址时追加短哈希（ADR-007 验证结果④）。站内链接不带尾斜杠。大小写不同的写法合并为同一页，显示名取出现最多的写法（相同时取最早发布文章中的写法）。
 
 > 已实现（Sprint 4，add-tag-pages）：`src/pages/tags/[tag]/index.astro`、`tags/[tag]/page/[page].astro`、`src/components/reader/TagIndex.astro`；卡片、标题区、标签页统一经 `readerModel(data).slugOf` 取地址。
+
+## 两侧灯泡 `FallingBulbs`
+
+> 设计稿 07b（滚动中）/ 07c（滚到底）/ 07d（1440 亮色），作者 2026-12-23 确认；[falling-bulbs](../../backlog/falling-bulbs.md)。只用于 `/posts` 与 `/posts/page/:n`，标签页不加。
+
+| 项 | 规则 |
+|----|------|
+| 位置 | 正文左右两侧各一块，宽 =（视口宽 − 896）/ 2 − 16，灯泡不进入正文列 |
+| 大小 | `LightBulb` 原尺寸 46×78，不缩放 |
+| 数量 | 每侧约每 25px 宽 1 个，最多 20 个（1920 宽约 20 个，1440 宽 10 个），堆高约 140–180px |
+| 下落 | 从视口上沿外落下，带随机角度和轻微旋转，互相碰撞后堆住；已掉数量随滚动进度增加，滚到底前掉完；往回滚不收回；页面不足一屏、无法滚动时打开就落下 |
+| 落点 | 视口下沿；页脚进入视口后，落点跟着页脚上边线上移，不盖住页脚 |
+| 点击 | 点灯泡变成 `LightBulb/Broken`（07c 左上角一个），不掉碎片 |
+| 不显示 | 单侧宽不足 200px（视口窄于 1328px）时不渲染，也不加载物理引擎 |
+| 减弱动效 | 不下落，直接显示堆好的静态灯泡 |
+| 无障碍 | 纯装饰，`aria-hidden`，不进 Tab 顺序；空白处不拦截点击 |
+
+> 已实现（Sprint 14）：`src/components/reader/{FallingBulbs,LightBulb}.astro`、`falling-bulbs.ts`（数量、滚动、点击）、`bulb-physics.ts`（matter-js，动态加载）；放在 `ReaderLayout` 的 `before-footer` 插槽。
 
 ## 页面状态
 
@@ -68,3 +89,5 @@
 | 日期 | 变更 | 作者 |
 |------|------|------|
 | 2026-10-15 | 初始版本：06 先行稿中的标签入口与文章列表移到 `/posts`；标签页同版式 | miraclehifi |
+| 2026-12-23 | `PostCard` 改为细线框 + 四角十字标记，日期移到标题右侧，标签改色块，悬停改为底色 + 上移 | miraclehifi |
+| 2026-12-23 | 新增"两侧灯泡"`FallingBulbs`（设计稿 07b / 07c / 07d） | miraclehifi |

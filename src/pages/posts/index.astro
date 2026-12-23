@@ -1,6 +1,7 @@
 ---
 // 文章列表第 1 页（reader-post-list.md，US-04）
 import data from "virtual:reader-data";
+import FallingBulbs from "../../components/reader/FallingBulbs.astro";
 import PostListView from "../../components/reader/PostListView.astro";
 import PostsHeader from "../../components/reader/PostsHeader.astro";
 import TagIndex from "../../components/reader/TagIndex.astro";
@@ -15,4 +16,5 @@ export const prerender = true;
     <PostsHeader title="文章" count={data.posts.length} />
     <TagIndex groups={readerModel(data).groups} />
   </PostListView>
+  <FallingBulbs slot="before-footer" />
 </ReaderLayout>

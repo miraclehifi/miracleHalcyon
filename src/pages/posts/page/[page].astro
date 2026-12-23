@@ -1,6 +1,7 @@
 ---
 // 文章列表第 2 页起（/posts/page/n；第 1 页只有 /posts）
 import data from "virtual:reader-data";
+import FallingBulbs from "../../../components/reader/FallingBulbs.astro";
 import PostListView from "../../../components/reader/PostListView.astro";
 import PostsHeader from "../../../components/reader/PostsHeader.astro";
 import { readerModel } from "../../../lib/reader/model";
@@ -23,4 +24,5 @@ const { page } = Astro.props;
   <PostListView posts={data.posts} slugOf={readerModel(data).slugOf} page={page} base="/posts">
     <PostsHeader title="文章" count={data.posts.length} />
   </PostListView>
+  <FallingBulbs slot="before-footer" />
 </ReaderLayout>

@@ -29,7 +29,7 @@ export function PostCardList({ cards }: PostCardListProps) {
       maxHeight="none"
       width="100%"
       gap={20}
-      radius={12}
+      radius={0}
     />
   );
 }

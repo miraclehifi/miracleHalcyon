@@ -1,0 +1,17 @@
+---
+// FallingBulbs（reader-post-list.md"两侧灯泡"）：放在主体与页脚之间，吸在视口底部；滚到页脚时停在页脚上边线。
+// 灯泡由脚本投放；无 JS、窄视口时两侧为空
+import LightBulb from "./LightBulb.astro";
+---
+
+<div data-falling-bulbs aria-hidden="true" class="pointer-events-none sticky bottom-0 z-0 h-0">
+  <LightBulb />
+  <div data-bulb-side="left" class="absolute bottom-0 left-0 h-screen overflow-clip"></div>
+  <div data-bulb-side="right" class="absolute right-0 bottom-0 h-screen overflow-clip"></div>
+</div>
+
+<script>
+  import { bindFallingBulbs } from "./falling-bulbs";
+
+  document.querySelectorAll<HTMLElement>("[data-falling-bulbs]").forEach(bindFallingBulbs);
+</script>
