@@ -155,6 +155,20 @@ html:not([data-js]) [data-douban-link] {
 html[data-backdrop] {
   --ink-faint: var(--ink-muted);
 }
+/* 铺着封面背景时的吸顶标题：亮色 55% 底，说明文字同时加深到 ink，标题滑过全黑海报时仍 ≥ 4.5:1（再透就不够了） */
+[data-time-heading][data-ambient][data-stuck] [data-heading-surface] {
+  background-color: light-dark(color-mix(in oklab, var(--bg) 55%, transparent), color-mix(in oklab, var(--bg) 85%, transparent));
+  /* 下缘多伸出 32px（与此时的 GradualBlur 同高，见 MediaTimeHeading）并逐渐淡出，不留横线；文字所在的标题高度内不减淡。伸出的部分盖着海报，不拦截点击 */
+  bottom: -32px;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / 15%) 8px, rgb(0 0 0 / 50%) 16px, rgb(0 0 0 / 85%) 24px, #000 32px);
+}
+[data-time-heading][data-ambient][data-stuck] {
+  border-bottom-color: transparent;
+}
+[data-time-heading][data-ambient][data-stuck] [data-heading-meta] {
+  color: light-dark(var(--ink), var(--ink-faint));
+}
 html[data-theme="dark"] [data-media-backdrop] {
   --backdrop-filter: contrast(0.7) brightness(0.5) saturate(1.5);
   --backdrop-opacity: 0.5;

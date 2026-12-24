@@ -550,4 +550,31 @@ test("[TC-US03-26] 翻开海报时铺封面背景", async ({ page }) => {
   await expect(image).toHaveCSS("transition-duration", "0s");
   await page.keyboard.press("Escape");
   await expect(image).toHaveCount(0);
+
+  // 吸顶标题：亮色底 55%，说明文字加深到 ink；暗色底 85%，说明文字为 ink-muted
+  await page.setViewportSize({ width: 1440, height: 500 });
+  await page.getByRole("button", { name: "按时间" }).click();
+  await card(page, "黑神话：悟空").click();
+  await expect(image).toHaveCSS("opacity", "0.4");
+  await page.mouse.wheel(0, 300);
+  const stuck = page.locator("[data-time-heading][data-stuck]").last(); // 滚过去的段也带 data-stuck，取当前段
+  const surface = stuck.locator("[data-heading-surface]");
+  const meta = stuck.locator("[data-heading-meta]");
+  await expect(surface).toHaveCSS("background-color", /\/ 0\.55\)$/);
+  await expect(meta).toHaveCSS("color", "rgb(38, 38, 38)");
+  // 底色铺满视口宽度（两侧不露硬边），且不产生横向滚动
+  expect(await surface.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const page = document.documentElement;
+    return [box.left <= 0 && box.right >= page.clientWidth, page.scrollWidth <= page.clientWidth];
+  })).toEqual([true, true]);
+  // 下缘：底色多伸出 32px（从 1px 底边线的上沿算起，量到标题外缘为 31）并逐渐淡出，没有底边线；渐进模糊在底色下面（否则露出分界）；伸出的部分不拦截点击
+  await expect(stuck).toHaveCSS("border-bottom-color", "rgba(0, 0, 0, 0)");
+  await expect(surface).toHaveCSS("mask-image", /linear-gradient/);
+  await expect(surface).toHaveCSS("pointer-events", "none");
+  await expect(stuck.locator("[data-heading-blur]")).toHaveCSS("z-index", "-20");
+  expect(await stuck.evaluate((el) => Math.round(el.querySelector("[data-heading-surface]")!.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom))).toBe(31);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(surface).toHaveCSS("background-color", /\/ 0\.85\)$/);
+  await expect(meta).toHaveCSS("color", "rgb(180, 185, 190)");
 });
