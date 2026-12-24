@@ -1,6 +1,6 @@
 # Sprint 16：读者端加载幕布
 
-**状态**: completed（2026-12-24，待 code-review，未发布）
+**状态**: completed（2026-12-24 发布 711adcbd，当天按作者要求撤回，不再 code-review）
 **创建**: 2026-12-24
 **Feature**: F-002 博客首页与阅读（增量 US-01 BH-10、BH-11，[Backlog: loading-curtain](../../backlog/loading-curtain.md)）
 **规划方式**: SDD-Lite 增量（Story / Behaviors / 验收 / 页面规格已更新；无新 Domain、无架构变更）

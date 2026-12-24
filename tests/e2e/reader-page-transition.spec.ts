@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // 读者端页面切换（reader-shell.md"页面切换"，US-01 BH-10）。数据：reader-fixture
-// 点链接由加载幕布接管（reader-loading-curtain.spec.ts），这里用脚本跳转与后退触发过渡
 // 每个新页面在 pagereveal 时记录：是否有过渡、过渡就绪时顶栏的 view-transition-name、过渡伪元素上的动画与关键帧位移
 type VtRecord = {
   revealed: boolean;
@@ -40,17 +39,16 @@ test.beforeEach(async ({ page }) => {
 
 const supportsCrossDocument = (page: Page) => page.evaluate(() => typeof CSSViewTransitionRule !== "undefined");
 const record = (page: Page) => page.evaluate(() => (window as unknown as { vt?: VtRecord }).vt ?? null);
-const jump = (page: Page, path: string) => page.evaluate((to) => location.assign(to), path);
 const finishedRecord = async (page: Page) => {
   await expect.poll(async () => (await record(page))?.finished ?? false).toBe(true);
   return (await record(page))!;
 };
 
-// [TC-US01-10][SC-SHELL-10] 换页与后退：顶栏单独分层，结束后清除；新页上移 8px 淡入
+// [TC-US01-10][SC-SHELL-10] 点顶栏换页与后退：顶栏单独分层，结束后清除；新页上移 8px 淡入
 test("[TC-US01-10] 换页与后退有过渡，顶栏不动", async ({ page }) => {
   await page.goto("/posts");
   const supported = await supportsCrossDocument(page);
-  await jump(page, "/");
+  await page.getByRole("banner").getByRole("link", { name: "miracleHalcyon" }).click();
   await expect(page).toHaveURL(/\/$/);
   if (!supported) {
     await expect(page.getByRole("banner")).toBeVisible();
@@ -71,14 +69,15 @@ test("[TC-US01-10] 换页与后退有过渡，顶栏不动", async ({ page }) =>
   expect(back.headerNameAfter).toBe("none");
 });
 
-// [TC-US01-10][SC-SHELL-10] 页底换页：旧页顶栏不在视口内，不单独分层，避免从屏幕外飞入
+// [TC-US01-10][SC-SHELL-10] 页底点 `> cd ..`：旧页顶栏不在视口内，不单独分层，避免从屏幕外飞入
 test("[TC-US01-10] 顶栏不在视口内时不分层", async ({ page }) => {
   await page.goto("/posts/hello");
   test.skip(!(await supportsCrossDocument(page)), "浏览器不支持跨文档 View Transitions");
+  const back = page.getByRole("link", { name: "> cd .." });
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   const headerBottom = await page.evaluate(() => document.querySelector("[data-site-header]")!.getBoundingClientRect().bottom);
   expect(headerBottom).toBeLessThanOrEqual(0);
-  await jump(page, "/posts");
+  await back.click();
   await expect(page).toHaveURL(/\/posts$/);
   const result = await finishedRecord(page);
   expect(result.headerName).toBe("site-header");
@@ -102,10 +101,10 @@ test("[TC-US01-10] 减弱动效时无位移", async ({ page }) => {
 test("[TC-US01-10] 书影音页进出不过渡", async ({ page }) => {
   await page.goto("/posts");
   test.skip(!(await supportsCrossDocument(page)), "浏览器不支持跨文档 View Transitions");
-  await jump(page, "/media");
+  await page.getByRole("banner").getByRole("link", { name: "书影音" }).first().click();
   await expect(page).toHaveURL(/\/media$/);
   await expect.poll(async () => (await record(page))?.revealed).toBe(false);
-  await jump(page, "/posts");
+  await page.getByRole("banner").getByRole("link", { name: "文章" }).first().click();
   await expect(page).toHaveURL(/\/posts$/);
   await expect.poll(async () => (await record(page))?.revealed).toBe(false);
 });
@@ -115,7 +114,7 @@ test("[TC-US01-10] 主题切换不受影响、后台不启用", async ({ page })
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
   const supported = await supportsCrossDocument(page);
-  await jump(page, "/posts");
+  await page.getByRole("banner").getByRole("link", { name: "文章" }).first().click();
   await expect(page).toHaveURL(/\/posts$/);
   if (supported) await finishedRecord(page);
 

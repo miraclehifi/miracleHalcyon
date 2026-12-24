@@ -162,7 +162,6 @@
 | `LightBulb/Default` · `LightBulb/Broken` | `LightBulb.astro`（F-002，已实现，`#bulb` / `#bulb-broken` 图形供 `<use>` 引用；[falling-bulbs](../backlog/falling-bulbs.md)） | `broken?`（对应设计稿 `/Broken`，**不是 variant**）。46×78，细线框灯泡，按作者 2026-12-23 提供的两张灯泡图转成矢量：线条亮色黑、暗色白，轮廓 1.1px，内部支架 / 灯头 / 裂纹 0.4–0.95px；灯头为三圈螺纹线，触点实心；`/Default` 玻璃单色平涂；`/Broken` 熄灭，玻璃为页面底色 `bg`；两种状态灯丝都完整并保留主题色。`/Broken` 左侧大缺口 + 缺口内露出后侧玻璃边（60% 不透明）+ 向上、向下两组分叉裂纹，不画碎片。颜色用 `bulb-*` 令牌（见 design-tokens"颜色"）；纯装饰，`aria-hidden` | `FallingBulbs` |
 | `FallingBulbs`（页面稿 07b / 07c / 07d，未做成设计稿组件） | `FallingBulbs.astro`（F-002，已实现） | 灯泡层，内含多个 `LightBulb`；规则见 [reader-post-list.md](pages/reader-post-list.md)"两侧灯泡" | `/posts`、`/posts/page/:n` 两侧 |
 | `BlackoutScene`（页面稿 07e，未做成设计稿组件） | `BlackoutScene.astro`（F-002，已实现） | 停电彩蛋：遮黑层 + 手电筒亮圈 + 垂下的灯泡按钮；规则见 [reader-post-list.md](pages/reader-post-list.md)"停电彩蛋" | `FallingBulbs` |
-| `LoadingCurtain`（未做成设计稿组件） | `LoadingCurtain.astro`（F-002，已实现） | 两层加载幕布 + 点亮的灯泡，并输出全部读者页共用的 `LightBulb` 图形；规则见 [reader-shell.md](pages/reader-shell.md)"加载幕布" | `ReaderLayout`（读者端全部页面） |
 
 ### 列表动效参数
 
@@ -558,4 +557,3 @@
 | 2026-10-19 | `UploadCard` 加 `fetching` 状态；`ArticleImage` 加 `external`、`live.range` / `live.codec`（Afilmory 外链照片，[afilmory-photo-embed](../backlog/afilmory-photo-embed.md)）；无新组件、设计稿不变 | miraclehifi |
 | 2026-12-23 | `PostCard` 改为直角细线框 + 四角十字标记，悬停改为底色 + 上移；`PostListItem` 保持虚线框与双层错位，不再与 `PostCard` 共用外框（[post-card-blueprint](../backlog/post-card-blueprint.md)） | miraclehifi |
 | 2026-12-23 | 新增 `LightBulb`（`/Default`、`/Broken`，文章列表页两侧装饰，仅设计稿；[falling-bulbs](../backlog/falling-bulbs.md)） | miraclehifi |
-| 2026-12-24 | 新增 `LoadingCurtain`（读者端加载幕布）；`LightBulb` 图形改由它输出（[loading-curtain](../backlog/loading-curtain.md)） | miraclehifi |
