@@ -23,6 +23,11 @@
 | TC-US08-07 | SC-SIDEBAR-07, SC-SIDEBAR-09 | 窄屏进度条、目录抽屉与同标签移到文末 | P0 | ui-interaction |
 | TC-US08-08 | SC-SIDEBAR-08 | 无标题时不显示目录 | P1 | e2e |
 | TC-US08-09 | SC-SIDEBAR-05 | 目录数据纯函数 | P1 | unit |
+| TC-US08-10 | SC-SIDEBAR-10 | 两侧树枝生长、叶子随阅读进度长出 | P2 | unit + ui-interaction |
+| TC-US08-11 | SC-SIDEBAR-11 | 鼠标经过枝条 | P2 | ui-interaction |
+| TC-US08-12 | SC-SIDEBAR-12 | 减弱动效与窄屏的树枝 | P2 | ui-interaction |
+| TC-US08-13 | SC-SIDEBAR-13 | 点击落叶 | P2 | unit + ui-interaction |
+| TC-US08-14 | SC-SIDEBAR-14 | 滚动时树枝摇摆 | P2 | unit + ui-interaction |
 
 ---
 
@@ -302,6 +307,22 @@ await expect(page.getByRole('button', { name: '目录' })).toBeFocused();
 
 ---
 
+### TC-US08-10–12: 两侧树枝
+
+| TC | 前置 | 步骤 | 预期 |
+|----|------|------|------|
+| TC-US08-10 | 1920×1080，`/posts/hello` | 打开；滚到底；回到顶部；刷新 | 两侧各有树枝、只有部分叶子；滚到底后全部长出；回顶部不减少；全部长出后叶子与侧栏文字、纸张无重叠；刷新后主枝路径相同；整层 `aria-hidden` |
+| TC-US08-11 | 同上，树枝已长好 | 鼠标移到一片未长出的叶子处；取叶子位置的命中元素 | 该叶子长出；命中元素不属于树枝层 |
+| TC-US08-12 | 减弱动效 1920；另开 1279 | 打开 | 减弱动效时叶子立即全部显示；1279 时树枝层不可见、没有生成内容 |
+| TC-US08-13 | 1920×1080，枝叶已长好 | 点正文；点右侧空白处；等落完；减弱动效下再点 | 点正文无落叶；点空白处有 6–14 片叶子向下飘落，枝上对应位置变空；落完后下落的叶子移除，枝上叶子数恢复；减弱动效时无落叶 |
+| TC-US08-14 | 1920×1080，枝叶已长好 | 滚轮向下滚；停下等待；减弱动效下再滚 | 滚动中枝条梢头位移超过 5px，根部不动；停下后回到原形状；减弱动效时形状不变 |
+
+单元：枝条都在范围内且避开文字区；叶子不早于所在枝条长到该处；同一种子结果相同；应长叶子数随进度从约三成到全部；点击处选出最近的 6–14 片；弯曲时根部不动、分枝不脱离主枝、枝长不变；弹簧越过平衡点后逐渐静止；弯曲上限不让枝叶压到侧栏文字。
+
+**清理：** 无（只读夹具）
+
+---
+
 ## 覆盖矩阵
 
 | SC-ID | TC |
@@ -315,6 +336,11 @@ await expect(page.getByRole('button', { name: '目录' })).toBeFocused();
 | SC-SIDEBAR-07 | TC-US08-07 |
 | SC-SIDEBAR-08 | TC-US08-08 |
 | SC-SIDEBAR-09 | TC-US08-07 |
+| SC-SIDEBAR-10 | TC-US08-10 |
+| SC-SIDEBAR-11 | TC-US08-11 |
+| SC-SIDEBAR-12 | TC-US08-12 |
+| SC-SIDEBAR-13 | TC-US08-13 |
+| SC-SIDEBAR-14 | TC-US08-14 |
 
 ---
 
@@ -323,3 +349,4 @@ await expect(page.getByRole('button', { name: '目录' })).toBeFocused();
 | 日期 | 版本 | 变更内容 | 作者 |
 |------|------|----------|------|
 | 2026-10-15 | 1.0 | 初始版本 | miraclehifi |
+| 2026-12-24 | 1.1 | 新增 TC-US08-10–14（两侧树枝） | miraclehifi |

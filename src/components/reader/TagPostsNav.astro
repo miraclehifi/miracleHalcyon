@@ -13,7 +13,7 @@ const { items, variant } = Astro.props;
 {
   items.length > 0 &&
     (variant === "aside" ? (
-      <nav aria-label="同标签文章" class="sticky top-6 flex w-[190px] shrink-0 flex-col gap-3 self-start pt-[120px] max-xl:hidden">
+      <nav aria-label="同标签文章" data-side-text class="sticky top-6 flex w-[190px] shrink-0 flex-col gap-3 self-start pt-[120px] max-xl:hidden">
         <p class="text-meta text-ink-faint">同标签文章</p>
         <ul class="flex flex-col gap-3">
           {items.map(({ post, sharedTags }) => (

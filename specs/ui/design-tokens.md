@@ -63,6 +63,16 @@
 | `bulb-line` | `#000000` | `#FFFFFF` | 全部线条（轮廓、内部结构、螺纹、裂纹）与灯头触点 |
 | `bulb-filament` | `#0050FF` | `#B8F1FF` | 灯丝 |
 
+**树枝装饰**（`GrowingBranches` 专用；作者要求叶子颜色淡；只做图形，不做文字）：
+
+| 令牌 | 亮色 | 暗色 | 用途 |
+|------|------|------|------|
+| `branch` | `#D3CDC2` | `#52585B` | 枝条 |
+| `leaf` | `#DDEBD5` | `#43564A` | 叶子：浅绿 |
+| `leaf-lime` | `#E8EFD6` | `#4D553F` | 叶子：黄绿 |
+| `leaf-mint` | `#D5E8DC` | `#3D544D` | 叶子：薄荷绿 |
+| `leaf-vein` | `#BCD0B2` | `#62786A` | 叶脉 |
+
 **滚动条**（见下文"滚动条"）：
 
 | 令牌 | 亮色 | 暗色 | 用途 |
@@ -292,4 +302,5 @@
 | 2026-10-22 | 新增 `rating-star`、`rating-face`；过渡例外补评分星切换（[Backlog](../backlog/rating-face-stars.md)） | miraclehifi |
 | 2026-12-10 | "过渡"例外补读者端页面切换（跨文档 View Transitions），减弱动效时只交叉淡化（[Backlog](../backlog/page-transitions.md)） | miraclehifi |
 | 2026-12-23 | 新增"灯泡装饰"`bulb-*` 令牌（作者已确认；[falling-bulbs](../backlog/falling-bulbs.md)） | miraclehifi |
+| 2026-12-24 | 新增"树枝装饰"`branch`、`leaf-*`（[Backlog](../backlog/growing-branches.md)） | miraclehifi |
 | 2026-12-24 | 新增"滚动条"一节与 `scrollbar` 令牌，参考 macOS（[Backlog](../backlog/scrollbar-style.md)） | miraclehifi |

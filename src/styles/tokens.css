@@ -51,6 +51,11 @@
   --bulb-filament-pink: light-dark(#cc0066, #990066);
   --bulb-line: light-dark(#000000, #ffffff);
   --bulb-filament: light-dark(#0050ff, #b8f1ff);
+  --branch: light-dark(#d3cdc2, #52585b);
+  --leaf: light-dark(#ddebd5, #43564a);
+  --leaf-lime: light-dark(#e8efd6, #4d553f);
+  --leaf-mint: light-dark(#d5e8dc, #3d544d);
+  --leaf-vein: light-dark(#bcd0b2, #62786a);
   --scrollbar: light-dark(rgb(0 0 0 / 50%), rgb(255 255 255 / 50%));
 
   /* 图片浮层（亮暗相同） */

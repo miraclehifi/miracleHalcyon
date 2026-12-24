@@ -1,0 +1,76 @@
+---
+// GrowingBranches（reader-post-detail.md"两侧树枝"）：文章详情两侧会生长的树枝与叶子，纯装饰。
+// 固定在视口、位于内容下方，不响应点击；枝叶由脚本绘制，无 JS、视口 < 1280 时为空
+---
+
+<div data-growing-branches aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-clip max-xl:hidden print:hidden">
+  <svg data-branch-side="left" class="absolute inset-0 size-full"></svg>
+  <svg data-branch-side="right" class="absolute inset-0 size-full"></svg>
+</div>
+
+<style is:global>
+  [data-branch] {
+    fill: none;
+    stroke: var(--branch);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  [data-branch][data-still] {
+    stroke-dasharray: none;
+  }
+  [data-leaf] {
+    fill: var(--leaf);
+  }
+  [data-leaf="1"] {
+    fill: var(--leaf-lime);
+  }
+  [data-leaf="2"] {
+    fill: var(--leaf-mint);
+  }
+  /* 从叶柄处展开：原点就是叶柄 */
+  [data-leaf] .blade {
+    transform: scale(0);
+    transform-origin: 0 0;
+  }
+  [data-leaf][data-out] .blade {
+    animation: leaf-grow 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-leaf][data-still] .blade {
+    transform: none;
+    animation: none;
+  }
+  [data-leaf] .vein {
+    fill: none;
+    stroke: var(--leaf-vein);
+    stroke-width: 0.7;
+  }
+
+  @keyframes branch-grow {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes leaf-grow {
+    from {
+      transform: scale(0) rotate(-40deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* 页脚与 `> cd ..` 用页面底色盖住树枝 */
+  [data-growing-branches] ~ footer,
+  [data-growing-branches] ~ main > div:last-child > a {
+    background: var(--bg);
+  }
+  [data-growing-branches] ~ main > div:last-child > a {
+    box-shadow: 0 0 10px 10px var(--bg); /* 边缘柔和，不切出硬边 */
+  }
+</style>
+
+<script>
+  import { bindGrowingBranches } from "./growing-branches";
+
+  document.querySelectorAll<HTMLElement>("[data-growing-branches]").forEach(bindGrowingBranches);
+</script>
