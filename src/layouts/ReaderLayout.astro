@@ -1,6 +1,7 @@
 ---
 // ReaderLayout（reader-shell.md）：读者端全部页面共用的外壳——SiteHeader + 主体 + BackLink + SiteFooter
 import BackLink from "../components/reader/BackLink.astro";
+import LoadingCurtain from "../components/reader/LoadingCurtain.astro";
 import SiteFooter from "../components/reader/SiteFooter.astro";
 import SiteHeader from "../components/reader/SiteHeader.astro";
 import type { NavCurrent } from "../lib/reader/nav";
@@ -23,7 +24,7 @@ const widths = { narrow: "max-w-[640px]", list: "max-w-[896px]", wide: "max-w-[1
 <BaseLayout title={title} description={description}>
   <!-- 页面切换（reader-shell.md"页面切换"）：声明跨文档过渡（动画样式见 page-transition.css）；
        顶栏只在换页时、且在视口内才单独分层，过渡结束或从往返缓存恢复后清除；放在 head 里，保证 pagereveal 监听在首帧前注册 -->
-  {pageTransition && <style is:inline slot="head">@view-transition { navigation: auto; }</style>}
+  {pageTransition && <style is:inline slot="head" data-page-transition>@view-transition { navigation: auto; }</style>}
   <script is:inline slot="head">
     (() => {
       const header = () => document.querySelector("[data-site-header]");
@@ -46,6 +47,24 @@ const widths = { narrow: "max-w-[640px]", list: "max-w-[896px]", wide: "max-w-[1
       });
     })();
   </script>
+  <!-- 加载幕布（reader-shell.md"加载幕布"）：首帧前决定是否盖住。旧页交来的状态优先；直接打开 / 刷新时首次为 first、之后为 covered；
+       前进 / 后退、没有经过幕布的站内跳转（书影音分类切换）、减弱动效不出现。键名与 loading-curtain.ts 一致 -->
+  <script is:inline slot="head">
+    (() => {
+      try {
+        const passed = sessionStorage.getItem("loading-curtain");
+        sessionStorage.removeItem("loading-curtain");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+        const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+        if (!passed && internal) return;
+        document.documentElement.dataset.curtain = passed || (localStorage.getItem("loading-seen") ? "covered" : "first");
+      } catch {
+        // 存储不可用时不显示幕布
+      }
+    })();
+  </script>
+  <LoadingCurtain />
   <SiteHeader current={current} />
   <slot name="before-main" />
   <main class:list={["mx-auto w-full px-5 pt-14 pb-20 max-md:pt-8", widths[width], clipX && "overflow-x-clip"]}>

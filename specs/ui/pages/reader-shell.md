@@ -39,7 +39,7 @@
 
 ## 页面切换
 
-读者端站内跳转（点链接、浏览器前进 / 后退）用浏览器原生跨文档 View Transitions 过渡，不引入客户端路由。
+浏览器前进 / 后退等没有"加载幕布"（见下一节）的站内跳转，用浏览器原生跨文档 View Transitions 过渡，不引入客户端路由。减弱动效时点链接也走本节的交叉淡化。
 
 | 项 | 规则 |
 |----|------|
@@ -54,6 +54,25 @@
 | 设计稿 | 画不出动画，不改设计稿 |
 
 > 已实现（Sprint 13，add-page-transitions，[page-transitions](../../backlog/page-transitions.md)）：`src/styles/page-transition.css`、`src/layouts/ReaderLayout.astro`（`pageTransition` 属性、head 内联声明与脚本）、`src/components/reader/MediaPage.astro`（不参与）、`src/layouts/BaseLayout.astro`（`head` 插槽）。
+
+## 加载幕布 `LoadingCurtain`
+
+两层全屏幕布：前层 `bg` 底，正中一个 `LightBulb`（64×109）和下方"LOADING"（`font-mono` 12px、字距 0.3em、`ink-faint`）；后层 `accent` 底，铺灯泡轮廓花纹（`accent-ink` 22% 不透明）。
+
+| 项 | 规则 |
+|----|------|
+| 盖上 | 点站内链接后从右侧滑入，后层先、前层晚 60ms，各 260ms `cubic-bezier(0.22, 1, 0.36, 1)`；320ms 后跳转，期间预取新页面 |
+| 收走 | 新页面解析完立刻开始，不等图片、不等灯泡亮完：前层先、后层晚 100ms，各 500ms 向右滑出，左侧圆角 0 → 48px，曲线同上 |
+| 灯泡 | 熄灭 → 闪两下 → 点亮，900ms；盖满后仍需等待超过 200ms 才出现，页面快时看不到 |
+| 首次访问 | 本机第一次打开读者页时灯泡立即出现并完整点亮一遍再收走；记在 `localStorage` 键 `loading-seen` |
+| 直接打开 / 刷新 | 首帧即盖住，解析完收走 |
+| 不出现 | 浏览器前进 / 后退；书影音分类之间切换（保留水滴动效）；新标签页、外链、页内锚点；减弱动效；无 JS；打印 |
+| 与页面切换的关系 | 出现幕布的跳转不再叠加 View Transitions |
+| 兜底 | 脚本没有加载成功时 5 秒后自行收走；跳转 8 秒没有结果时收走，回到原页 |
+| 无障碍 | 纯装饰，`aria-hidden`，不拦截点击 |
+| 设计稿 | 画不出动画，不改设计稿 |
+
+> 已实现（Sprint 16，add-loading-curtain，[loading-curtain](../../backlog/loading-curtain.md)）：`src/components/reader/LoadingCurtain.astro`、`loading-curtain.ts`（盖上、收走、兜底）、`src/styles/loading-curtain.css`、`bulb-pattern.svg`；`src/layouts/ReaderLayout.astro` 的 head 内联脚本决定首帧是否盖住。
 
 ## 页脚 `SiteFooter`
 
@@ -95,3 +114,4 @@
 |------|------|------|
 | 2026-10-15 | 初始版本（F-002 design-ui） | miraclehifi |
 | 2026-12-10 | 新增"页面切换"（[page-transitions](../../backlog/page-transitions.md)） | miraclehifi |
+| 2026-12-24 | 新增"加载幕布"`LoadingCurtain`；"页面切换"只用于没有幕布的跳转（[loading-curtain](../../backlog/loading-curtain.md)） | miraclehifi |

@@ -21,5 +21,6 @@
 | [Sprint 13](sprint-13/_index.md) | completed（已发布 a030d78c，待 code-review） | 读者端页面切换过渡 | F-002 增量 US-01 BH-10：跨文档 View Transitions，顶栏不动、旧页淡出新页上移淡入（[page-transitions](../backlog/page-transitions.md)） | 1 |
 | [Sprint 14](sprint-14/_index.md) | completed（已发布，待 code-review） | 文章列表页两侧灯泡 | F-002 增量 US-04 BH-11–14：滚动时两侧灯泡下落堆叠、减弱动效与窄屏处理、点击碎裂；BH-15 停电彩蛋（[falling-bulbs](../backlog/falling-bulbs.md)） | 4 |
 | [Sprint 15](sprint-15/_index.md) | completed（已发布 76f5de7，待 code-review） | 文章卡片细线框样式 | F-002 增量 US-04 BH-02、BH-09：`PostCard` 改为直角细线框 + 四角十字标记（[post-card-blueprint](../backlog/post-card-blueprint.md)） | 1 |
+| [Sprint 16](sprint-16/_index.md) | completed（待 code-review，未发布） | 读者端加载幕布 | F-002 增量 US-01 BH-10、BH-11：两层幕布盖上 / 收走、灯泡点亮、页面准备好即收走（[loading-curtain](../backlog/loading-curtain.md)） | 1 |
 
 规划方式：迭代递进（2026-10-13 作者选择）——只详细拆当前 Sprint，下一个 Sprint 在上一个完成后基于最新设计拆分。

@@ -1,0 +1,173 @@
+/* 读者端加载幕布（reader-shell.md"加载幕布"）。状态 html[data-curtain]：first / covered / lit / in / out，含义见 loading-curtain.ts */
+
+.loading-curtain {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-curtain] .loading-curtain {
+  display: block;
+}
+
+@media print {
+  html[data-curtain] .loading-curtain {
+    display: none;
+  }
+}
+
+.loading-curtain-back,
+.loading-curtain-front {
+  position: absolute;
+  inset: 0;
+  /* 兜底：脚本没有加载成功时 5 秒后自行收走 */
+  animation: curtain-failsafe 500ms cubic-bezier(0.22, 1, 0.36, 1) 5s both;
+}
+
+.loading-curtain-back {
+  overflow: hidden;
+  background: var(--accent);
+}
+
+.loading-curtain-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-ink);
+  opacity: 0.22;
+  mask: url("./bulb-pattern.svg") center / 200px 200px;
+}
+
+.loading-curtain-front {
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.loading-curtain-bulb {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+.loading-curtain-bulb p {
+  letter-spacing: 0.3em;
+  margin-right: -0.3em; /* 抵消末字字距，和灯泡对齐 */
+}
+
+.loading-curtain-stack {
+  display: grid;
+}
+
+.loading-curtain-stack > svg {
+  grid-area: 1 / 1;
+  width: 64px;
+  height: 109px;
+}
+
+.loading-curtain-unlit {
+  --bulb-glass: var(--bg);
+  --bulb-filament: var(--bulb-line);
+}
+
+/* 首次访问：灯泡立即出现，完整点亮 */
+html[data-curtain="first"] .loading-curtain-glow {
+  animation: curtain-light 900ms linear both;
+}
+
+/* 平时：盖满后再等 200ms 才出现，页面快时看不到 */
+html[data-curtain="covered"] .loading-curtain-bulb {
+  animation: curtain-appear 200ms ease 200ms both;
+}
+
+html[data-curtain="covered"] .loading-curtain-glow {
+  animation: curtain-light 900ms linear 200ms both;
+}
+
+html[data-curtain="in"] .loading-curtain-bulb {
+  animation: curtain-appear 200ms ease 520ms both;
+}
+
+html[data-curtain="in"] .loading-curtain-glow {
+  animation: curtain-light 900ms linear 520ms both;
+}
+
+html[data-curtain="in"] :is(.loading-curtain-back, .loading-curtain-front) {
+  animation: curtain-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-curtain="in"] .loading-curtain-front {
+  animation-delay: 60ms;
+}
+
+html[data-curtain="out"] :is(.loading-curtain-back, .loading-curtain-front) {
+  animation: curtain-out 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-curtain="out"] .loading-curtain-back {
+  animation-delay: 100ms;
+}
+
+html[data-curtain="out"] .loading-curtain-bulb {
+  animation: curtain-fade 150ms ease both;
+}
+
+@keyframes curtain-in {
+  from {
+    transform: translateX(100%);
+    border-radius: 48px 0 0 48px;
+  }
+}
+
+@keyframes curtain-out {
+  to {
+    transform: translateX(100%);
+    border-radius: 48px 0 0 48px;
+  }
+}
+
+@keyframes curtain-failsafe {
+  to {
+    transform: translateX(100%);
+    border-radius: 48px 0 0 48px;
+  }
+}
+
+@keyframes curtain-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes curtain-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 熄灭 → 闪两下 → 点亮 */
+@keyframes curtain-light {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  26% {
+    opacity: 0.1;
+  }
+  42% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}

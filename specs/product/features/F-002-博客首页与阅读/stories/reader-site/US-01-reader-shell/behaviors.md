@@ -14,6 +14,7 @@
 | BH-08 | SC-SHELL-08 | 不存在的路径显示 404 | 错误 |
 | BH-09 | SC-SHELL-09 | 读者端无后台入口 | 边界 |
 | BH-10 | SC-SHELL-10 | 站内换页过渡 | UI |
+| BH-11 | SC-SHELL-11 | 加载幕布 | UI |
 
 ---
 
@@ -126,28 +127,53 @@ Then 没有指向 /admin 的链接
 **SC-ID**: SC-SHELL-10
 
 ```gherkin
-Given 我在 /posts，浏览器支持跨文档 View Transitions
-When 我点顶栏站点名或文章卡片进入另一读者页
+Given 我从 /posts 进入了另一读者页，浏览器支持跨文档 View Transitions
+When 我点浏览器后退
 Then 旧页内容淡出，新页内容从下方 8px 上移淡入
   And 顶栏保持不动，只有当前项高亮交叉淡化
-When 我点浏览器后退
-Then 同样有过渡
 
-Given 我滚到页面底部（顶栏已不在视口内）
-When 我点 `> cd ..`
+Given 换页前或换页后顶栏不在视口内
+When 换页过渡进行
 Then 顶栏随主体一起淡入，不从屏幕外飞入
 
 Given 我的系统设置了"减少动态效果"
-When 我换页
+When 我点链接或后退换页
 Then 只有淡入淡出，没有位移
 
-Given 我在 /posts
-When 我点顶栏"书影音"，再点"文章"回来
-Then 两次都直接跳转，没有页面过渡（书影音页自带入场动效）
+Given 我在 /posts 与书影音页之间前进 / 后退
+Then 直接跳转，没有页面过渡（书影音页自带入场动效）
 
 Given 我打开主题切换
 When 圆形扩散进行中
 Then 顶栏与页面一起被扩散覆盖（页面过渡的分层不影响主题切换）
+```
+
+## BH-11: 加载幕布
+
+**SC-ID**: SC-SHELL-11
+
+```gherkin
+Given 我第一次访问，直接打开任意读者页
+When 页面加载
+Then 幕布从首帧起盖住页面，灯泡完整点亮一遍后，两层幕布先后向右滑走
+
+Given 我以前访问过
+When 我再打开读者页
+Then 页面准备好幕布就收走，不等灯泡亮完
+
+Given 我在 /posts
+When 我点顶栏站点名或文章卡片
+Then 幕布从右侧盖上，新页面准备好就收走，不叠加 BH-10 的过渡
+
+Given 新页面很久才返回
+When 幕布已盖满
+Then 灯泡出现并点亮，直到新页面准备好
+
+Given 我点浏览器后退、切换书影音分类，或系统设置了"减少动态效果"
+Then 没有幕布
+
+Given 页面脚本加载失败
+Then 幕布在 5 秒后自行收走，页面可读
 ```
 
 ---
@@ -158,3 +184,4 @@ Then 顶栏与页面一起被扩散覆盖（页面过渡的分层不影响主题
 |------|------|----------|------|
 | 2026-10-15 | 1.0 | 初始版本 | miraclehifi |
 | 2026-12-10 | 1.1 | 新增 BH-10 站内换页过渡（[page-transitions](../../../../../../backlog/page-transitions.md)） | miraclehifi |
+| 2026-12-24 | 1.2 | 新增 BH-11 加载幕布，BH-10 改为只用于没有幕布的跳转（[loading-curtain](../../../../../../backlog/loading-curtain.md)） | miraclehifi |

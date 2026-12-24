@@ -1,0 +1,27 @@
+---
+// LoadingCurtain（reader-shell.md"加载幕布"）：后层蓝色灯泡花纹、前层底色 + 灯泡 + LOADING。
+// 默认不显示，由 html[data-curtain] 控制（head 内联脚本与 loading-curtain.ts）；无 JS 时始终不显示。
+// LightBulb 的图形在这里输出，全部读者页共用（FallingBulbs、BlackoutScene 用 <use> 引用）
+import LightBulb from "./LightBulb.astro";
+import "../../styles/loading-curtain.css";
+---
+
+<LightBulb />
+<div data-loading-curtain aria-hidden="true" class="loading-curtain">
+  <div class="loading-curtain-back"></div>
+  <div class="loading-curtain-front">
+    <div data-curtain-bulb class="loading-curtain-bulb">
+      <div class="loading-curtain-stack">
+        <svg viewBox="0 0 46 78" class="loading-curtain-unlit" focusable="false"><use href="#bulb"></use></svg>
+        <svg viewBox="0 0 46 78" data-curtain-glow class="loading-curtain-glow" focusable="false"><use href="#bulb"></use></svg>
+      </div>
+      <p class="font-mono text-caption text-ink-faint">LOADING</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindLoadingCurtain } from "./loading-curtain";
+
+  document.querySelectorAll<HTMLElement>("[data-loading-curtain]").forEach(bindLoadingCurtain);
+</script>
