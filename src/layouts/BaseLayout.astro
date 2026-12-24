@@ -31,5 +31,9 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <slot />
+    <script>
+      import { bindScrollbars } from "../lib/scrollbar";
+      bindScrollbars();
+    </script>
   </body>
 </html>

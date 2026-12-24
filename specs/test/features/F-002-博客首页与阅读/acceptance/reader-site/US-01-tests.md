@@ -3,8 +3,8 @@
 **US ID**: US-01
 **Story**: [story.md](../../../../../product/features/F-002-博客首页与阅读/stories/reader-site/US-01-reader-shell/story.md)
 **Behaviors**: [behaviors.md](../../../../../product/features/F-002-博客首页与阅读/stories/reader-site/US-01-reader-shell/behaviors.md)
-**最后更新**: 2026-12-10
-**Version Tag**: v1.1
+**最后更新**: 2026-12-24
+**Version Tag**: v1.2
 
 > 验收规格（非可执行代码）。数据见 [_fixtures.md](../_fixtures.md) `reader-fixture`；组件名以 design-ui 为准。
 > 导航结构见 [site-map.md](../../../../../ui/site-map.md)"全局导航"。
@@ -25,6 +25,7 @@
 | TC-US01-08 | SC-SHELL-09 | 读者端无后台入口 | P1 | e2e |
 | TC-US01-09 | SC-SHELL-02 | 读者页无交互区域不加载 React 运行时 | P1 | performance |
 | TC-US01-10 | SC-SHELL-10 | 站内换页过渡（顶栏分层、减弱动效、后台不启用） | P2 | ui-interaction |
+| TC-US01-11 | SC-SHELL-11 | 滚动条浮出、淡出、悬停变粗，触屏不改 | P2 | ui-interaction |
 
 ---
 
@@ -352,6 +353,29 @@ await expect.poll(() => page.evaluate(() => (window as any).vt)).toBe(true);
 
 **清理：** 无（只读夹具）
 
+### TC-US01-11: 滚动条浮出、淡出、悬停变粗，触屏不改
+
+| 字段 | 值 |
+|------|------|
+| TC-ID | TC-US01-11 |
+| covers | SC-SHELL-11 |
+| Scenario | 滚动条样式 |
+| Priority | P2 |
+| Version Tag | v1.0 |
+| Automation Feasibility | ✅ 适合自动化（断言计算样式；无头浏览器不画滚动条，外观人工查看） |
+| type | ui-interaction |
+| Change History | 2026-12-24 v1.0 初始创建（[scrollbar-style](../../../../../backlog/scrollbar-style.md)） |
+
+**步骤与预期：**
+1. 亮色主题访问 `/posts`，等初次浮出结束 → 滑块透明
+2. 滚动页面 → 滑块立即为 `scrollbar` 亮色值；停下约 1.3 秒后恢复透明
+3. 切到暗色再滚动 → 滑块为 `scrollbar` 暗色值
+4. 用触屏手机环境访问并滚动 `/posts` → 滚动条宽度不是 15px，`<html>` 无 `data-scrollbar`
+
+悬停变粗：无头浏览器不画滚动条，由单元测试覆盖状态切换（`tests/unit/scrollbar.test.ts`），外观人工查看
+
+**清理：** 无（只读夹具）
+
 ---
 
 ## 覆盖矩阵
@@ -368,6 +392,7 @@ await expect.poll(() => page.evaluate(() => (window as any).vt)).toBe(true);
 | SC-SHELL-08 | TC-US01-07 |
 | SC-SHELL-09 | TC-US01-08 |
 | SC-SHELL-10 | TC-US01-10 |
+| SC-SHELL-11 | TC-US01-11 |
 
 ---
 
@@ -377,3 +402,4 @@ await expect.poll(() => page.evaluate(() => (window as any).vt)).toBe(true);
 |------|------|----------|------|
 | 2026-10-15 | 1.0 | 初始版本 | miraclehifi |
 | 2026-12-10 | 1.1 | 新增 TC-US01-10 站内换页过渡（[page-transitions](../../../../../backlog/page-transitions.md)） | miraclehifi |
+| 2026-12-24 | 1.2 | 新增 TC-US01-11 滚动条样式（[scrollbar-style](../../../../../backlog/scrollbar-style.md)） | miraclehifi |

@@ -51,6 +51,7 @@
   --bulb-filament-pink: light-dark(#cc0066, #990066);
   --bulb-line: light-dark(#000000, #ffffff);
   --bulb-filament: light-dark(#0050ff, #b8f1ff);
+  --scrollbar: light-dark(rgb(0 0 0 / 50%), rgb(255 255 255 / 50%));
 
   /* 图片浮层（亮暗相同） */
   --overlay: rgb(0 0 0 / 55%);

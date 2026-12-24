@@ -29,5 +29,6 @@ export const expressiveCodeOptions: RehypeExpressiveCodeOptions = {
   themes: ["github-light", "github-dark"],
   themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
   useDarkModeMediaQuery: true,
+  useThemedScrollbars: false, // 滚动条用全站样式（global.css）
   shiki: { engine: "javascript" }, // 不用 Oniguruma WASM（ADR-001）
 };

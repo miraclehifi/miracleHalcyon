@@ -57,3 +57,37 @@ test("[TC-US01-07][TC-US01-08] 未知路径返回 404 页且无后台入口", as
   const admin = await page.request.get("/admin/posts/1", { maxRedirects: 0 });
   expect(admin.status()).toBe(302);
 });
+
+// [TC-US01-11][SC-SHELL-11] 滚动条（参考 macOS）：滚动时浮出、停下淡出，颜色随主题；触屏不改。无头浏览器不画滚动条，只断言计算样式；
+// 整页滚动条由浏览器取 body 上的伪元素样式来画，所以读 body
+test("[TC-US01-11] 滚动条浮出与淡出、触屏不改", async ({ page, browser }) => {
+  type Page = import("@playwright/test").Page;
+  const thumb = (target: Page) =>
+    target.evaluate(() => getComputedStyle(document.body, "::-webkit-scrollbar-thumb").backgroundColor);
+  // 滚动后在同一次执行里读取，避免慢机器上读到时已经淡出
+  const thumbAfterScroll = (target: Page) =>
+    target.evaluate(async () => {
+      const scrolled = new Promise((resolve) => document.addEventListener("scroll", () => setTimeout(resolve), { once: true }));
+      window.scrollBy(0, 200);
+      await scrolled;
+      return getComputedStyle(document.body, "::-webkit-scrollbar-thumb").backgroundColor;
+    });
+  const HIDDEN = "rgba(0, 0, 0, 0)";
+
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/posts");
+  await expect.poll(() => thumb(page)).toBe(HIDDEN);
+  expect(await thumbAfterScroll(page)).toBe("rgba(0, 0, 0, 0.5)");
+  await expect.poll(() => thumb(page)).toBe(HIDDEN);
+  await page.emulateMedia({ colorScheme: "dark" });
+  expect(await thumbAfterScroll(page)).toBe("rgba(255, 255, 255, 0.5)");
+
+  const phone = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  const phonePage = await phone.newPage();
+  await phonePage.goto(new URL("/posts", page.url()).href);
+  await thumbAfterScroll(phonePage);
+  const width = await phonePage.evaluate(() => getComputedStyle(document.body, "::-webkit-scrollbar").width);
+  expect(width).not.toBe("15px");
+  await expect(phonePage.locator("html")).not.toHaveAttribute("data-scrollbar");
+  await phone.close();
+});

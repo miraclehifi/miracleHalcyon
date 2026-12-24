@@ -16,6 +16,98 @@
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
+
+  /* 滚动条（design-tokens.md"滚动条"，参考 macOS）：平时隐藏，lib/scrollbar.ts 在滚动的元素上切换 data-scrollbar。
+     占位 15px，滑块靠外侧留 2px，内侧透明边框 --sb-inset 决定粗细（7px / 11px）；触屏与强制颜色模式用系统滚动条 */
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    :where(:root) {
+      --sb-thumb: var(--scrollbar); /* 无 JS 时常显 */
+      --sb-inset: 6px;
+      --sb-track: transparent;
+      --sb-line: transparent;
+    }
+    /* 逐个元素重置：外层滚动条浮出时，内部滚动区域不跟着显示。
+       body 除外，继承 html 的状态：整页滚动条由浏览器取 body 上的伪元素样式来画 */
+    :where(html[data-js], html[data-js] body *) {
+      --sb-thumb: transparent;
+      --sb-inset: 6px;
+      --sb-track: transparent;
+      --sb-line: transparent;
+    }
+    [data-scrollbar="on"],
+    [data-scrollbar="hover"] {
+      --sb-thumb: var(--scrollbar);
+      transition: --sb-inset 0.15s ease;
+    }
+    [data-scrollbar="hover"] {
+      --sb-inset: 2px;
+      --sb-track: var(--color-surface);
+      --sb-line: var(--color-line);
+    }
+    [data-scrollbar="fade"] {
+      transition: --sb-thumb 0.3s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 15px;
+      height: 15px;
+    }
+    ::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
+    ::-webkit-scrollbar-track {
+      background-color: var(--sb-track);
+    }
+    ::-webkit-scrollbar-track:vertical {
+      border-left: 1px solid var(--sb-line);
+    }
+    ::-webkit-scrollbar-track:horizontal {
+      border-top: 1px solid var(--sb-line);
+    }
+    /* 圆角 = 边框宽 + 滑块半径 (13px - inset) / 2，两侧边框不等宽，分别计算才能得到完整的半圆头 */
+    ::-webkit-scrollbar-thumb {
+      --sb-inner: calc((13px + var(--sb-inset)) / 2);
+      --sb-outer: calc((17px - var(--sb-inset)) / 2);
+      min-width: 40px;
+      min-height: 40px;
+      border: 2px solid transparent;
+      background-color: var(--sb-thumb);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:vertical {
+      border-left-width: var(--sb-inset);
+      border-radius: var(--sb-inner) var(--sb-outer) var(--sb-outer) var(--sb-inner) / var(--sb-outer);
+    }
+    ::-webkit-scrollbar-thumb:horizontal {
+      border-top-width: var(--sb-inset);
+      border-radius: var(--sb-outer) / var(--sb-inner) var(--sb-inner) var(--sb-outer) var(--sb-outer);
+    }
+    /* 拖动时鼠标可能移出滚动条，保持变粗 */
+    ::-webkit-scrollbar-thumb:active {
+      --sb-inset: 2px;
+      background-color: var(--scrollbar);
+    }
+
+    /* Firefox：标准属性。Chromium 同时设置时会忽略上面的样式，所以只在不支持 ::-webkit-scrollbar 时用 */
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--sb-thumb) var(--sb-track);
+      }
+    }
+  }
+}
+
+/* 滚动条的淡出与变粗需要注册类型才能过渡；要继承，滚动条伪元素才能读到 */
+@property --sb-thumb {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --sb-inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 6px;
 }
 
 /* 海报墙（components.md"海报墙参数"）：有 JS 时静态网格只占位，挂载后换成 Masonry，避免先看到静态网格再闪掉；
