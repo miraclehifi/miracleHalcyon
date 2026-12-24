@@ -114,6 +114,29 @@ describe("MediaPosterWall", () => {
     vi.useRealTimers();
   });
 
+  // [SC-SHELF-24] 左侧时间导航
+  it("时间导航：分段且不少于 2 段时渲染，切换依据后圆点随之更新，关闭后消失", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 8, 15, 10));
+    await renderWall([entry("甲", { year: 2020 }), entry("乙", { year: 1994, markedOn: "2026-07-01" }), entry("丙", { year: null, markedOn: "2026-06-01" })]);
+    const rail = () => screen.queryByRole("navigation", { name: "按时间跳转" });
+    const labels = () => within(rail()!).getAllByRole("button").map((b) => b.getAttribute("aria-label"));
+    expect(rail()).toBeNull();
+    fireEvent.click(toggle());
+    expect(labels()).toEqual(["上个月", "本年"]);
+    expect(within(rail()!).getAllByRole("button")[0].getAttribute("aria-current")).toBe("true");
+    fireEvent.click(screen.getByRole("radio", { name: "上映年份" }));
+    expect(labels()).toEqual(["2020", "1994", "未知年份"]);
+    fireEvent.click(toggle());
+    expect(rail()).toBeNull();
+    cleanup();
+    localStorage.clear();
+    await renderWall([entry("甲")]);
+    fireEvent.click(toggle());
+    expect(rail()).toBeNull();
+    vi.useRealTimers();
+  });
+
   it("电影模式不渲染平台徽标", async () => {
     await renderWall();
     expect(poster("肖申克的救赎").querySelector("[data-platform-badge]")).toBeNull();

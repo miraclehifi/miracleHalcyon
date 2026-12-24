@@ -1,6 +1,6 @@
 # F-005 书影音 — 架构设计
 
-**最后更新**: 2026-10-23
+**最后更新**: 2026-12-24
 **状态**: draft
 
 > 来源：[feature-scope](../../../../product/features/F-005-书影音/feature-scope.md) · [Feature NFR](../../../../product/features/F-005-书影音/nfr.md) · [US-01](../../../../product/features/F-005-书影音/stories/media-shelf/US-01-manage-entries/story.md) · [US-02](../../../../product/features/F-005-书影音/stories/media-shelf/US-02-douban-recognize/story.md) · [US-03](../../../../product/features/F-005-书影音/stories/media-shelf/US-03-media-page/story.md) · [US-04](../../../../product/features/F-005-书影音/stories/media-shelf/US-04-douban-import/story.md) · [admin-media.md](../../../../ui/pages/admin-media.md) · [reader-media.md](../../../../ui/pages/reader-media.md)
@@ -140,6 +140,7 @@ DoubanImportDialog（前端驱动，顺序 movie·done → movie·doing → book
 | `MediaTypeTabs` | `src/components/reader/MediaTypeTabs.tsx` | 新增：React 岛（`client:load`），内部渲染 vendor `GooeyNav`（`src/components/vendor/react-bits/GooeyNav.tsx`）；`hrefFor` 由页面算好的 `items`（`label`、`href`）传入（函数不能跨岛序列化）；读者页与后台列表页共用（[gooey-media-tabs](../../../../backlog/gooey-media-tabs.md)，原为 `.astro` 零 JS） |
 | `MediaHeader`、`MediaList` | `src/components/reader/*.astro` | 新增（先行稿组件首次实现）；`MediaCard`、`MediaRow` 已实现后于 2026-10-23 废弃删除（所有分类改为海报墙，[media-wall-all-types](../../../../backlog/media-wall-all-types.md)） |
 | `MediaPosterWall`、`MediaPoster`、`MediaTimeHeading`、`MediaTimeToggle`、`MediaTimeBasis`、`PlatformBadge`、`YearBadge` | `src/components/reader/*.tsx` | 新增：所有分类的满宽海报墙（2026-10-23 起书、漫画、桌游也用，砖块比例见 `posterAspect`）；电影、剧集、游戏满宽海报墙（游戏砖块按 `posterAspect` 保持封面原比例、`MediaPoster` 游戏模式悬停显示 `PlatformBadge` 不显示名称、背面加平台，ADR-013）；电影、剧集 React 岛（`client:load`）；内部渲染 vendor `Masonry`（加 `renderTile`、hugeicons 换 lucide、导出 caption 样式）、`FlipCard`、`GradualBlur`（`src/components/vendor/react-bits/`）；分段用纯函数 `groupByTime`（reader module-spec §2），在浏览器按当天日期计算；"按时间"按钮经 `createPortal` 挂到页面槽位，选择存 `localStorage`；服务端输出不分段静态网格兜底，`BaseLayout` 内联脚本加 `<html data-js>`（[media-poster-wall](../../../../backlog/media-poster-wall.md)） |
+| `MediaTimeRail`、`MediaBackdrop` | `src/components/reader/*.tsx` | 新增（Sprint 19）：分段时的左侧时间导航、翻开海报时的封面背景，都由 `MediaPosterWall` 渲染，不增加岛（[media-time-rail-backdrop](../../../../backlog/media-time-rail-backdrop.md)） |
 | `MediaEntryList` | `src/components/admin/media/MediaEntryList.tsx` | 新增：行列表 + 隐藏 / 删除状态、`ConfirmDialog`、`Toast` |
 | `MediaEntryRow` | `src/components/admin/media/MediaEntryRow.tsx` | 新增（components.md）；手机 ⋯ 用已有 `Menu` |
 | `MediaEntryForm` | `src/components/admin/media/MediaEntryForm.tsx` | 新增（页面区块）：表单状态、校验、提交、离开确认 |
@@ -180,7 +181,7 @@ media/index.astro · [type].astro（ReaderLayout）
 ├── SiteHeader(current="media")
 ├── MediaHeader
 ├── MediaTypeTabs(items, value)               ← client:load（href=/media、/media/{type}）
-├── MediaList → MediaPosterWall（全部分类，client:load）→ [MediaTimeHeading + GradualBlur] → Masonry → MediaPoster(FlipCard) ×N；MediaTimeToggle → 页面槽位 | EmptyState
+├── MediaList → MediaPosterWall（全部分类，client:load）→ [MediaTimeHeading + GradualBlur] → Masonry → MediaPoster(FlipCard) ×N；MediaTimeToggle → 页面槽位；MediaTimeRail（分段时）、MediaBackdrop（翻开时） | EmptyState
 ├── 来源说明
 └── BackLink、SiteFooter
 ```
@@ -249,3 +250,4 @@ ADR-011 §3 把封面下载从"保存时"移到"识别时"，以下文档已同�
 | 2026-10-23 | 1.4 | US-04 豆瓣批量导入：导入 / 结束接口、`DoubanImportDialog`、数据流（[ADR-014](adr/ADR-014-douban-bulk-import.md)、[douban-bulk-import](../../../../backlog/douban-bulk-import.md)） | miraclehifi |
 | 2026-10-23 | 1.5 | US-04 增量同步：`shelf_import_state`（迁移 0006）、状态接口、`mode` / `head`（ADR-014 §1.1） | miraclehifi |
 | 2026-10-27 | 1.6 | US-04 按类别导入：请求带 `types`，水位按 类别 × 状态，截断取勾选类别中最早水位（ADR-014 §1.1） | miraclehifi |
+| 2026-12-24 | 1.7 | US-03 海报墙加左侧时间导航 `MediaTimeRail` 与封面背景 `MediaBackdrop`（[media-time-rail-backdrop](../../../../backlog/media-time-rail-backdrop.md)） | miraclehifi |

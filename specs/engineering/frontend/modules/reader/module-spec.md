@@ -1,6 +1,6 @@
 # reader 模块（读者页构建期视图模型与运行时脚本）
 
-**最后更新**: 2026-10-22
+**最后更新**: 2026-12-24
 **状态**: self-checked
 **来源**: [F-002 feature-architecture](../../../features/F-002-博客首页与阅读/architecture/feature-architecture.md) · [ADR-007](../../../features/F-002-博客首页与阅读/architecture/adr/ADR-007-reader-build-data.md) · [ADR-008](../../../features/F-002-博客首页与阅读/architecture/adr/ADR-008-reader-interactivity.md)
 
@@ -74,6 +74,7 @@ export interface TocItem { id: string; text: string; depth: 2 | 3 }
 | `prepareArticleHtml(html)`（已实现：h1 降级、标题 id、目录、hasImages；`data-dropcap` 已实现） | `article-html.ts` | 在 `renderMarkdown`（默认选项：不带 `uploadPlaceholders`，正文中残留的上传占位被删除，见 markdown module-spec §2.1，2026-10-16）结果上（rehype 解析 → 变换 → 序列化）：① 正文 `h1` 改为 `h2`；② 第一个顶层元素是 `p` 时加 `data-dropcap`；③ 只有正文顶层的 h2 / h3 进目录并补 `id`（按 `github-slugger` 规则生成，同名追加 `-1`、`-2`）；引用、列表、脚注区里的标题不收，已有 id 的不覆盖（脚注区标题被 `aria-describedby` 引用），空标题不进目录；返回 `{ html, toc: TocItem[], hasImages }` | TC-US07-02、06、07、TC-US08-09 |
 | `posterAspect(type, cover)`（F-005；已实现，Sprint 9 任务 14，[ADR-013](../../../features/F-005-书影音/architecture/adr/ADR-013-game-cover-igdb-link.md)、[media-wall-all-types](../../../../backlog/media-wall-all-types.md)） | `shelf.ts` | book / comic / movie / series → `"2 / 3"`；boardgame → `"1 / 1"`；game：`cover.width`、`cover.height` 均为正整数 → `"{w} / {h}"`，否则 `"3 / 4"`；`MediaPosterWall` 用它算砖块高（列宽 ÷ 比值）与静态网格的 `aspect-ratio` | TC-US03-21、22、UT-17 |
 | `groupByReleaseYear(entries)`（F-005；已实现，Sprint 9 任务 15，[media-time-basis](../../../../backlog/media-time-basis.md)） | `shelf-time.ts` | 按 `year` 分段：每个年份一段、年份倒序，`year` 为空的归最后一段（`key: "unknown"`，`label: "未知年份"`）；段内按 `sortEntries`（进行中在前）；`meta` 为 "{n} 款 / 部"；返回结构同 `groupByTime`，供 `MediaPosterWall` 按 `MediaTimeBasis` 选择 | TC-US03-24、UT-20 |
+| `railItems(groups, max = 12)`（F-005；已实现，Sprint 19，[media-time-rail-backdrop](../../../../backlog/media-time-rail-backdrop.md)） | `time-rail.ts` | 时间导航的圆点：段数 ≤ `max` 时一段一项；超过时最近的年份尽量各占一项，更早的按年代合并，`label` 写实际范围（如 "2010–2017"），`key` 为其中最近一年，年代仍放不下时剩余合并为一项；非年份段（含 `unknown`）始终单独一项。返回 `{ key, label, keys }[]` | 单元 `time-rail.test.ts` |
 | `groupByTime(entries, today)`（F-005；已实现，Sprint 9 任务 10） | `shelf-time.ts` | 输入为同一分类、已过滤隐藏的条目与本地日期 `today`（`yyyy-MM-dd`）；段顺序：在看（`in_progress`）→ 本月（同年同月，或晚于 `today`）→ 上个月（上一个日历月，可跨年）→ 本年 → 去年 → 更早各年倒序；返回 `{ key, label, meta, entries }[]`，空段不返回，段内按 `sortEntries`；`meta` 用 `countLabel` 的量词：本月 / 上个月 "{M} 月 · {n} 部"，本年 / 去年 "{yyyy} · {n} 部"，在看与更早年份 "{n} 部"（进行中段标签按 `statusLabel`：在看 / 在玩 / 在读；游戏量词"款"，Sprint 9 任务 14 已实现）；纯函数，日期按字符串拆分计算，不依赖时区 | TC-US03-20、UT-15 |
 | `normalizeSiteConfig(raw)`（已实现） | `site-config.ts` | `name`、`avatar`、`bio`（≥ 1 段）必填；`github` / `photo` 为空串或 `undefined` → 省略，否则必须 `http:` / `https:` URL；`email` 空 → 省略，否则 `^[^\s@]+@[^\s@]+\.[^\s@]+$`；不合法抛 `Error('site.{字段} …')`，构建失败 | TC-US02-03、04 |
 
@@ -178,3 +179,4 @@ export default {
 | 2026-10-19 | 1.x | 外链照片：`ArticleImageData.external`、`live.range` / `codec`，灯箱主图；`site.afilmory`（[ADR-010](../../../features/F-001-文章写作/architecture/adr/ADR-010-external-photo-storage.md)） | miraclehifi |
 | 2026-10-23 | 1.z+1 | F-005：§2 新增 `posterAspect`；`groupByTime` 支持游戏（[game-case-shelf](../../../../backlog/game-case-shelf.md)） | miraclehifi |
 | 2026-10-22 | 1.z | F-005：§2 新增 `groupByTime`（海报墙按时间分段，[media-poster-wall](../../../../backlog/media-poster-wall.md)） | miraclehifi |
+| 2026-12-24 | 1.z+2 | F-005：§2 新增 `railItems`（海报墙时间导航，[media-time-rail-backdrop](../../../../backlog/media-time-rail-backdrop.md)） | miraclehifi |

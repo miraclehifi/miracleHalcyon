@@ -72,6 +72,14 @@
     When 我浏览、把指针移到一张封面上、再点它
     Then 版式与电影海报墙相同，但每张封面保持 IGDB 大图的原始比例、完整显示不裁切；悬停时不显示游戏名，左上角显示该条目的平台徽标（PS5 / PS4 / Switch / Switch 2 / Steam）、右下角显示发售年份（只有数字）；点击翻到背面，显示游戏名、评分、短评、玩过日期（精确到日；进行中为"在玩"）与"豆瓣 ↗"，不显示开发商与平台
 
+15. Given 我用电脑打开了"按时间"
+    When 我滚动页面，或把鼠标移到左侧的圆点上再点其中一段
+    Then 当前所在的段始终有标记；圆点展开成段名；点击后跳到那一段（段很多时更早的年份合并显示）
+
+16. Given 我在任一分类
+    When 我翻开一张有封面的海报
+    Then 整页背景淡入这张封面的模糊图，文字仍清晰可读；换一张时背景跟着换，翻回去背景恢复
+
 ---
 
 ## 3. 约束与假设
@@ -100,6 +108,7 @@
 |------|------|----------|------|
 | 2026-10-21 | 1.0 | 初始版本 | miraclehifi |
 | 2026-10-22 | 1.1 | 去掉'动画'分类、'剧'改名'剧集'（[drop-anime-type](../../../../../../backlog/drop-anime-type.md)） | miraclehifi |
+| 2026-12-24 | 1.5 | 新增 AC15 时间导航、AC16 封面背景（[media-time-rail-backdrop](../../../../../../backlog/media-time-rail-backdrop.md)） | miraclehifi |
 | 2026-10-23 | 1.4 | AC4、AC10、AC12、AC13：所有分类统一为海报墙（[media-wall-all-types](../../../../../../backlog/media-wall-all-types.md)） | miraclehifi |
 | 2026-10-23 | 1.3 | AC13 增加按发行年份分段；AC14 悬停加发售年份、背面去掉平台（[media-time-basis](../../../../../../backlog/media-time-basis.md)） | miraclehifi |
 | 2026-10-23 | 1.2 | 游戏改为海报墙：封面保持原比例、悬停显示平台不显示名称（AC4、AC13、新增 AC14）；游戏封面引用 IGDB 外链（[game-case-shelf](../../../../../../backlog/game-case-shelf.md)） | miraclehifi |

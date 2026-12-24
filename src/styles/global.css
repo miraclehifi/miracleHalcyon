@@ -120,6 +120,57 @@ html:not([data-js]) [data-douban-link] {
   pointer-events: auto !important;
 }
 
+/* 时间导航圆点（design-tokens.md"海报墙"）：亮度、彩度固定，色相由 MediaTimeRail 按顺序给出 */
+[data-rail-pill] {
+  background-color: light-dark(oklch(0.48 0.11 var(--rail-hue)), oklch(0.75 0.1 var(--rail-hue)));
+}
+
+/* 封面背景（design-tokens.md"海报墙"）：先压缩封面明暗再铺，保证全黑、全白封面上文字仍 ≥ 4.5:1。
+   图片按四分之一尺寸渲染再放大，模糊半径随之缩小，减轻绘制开销（13px × 5.2 ≈ 68px；比视口大三成，模糊的边缘落在视口外） */
+[data-media-backdrop] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --backdrop-filter: contrast(0.4) brightness(1.5) saturate(1.5);
+  --backdrop-opacity: 0.4;
+}
+[data-media-backdrop] img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25%;
+  max-width: none;
+  height: 25%;
+  object-fit: cover;
+  transform: translate(-50%, -50%) scale(5.2);
+  filter: blur(13px) var(--backdrop-filter);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+[data-media-backdrop] img[data-shown] {
+  opacity: var(--backdrop-opacity);
+}
+html[data-backdrop] {
+  --ink-faint: var(--ink-muted);
+}
+html[data-theme="dark"] [data-media-backdrop] {
+  --backdrop-filter: contrast(0.7) brightness(0.5) saturate(1.5);
+  --backdrop-opacity: 0.5;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) [data-media-backdrop] {
+    --backdrop-filter: contrast(0.7) brightness(0.5) saturate(1.5);
+    --backdrop-opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-media-backdrop] img {
+    transition: none;
+  }
+}
+
 /* 主题切换扩散动画（reader-shell.md"主题切换"）：只在切换期间（html[data-theme-vt]）生效，不影响其他 View Transitions；
    新快照的 clip-path 由脚本动画驱动，起始值先用变量固定 */
 html[data-theme-vt="active"]::view-transition-old(root),

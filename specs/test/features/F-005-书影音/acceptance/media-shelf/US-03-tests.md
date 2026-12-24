@@ -55,6 +55,8 @@ E2E 中 `page.route("https://images.igdb.com/**")` 返回 `tests/fixtures/igdb/`
 | TC-US03-22 | SC-SHELF-21 | 游戏海报：原比例不裁切、悬停只显示平台、翻面看详情 | P1 | ui-interaction |
 | TC-US03-23 | SC-SHELF-22 | 游戏无封面 / 加载失败占位 | P1 | ui-interaction |
 | TC-US03-24 | SC-SHELF-23 | 按时间：切换标记时间 / 发行年份 | P1 | ui-interaction |
+| TC-US03-25 | SC-SHELF-24 | 左侧时间导航：当前段、展开、跳转 | P1 | ui-interaction |
+| TC-US03-26 | SC-SHELF-25 | 翻开海报时铺封面背景 | P1 | ui-interaction |
 
 **覆盖目标**：需求覆盖 100%（AC1–AC14）、行为覆盖 100%（SC-SHELF-01 – 23）。
 
@@ -325,6 +327,28 @@ E2E 中 `page.route("https://images.igdb.com/**")` 返回 `tests/fixtures/igdb/`
 
 **playwright_hint：** `await page.getByRole('button', { name: '按时间' }).click(); await page.getByRole('radio', { name: '发售年份' }).click(); await expect(page.getByRole('heading', { level: 2 })).toHaveText(['2024', '2023', '未知年份'])`
 
+### TC-US03-25: 左侧时间导航：当前段、展开、跳转
+
+| covers | Priority | type |
+|--------|----------|------|
+| SC-SHELF-24 | P1 | ui-interaction |
+
+**前置条件：** 打开 `/media/game`，视口 1280×720，清空 `localStorage`，`waitForHydration`
+
+**步骤：** 1. 未打开"按时间"　2. 点"按时间"　3. 鼠标移到圆点列　4. 点"2023"　5. 滚回顶部　6. 键盘聚焦"2019"按回车　7. 视口改为 390×844
+
+**预期结果：** 1：没有 `navigation`"按时间跳转"；2：圆点数与 `h2` 数相同且名称一致，第一个 `aria-current="true"`；3：段名可见，每一项的 `y` 与展开前相同；4："2023"标题贴住视口顶部（不能再往下滚时到页面底部），"2023"为当前；5：第一个恢复为当前；6：焦点在"2019"标题上；7：导航不可见
+
+### TC-US03-26: 翻开海报时铺封面背景
+
+| covers | Priority | type |
+|--------|----------|------|
+| SC-SHELF-25 | P1 | ui-interaction |
+
+**步骤：** 1. 打开 `/media/game`，翻开"黑神话：悟空"　2. 翻开"博德之门 3"　3. 翻开"某款老游戏"（无封面）　4. 减弱动效下重开并翻开"黑神话：悟空"，再按 Esc
+
+**预期结果：** 1：`[data-media-backdrop] img` 地址含 `co8h3y`，不透明度升到目标值，位于内容下面且不拦截点击；2：最终只剩 `cobg300`；3：背景图全部移除；4：直接出现与消失，过渡时长为 0
+
 ---
 
 ## 追溯矩阵
@@ -346,4 +370,6 @@ E2E 中 `page.route("https://images.igdb.com/**")` 返回 `tests/fixtures/igdb/`
 | AC13 按时间分段 | SC-SHELF-20 | TC-20, 22 |
 | AC14 游戏海报墙 | SC-SHELF-21, 22 | TC-21, 22, 23 |
 | AC13 发行年份分段 | SC-SHELF-23 | TC-24 |
+| AC15 时间导航 | SC-SHELF-24 | TC-25 |
+| AC16 封面背景 | SC-SHELF-25 | TC-26 |
 | 约束：预渲染 / 零豆瓣请求 / 未知分类 | SC-SHELF-14, 16, 17 | TC-09, 10, 11 |

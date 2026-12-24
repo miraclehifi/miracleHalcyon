@@ -450,3 +450,104 @@ test("[TC-US03-24] 按时间：切换标记时间 / 发行年份", async ({ page
   await expect(page.locator("main header").getByRole("radiogroup", { name: "分段依据" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+// [TC-US03-25][SC-SHELF-24] 左侧时间导航：当前段、悬停展开、点击 / 键盘跳转；手机不显示
+test("[TC-US03-25] 按时间分段：左侧时间导航", async ({ page }) => {
+  await routeIgdb(page);
+  await page.clock.setFixedTime(new Date("2026-10-27T10:00:00"));
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/media/game");
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await waitForHydration(page);
+  const rail = page.getByRole("navigation", { name: "按时间跳转" });
+  const dots = rail.getByRole("button");
+  const current = rail.locator('[aria-current="true"]');
+  const label = (name: string) => rail.getByText(name, { exact: true });
+
+  // 1–2 不分段时没有；分段后一段一个圆点，第一段为当前段
+  await expect(rail).toHaveCount(0);
+  await page.getByRole("button", { name: "按时间" }).click();
+  const names = ["在玩", "去年", "2024", "2023", "2019"];
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(names);
+  expect(await dots.evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")))).toEqual(names);
+  await expect(current).toHaveAccessibleName("在玩");
+
+  // 3 悬停展开段名，每项的纵向位置不变
+  const tops = () => dots.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+  const before = await tops();
+  await expect(label("2023")).toHaveCSS("opacity", "0");
+  await dots.nth(2).hover();
+  await expect(label("2023")).toHaveCSS("opacity", "1");
+  expect(await tops()).toEqual(before);
+
+  // 4 点击：标题贴顶（或已到页面底部），该段为当前段；鼠标移开后收起
+  await dots.nth(3).click();
+  await expect(current).toHaveAccessibleName("2023");
+  await expect
+    .poll(() =>
+      page.locator('[data-time-section="year-2023"]').evaluate((el) => {
+        const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+        return bottom || Math.abs(el.getBoundingClientRect().top) <= 1;
+      }),
+    )
+    .toBe(true);
+  await expect(current).toHaveAccessibleName("2023");
+  await page.mouse.move(700, 400);
+  await expect(label("2023")).toHaveCSS("opacity", "0");
+
+  // 5 滚回顶部：第一段恢复为当前段
+  await page.mouse.wheel(0, -10000);
+  await expect(current).toHaveAccessibleName("在玩");
+
+  // 6 键盘：展开，回车后焦点到该段标题
+  await dots.nth(4).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 2, name: "2019" })).toBeFocused();
+  await expect(current).toHaveAccessibleName("2019");
+
+  // 7 手机不显示
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(rail).toBeHidden();
+});
+
+// [TC-US03-26][SC-SHELF-25] 翻开海报时整页铺该封面的模糊图；换一张交叉淡化，无封面或翻回时去掉
+test("[TC-US03-26] 翻开海报时铺封面背景", async ({ page }) => {
+  await routeIgdb(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/media/game");
+  await page.evaluate(() => localStorage.clear());
+  await waitForHydration(page);
+  const backdrop = page.locator("[data-media-backdrop]");
+  const image = backdrop.locator("img");
+  await expect.poll(() => columnsOfFirstRow(page)).toBe(5);
+  await expect(image).toHaveCount(0);
+
+  await card(page, "黑神话：悟空").click();
+  await expect(image).toHaveAttribute("src", /co8h3y/);
+  await expect(image).toHaveCSS("opacity", "0.4");
+  await expect(backdrop).toHaveCSS("z-index", "-1");
+  await expect(backdrop).toHaveCSS("pointer-events", "none");
+  // 铺满视口
+  expect(await image.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    return box.left <= 0 && box.top <= 0 && box.right >= window.innerWidth && box.bottom >= window.innerHeight;
+  })).toBe(true);
+
+  await card(page, "博德之门 3").click();
+  await expect(image).toHaveCount(1);
+  await expect(image).toHaveAttribute("src", /cobg300/);
+
+  await card(page, "某款老游戏").click();
+  await expect(image).toHaveCount(0);
+
+  // 减弱动效：直接出现、直接消失
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await waitForHydration(page);
+  await card(page, "黑神话：悟空").click();
+  await expect(image).toHaveCSS("opacity", "0.4");
+  await expect(image).toHaveCSS("transition-duration", "0s");
+  await page.keyboard.press("Escape");
+  await expect(image).toHaveCount(0);
+});

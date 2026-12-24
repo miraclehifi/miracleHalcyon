@@ -8,6 +8,7 @@ import GradualBlur from "../vendor/react-bits/GradualBlur";
 export interface MediaTimeHeadingProps {
   label: string;
   meta: string;
+  ambient?: boolean; // 页面铺着封面背景：未吸顶时透明，吸顶时半透明底 + 背景模糊
 }
 
 // 吸顶 = 标题贴在视口顶部，且所在分段的顶边已滚出视口
@@ -37,16 +38,19 @@ function useStuck(ref: React.RefObject<HTMLElement | null>): boolean {
   return stuck;
 }
 
-export function MediaTimeHeading({ label, meta }: MediaTimeHeadingProps) {
+export function MediaTimeHeading({ label, meta, ambient = false }: MediaTimeHeadingProps) {
   const bg = useTokenColor("bg", "#ffffff");
   const ref = useRef<HTMLDivElement>(null);
   const stuck = useStuck(ref);
+  const surface = !ambient ? "bg-bg" : stuck ? "bg-bg/85 backdrop-blur-md" : "bg-transparent";
   return (
-    <div ref={ref} data-time-heading data-stuck={stuck ? "" : undefined} className="sticky top-0 z-[2] flex items-baseline gap-2.5 border-b border-line bg-bg pt-3.5 pb-3">
-      <h2 className="text-body font-semibold text-ink">{label}</h2>
+    <div ref={ref} data-time-heading data-stuck={stuck ? "" : undefined} className="sticky top-0 z-[2] flex items-baseline gap-2.5 border-b border-line pt-3.5 pb-3">
+      {/* 底色单独一层：背景模糊放在外层会让下缘的 GradualBlur 取不到下面的海报 */}
+      <div aria-hidden="true" className={`absolute inset-0 -z-10 transition-colors duration-300 motion-reduce:transition-none ${surface}`} />
+      <h2 tabIndex={-1} className="text-body font-semibold text-ink">{label}</h2>
       <span className="font-mono text-caption text-ink-faint">{meta}</span>
       <div aria-hidden="true" className={`pointer-events-none absolute top-full right-0 left-0 h-14 transition-opacity duration-200 ${stuck ? "opacity-100" : "opacity-0"}`}>
-        <GradualBlur position="top" target="parent" height={56} strength={2} layers={8} curve="linear" exponential tint={bg} autoHide={false} hoverIntensity={1} zIndex={1} />
+        <GradualBlur position="top" target="parent" height={56} strength={2} layers={8} curve="linear" exponential tint={ambient ? "transparent" : bg} autoHide={false} hoverIntensity={1} zIndex={1} />
       </div>
     </div>
   );

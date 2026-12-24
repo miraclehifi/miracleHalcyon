@@ -10996,6 +10996,596 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pRED9",
+                      "name": "MediaTimeRail",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "leVCR",
+                          "name": "Label",
+                          "fill": "$ink-muted",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "content": "MediaTimeRail（左侧时间导航：默认圆点，悬停或键盘聚焦时展开；当前段带圈）"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iy1iT",
+                          "name": "States",
+                          "gap": 32,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "IdRtn",
+                              "name": "MediaTimeRail/Collapsed",
+                              "width": 28,
+                              "reusable": true,
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "GnBqo",
+                                  "name": "Item 在看",
+                                  "width": 28,
+                                  "height": 28,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "vYi3j",
+                                      "name": "Ring",
+                                      "width": 20,
+                                      "height": 20,
+                                      "cornerRadius": 10,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "ellipse",
+                                          "id": "xZJiK",
+                                          "name": "Dot",
+                                          "width": 12,
+                                          "height": 12,
+                                          "fill": "$rail-1"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "xh9LS",
+                                  "name": "Item 本月",
+                                  "width": 28,
+                                  "height": 28,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Be9lh",
+                                      "name": "Ring",
+                                      "width": 20,
+                                      "height": 20,
+                                      "cornerRadius": 10,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "ellipse",
+                                          "id": "Sl6XR",
+                                          "name": "Dot",
+                                          "width": 12,
+                                          "height": 12,
+                                          "fill": "$rail-2"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "J97KD",
+                                  "name": "Item 上个月",
+                                  "width": 28,
+                                  "height": 28,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "eX5bB",
+                                      "name": "Ring",
+                                      "width": 20,
+                                      "height": 20,
+                                      "stroke": "$ink",
+                                      "strokeWidth": 2,
+                                      "cornerRadius": 10,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "ellipse",
+                                          "id": "B1PRJr",
+                                          "name": "Dot",
+                                          "width": 12,
+                                          "height": 12,
+                                          "fill": "$rail-3"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "PufwS",
+                                  "name": "Item 本年",
+                                  "width": 28,
+                                  "height": 28,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "UgZoG",
+                                      "name": "Ring",
+                                      "width": 20,
+                                      "height": 20,
+                                      "cornerRadius": 10,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "ellipse",
+                                          "id": "yN4Pi",
+                                          "name": "Dot",
+                                          "width": 12,
+                                          "height": 12,
+                                          "fill": "$rail-4"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "D1SKv",
+                                  "name": "Item 去年",
+                                  "width": 28,
+                                  "height": 28,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "szhcF",
+                                      "name": "Ring",
+                                      "width": 20,
+                                      "height": 20,
+                                      "cornerRadius": 10,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "ellipse",
+                                          "id": "KhhSc",
+                                          "name": "Dot",
+                                          "width": 12,
+                                          "height": 12,
+                                          "fill": "$rail-5"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "BHExX",
+                                  "name": "Item 2024",
+                                  "width": 28,
+                                  "height": 28,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "pxiYr",
+                                      "name": "Ring",
+                                      "width": 20,
+                                      "height": 20,
+                                      "cornerRadius": 10,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "ellipse",
+                                          "id": "jLlEQ",
+                                          "name": "Dot",
+                                          "width": 12,
+                                          "height": 12,
+                                          "fill": "$rail-6"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "B72uP",
+                              "name": "MediaTimeRail/Expanded",
+                              "reusable": true,
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "PiSRw",
+                                  "name": "Item 在看",
+                                  "height": 28,
+                                  "padding": [
+                                    0,
+                                    4
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "PBbNn",
+                                      "name": "Ring",
+                                      "height": 28,
+                                      "cornerRadius": 14,
+                                      "padding": 2,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "I1gHNG",
+                                          "name": "Pill",
+                                          "height": 20,
+                                          "effect": {
+                                            "type": "shadow",
+                                            "shadowType": "outer",
+                                            "color": "#00000033",
+                                            "offset": {
+                                              "x": 0,
+                                              "y": 1
+                                            },
+                                            "blur": 4
+                                          },
+                                          "fill": "$rail-1",
+                                          "cornerRadius": 12,
+                                          "padding": [
+                                            0,
+                                            10
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "GnYqK",
+                                              "name": "Pill Label",
+                                              "fill": "$accent-ink",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 13,
+                                              "fontWeight": "normal",
+                                              "content": "在看"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Oel3I",
+                                  "name": "Item 本月",
+                                  "height": 28,
+                                  "padding": [
+                                    0,
+                                    4
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "xiBLQ",
+                                      "name": "Ring",
+                                      "height": 28,
+                                      "cornerRadius": 14,
+                                      "padding": 2,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "JDyQI",
+                                          "name": "Pill",
+                                          "height": 20,
+                                          "effect": {
+                                            "type": "shadow",
+                                            "shadowType": "outer",
+                                            "color": "#00000033",
+                                            "offset": {
+                                              "x": 0,
+                                              "y": 1
+                                            },
+                                            "blur": 4
+                                          },
+                                          "fill": "$rail-2",
+                                          "cornerRadius": 12,
+                                          "padding": [
+                                            0,
+                                            10
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "N412t",
+                                              "name": "Pill Label",
+                                              "fill": "$accent-ink",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 13,
+                                              "fontWeight": "normal",
+                                              "content": "本月"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "V05xa",
+                                  "name": "Item 上个月",
+                                  "height": 28,
+                                  "padding": [
+                                    0,
+                                    4
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "J0RjYz",
+                                      "name": "Ring",
+                                      "height": 28,
+                                      "stroke": "$ink",
+                                      "strokeWidth": 2,
+                                      "cornerRadius": 14,
+                                      "padding": 2,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "US119",
+                                          "name": "Pill",
+                                          "height": 20,
+                                          "effect": {
+                                            "type": "shadow",
+                                            "shadowType": "outer",
+                                            "color": "#00000033",
+                                            "offset": {
+                                              "x": 0,
+                                              "y": 1
+                                            },
+                                            "blur": 4
+                                          },
+                                          "fill": "$rail-3",
+                                          "cornerRadius": 12,
+                                          "padding": [
+                                            0,
+                                            10
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "GaXS1",
+                                              "name": "Pill Label",
+                                              "fill": "$accent-ink",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 13,
+                                              "fontWeight": "normal",
+                                              "content": "上个月"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "YtKRF",
+                                  "name": "Item 本年",
+                                  "height": 28,
+                                  "padding": [
+                                    0,
+                                    4
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "f7V4i7",
+                                      "name": "Ring",
+                                      "height": 28,
+                                      "cornerRadius": 14,
+                                      "padding": 2,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "xzL3N",
+                                          "name": "Pill",
+                                          "height": 20,
+                                          "effect": {
+                                            "type": "shadow",
+                                            "shadowType": "outer",
+                                            "color": "#00000033",
+                                            "offset": {
+                                              "x": 0,
+                                              "y": 1
+                                            },
+                                            "blur": 4
+                                          },
+                                          "fill": "$rail-4",
+                                          "cornerRadius": 12,
+                                          "padding": [
+                                            0,
+                                            10
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "BN3Rd",
+                                              "name": "Pill Label",
+                                              "fill": "$accent-ink",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 13,
+                                              "fontWeight": "normal",
+                                              "content": "本年"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "jaLIT",
+                                  "name": "Item 去年",
+                                  "height": 28,
+                                  "padding": [
+                                    0,
+                                    4
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Ac1yp",
+                                      "name": "Ring",
+                                      "height": 28,
+                                      "cornerRadius": 14,
+                                      "padding": 2,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "C1rtH",
+                                          "name": "Pill",
+                                          "height": 20,
+                                          "effect": {
+                                            "type": "shadow",
+                                            "shadowType": "outer",
+                                            "color": "#00000033",
+                                            "offset": {
+                                              "x": 0,
+                                              "y": 1
+                                            },
+                                            "blur": 4
+                                          },
+                                          "fill": "$rail-5",
+                                          "cornerRadius": 12,
+                                          "padding": [
+                                            0,
+                                            10
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "Km1H6",
+                                              "name": "Pill Label",
+                                              "fill": "$accent-ink",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 13,
+                                              "fontWeight": "normal",
+                                              "content": "去年"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "oYnrd",
+                                  "name": "Item 2024",
+                                  "height": 28,
+                                  "padding": [
+                                    0,
+                                    4
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "E6Inj",
+                                      "name": "Ring",
+                                      "height": 28,
+                                      "cornerRadius": 14,
+                                      "padding": 2,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "JydDB",
+                                          "name": "Pill",
+                                          "height": 20,
+                                          "effect": {
+                                            "type": "shadow",
+                                            "shadowType": "outer",
+                                            "color": "#00000033",
+                                            "offset": {
+                                              "x": 0,
+                                              "y": 1
+                                            },
+                                            "blur": 4
+                                          },
+                                          "fill": "$rail-6",
+                                          "cornerRadius": 12,
+                                          "padding": [
+                                            0,
+                                            10
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "tGVf5",
+                                              "name": "Pill Label",
+                                              "fill": "$accent-ink",
+                                              "fontFamily": "$font-body",
+                                              "fontSize": 13,
+                                              "fontWeight": "normal",
+                                              "content": "2024"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
@@ -47646,6 +48236,789 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "Qmfas",
+          "x": 11548,
+          "y": 20146,
+          "name": "09h 海报墙 · 时间导航展开 + 封面背景（亮色）",
+          "width": 1440,
+          "height": 640,
+          "fill": "$bg",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "lfH94",
+              "x": -108,
+              "y": -60,
+              "name": "MediaBackdrop",
+              "opacity": 0.24,
+              "width": 1656,
+              "height": 760,
+              "effect": {
+                "type": "blur",
+                "radius": 60
+              },
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "https://images.unsplash.com/photo-1717704067715-57d14b090290?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "aTmL6",
+              "x": 50,
+              "y": -170,
+              "name": "Scrolled Content",
+              "width": 1340,
+              "layout": "vertical",
+              "gap": 28,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vOgv7",
+                  "name": "Row 上个月",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "CGECj",
+                      "type": "ref",
+                      "ref": "xEHfj",
+                      "name": "肖申克的救赎",
+                      "width": 210,
+                      "height": 315,
+                      "fill": [
+                        "$surface-sunken",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "https://images.unsplash.com/photo-1717704067715-57d14b090290?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600",
+                          "mode": "cover"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "vw4oe",
+                      "type": "ref",
+                      "ref": "xEHfj",
+                      "name": "银翼杀手 2049",
+                      "width": 210,
+                      "height": 315,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1647766082666-7449645f8bef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "cover"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "EHnPe",
+                  "name": "Group 本年",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "r7J5i",
+                      "type": "ref",
+                      "ref": "jqc9W",
+                      "name": "MediaTimeHeading 本年",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "descendants": {
+                        "x647fT": {
+                          "content": "本年"
+                        },
+                        "f3ppeN": {
+                          "content": "2026 · 7 部"
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "b38wWE",
+                      "name": "Row",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "o8OUfT",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "小森林",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1774106146354-03416d8de06b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "O3utmp",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "燃烧",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1761578158965-1c21e07d6680?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "mTTdn",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "寄生虫",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1765448809289-609ad5039aab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "AU8l6",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "海街日记",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1565052281108-3bbec919c299?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "QFxMy",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "晒后假日",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1662065475245-e4ff6db6f62c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "gauXL",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "过往人生",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1580752300928-6e1d4ed200c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "l6jyKc",
+              "x": 50,
+              "y": 44,
+              "name": "GradualBlur（position=top，height 56）",
+              "width": 1340,
+              "height": 56,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dkYoS",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Layer 1",
+                  "width": 1340,
+                  "height": 56,
+                  "effect": {
+                    "type": "background_blur",
+                    "radius": 2
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "V2M0Tn",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Layer 2",
+                  "width": 1340,
+                  "height": 40,
+                  "effect": {
+                    "type": "background_blur",
+                    "radius": 5
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "VcpPm",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Layer 3",
+                  "width": 1340,
+                  "height": 26,
+                  "effect": {
+                    "type": "background_blur",
+                    "radius": 9
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "g0FzV",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Layer 4",
+                  "width": 1340,
+                  "height": 14,
+                  "effect": {
+                    "type": "background_blur",
+                    "radius": 14
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "KTWzJ",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Tint（bg）",
+                  "enabled": false,
+                  "width": 1340,
+                  "height": 56,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFFFFFE6",
+                        "position": 0
+                      },
+                      {
+                        "color": "#FFFFFF00",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "AnWMs",
+              "type": "ref",
+              "ref": "jqc9W",
+              "name": "MediaTimeHeading 上个月（吸顶）",
+              "width": 1340,
+              "x": 50,
+              "y": 0,
+              "fill": "#FFFFFFD9",
+              "effect": {
+                "type": "background_blur",
+                "radius": 12
+              },
+              "descendants": {
+                "x647fT": {
+                  "content": "上个月"
+                },
+                "f3ppeN": {
+                  "content": "9 月 · 2 部"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "Y7HVxc",
+              "x": 1192,
+              "y": 16,
+              "name": "Annotation",
+              "enabled": false,
+              "width": 220,
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tuEij",
+                  "name": "Note",
+                  "width": "fill_container",
+                  "fill": "$ink-faint",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "lineHeight": 1.5,
+                  "content": "分段标题 sticky top: 0（顶栏不吸顶）",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "tnevQ",
+                  "name": "Note",
+                  "width": "fill_container",
+                  "fill": "$ink-faint",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "lineHeight": 1.5,
+                  "content": "下缘 GradualBlur：position=top、height 56px、strength 2、layers 8、exponential、tint = bg",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "p4NWVa",
+                  "name": "Note",
+                  "width": "fill_container",
+                  "fill": "$ink-faint",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "lineHeight": 1.5,
+                  "content": "海报滚到标题下方时逐渐模糊并淡入底色",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "NSPhG",
+              "x": 50,
+              "y": 570,
+              "name": "Annotation",
+              "fill": "$ink-muted",
+              "fontFamily": "$font-body",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "翻开海报时整页背景淡入该封面的模糊图；分段标题未吸顶时透明、吸顶时 85% bg + 背景模糊；左侧时间导航固定，悬停展开段名"
+            },
+            {
+              "id": "T0qul",
+              "type": "ref",
+              "ref": "B72uP",
+              "name": "MediaTimeRail",
+              "x": 12,
+              "y": 236
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "etvkm",
+          "x": 11548,
+          "y": 20866,
+          "name": "09h-d 海报墙 · 时间导航收起 + 封面背景（暗色）",
+          "theme": {
+            "mode": "dark"
+          },
+          "width": 1440,
+          "height": 640,
+          "fill": "$bg",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "q0wMS",
+              "x": -108,
+              "y": -60,
+              "name": "MediaBackdrop",
+              "opacity": 0.3,
+              "width": 1656,
+              "height": 760,
+              "effect": {
+                "type": "blur",
+                "radius": 60
+              },
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "https://images.unsplash.com/photo-1717704067715-57d14b090290?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "v3pPDo",
+              "x": 50,
+              "y": -170,
+              "name": "Scrolled Content",
+              "width": 1340,
+              "layout": "vertical",
+              "gap": 28,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Mjt6B",
+                  "name": "Row 上个月",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "DK5iY",
+                      "type": "ref",
+                      "ref": "xEHfj",
+                      "name": "肖申克的救赎",
+                      "width": 210,
+                      "height": 315,
+                      "fill": [
+                        "$surface-sunken",
+                        {
+                          "type": "image",
+                          "enabled": true,
+                          "url": "https://images.unsplash.com/photo-1717704067715-57d14b090290?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600",
+                          "mode": "cover"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "P2iT3L",
+                      "type": "ref",
+                      "ref": "xEHfj",
+                      "name": "银翼杀手 2049",
+                      "width": 210,
+                      "height": 315,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1647766082666-7449645f8bef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "cover"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "D0VUq",
+                  "name": "Group 本年",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "JUMpe",
+                      "type": "ref",
+                      "ref": "jqc9W",
+                      "name": "MediaTimeHeading 本年",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "descendants": {
+                        "x647fT": {
+                          "content": "本年"
+                        },
+                        "f3ppeN": {
+                          "content": "2026 · 7 部"
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "x3VGaX",
+                      "name": "Row",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "pT6A9",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "小森林",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1774106146354-03416d8de06b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "ArVCO",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "燃烧",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1761578158965-1c21e07d6680?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "T4OMb",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "寄生虫",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1765448809289-609ad5039aab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "g0zDf",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "海街日记",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1565052281108-3bbec919c299?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "W781J",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "晒后假日",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1662065475245-e4ff6db6f62c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        },
+                        {
+                          "id": "sMfw2",
+                          "type": "ref",
+                          "ref": "xEHfj",
+                          "name": "过往人生",
+                          "width": 210,
+                          "height": 315,
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "https://images.unsplash.com/photo-1580752300928-6e1d4ed200c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3OTI2NTk3MzN8&ixlib=rb-4.1.0&q=80&w=1080",
+                            "mode": "cover"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pH3RX",
+              "x": 50,
+              "y": 44,
+              "name": "GradualBlur（position=top，height 56）",
+              "width": 1340,
+              "height": 56,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "w2ZHxM",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Layer 1",
+                  "width": 1340,
+                  "height": 56,
+                  "effect": {
+                    "type": "background_blur",
+                    "radius": 2
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "Krmq8",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Layer 2",
+                  "width": 1340,
+                  "height": 40,
+                  "effect": {
+                    "type": "background_blur",
+                    "radius": 5
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "m25kd",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Layer 3",
+                  "width": 1340,
+                  "height": 26,
+                  "effect": {
+                    "type": "background_blur",
+                    "radius": 9
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "iJcJg",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Layer 4",
+                  "width": 1340,
+                  "height": 14,
+                  "effect": {
+                    "type": "background_blur",
+                    "radius": 14
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "Al7FU",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Tint（bg）",
+                  "enabled": false,
+                  "width": 1340,
+                  "height": 56,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFFFFFE6",
+                        "position": 0
+                      },
+                      {
+                        "color": "#FFFFFF00",
+                        "position": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "a3jrH",
+              "type": "ref",
+              "ref": "jqc9W",
+              "name": "MediaTimeHeading 上个月（吸顶）",
+              "width": 1340,
+              "x": 50,
+              "y": 0,
+              "fill": "#21262BD9",
+              "effect": {
+                "type": "background_blur",
+                "radius": 12
+              },
+              "descendants": {
+                "x647fT": {
+                  "content": "上个月"
+                },
+                "f3ppeN": {
+                  "content": "9 月 · 2 部"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "LhPbD",
+              "x": 1192,
+              "y": 16,
+              "name": "Annotation",
+              "enabled": false,
+              "width": 220,
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hlaOs",
+                  "name": "Note",
+                  "width": "fill_container",
+                  "fill": "$ink-faint",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "lineHeight": 1.5,
+                  "content": "分段标题 sticky top: 0（顶栏不吸顶）",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "ahb6S",
+                  "name": "Note",
+                  "width": "fill_container",
+                  "fill": "$ink-faint",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "lineHeight": 1.5,
+                  "content": "下缘 GradualBlur：position=top、height 56px、strength 2、layers 8、exponential、tint = bg",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "guUWO",
+                  "name": "Note",
+                  "width": "fill_container",
+                  "fill": "$ink-faint",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "normal",
+                  "lineHeight": 1.5,
+                  "content": "海报滚到标题下方时逐渐模糊并淡入底色",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "s7FMi",
+              "x": 50,
+              "y": 570,
+              "name": "Annotation",
+              "fill": "$ink-muted",
+              "fontFamily": "$font-body",
+              "fontSize": 12,
+              "fontWeight": "normal",
+              "content": "翻开海报时整页背景淡入该封面的模糊图；分段标题未吸顶时透明、吸顶时 85% bg + 背景模糊；左侧时间导航固定，悬停展开段名"
+            },
+            {
+              "id": "M4XlrG",
+              "type": "ref",
+              "ref": "IdRtn",
+              "name": "MediaTimeRail",
+              "x": 12,
+              "y": 236
+            }
+          ]
         }
       ]
     }
@@ -48549,6 +49922,108 @@
         },
         {
           "value": "#62786A",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "rail-1": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#2E5E9A",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#82B1ED",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "rail-2": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#754888",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#C69BDA",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "rail-3": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#914049",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#E69399",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "rail-4": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#815200",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#D3A563",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "rail-5": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#416B25",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#92BC7C",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "rail-6": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#007071",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#53C2C1",
           "theme": {
             "mode": "dark"
           }

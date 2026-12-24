@@ -1,6 +1,6 @@
 # 任务总览
 
-**最后更新**: 2026-12-23
+**最后更新**: 2026-12-24
 
 ## Sprint 列表
 
@@ -22,7 +22,8 @@
 | [Sprint 14](sprint-14/_index.md) | completed（已发布，待 code-review） | 文章列表页两侧灯泡 | F-002 增量 US-04 BH-11–14：滚动时两侧灯泡下落堆叠、减弱动效与窄屏处理、点击碎裂；BH-15 停电彩蛋（[falling-bulbs](../backlog/falling-bulbs.md)） | 4 |
 | [Sprint 15](sprint-15/_index.md) | completed（已发布 76f5de7，待 code-review） | 文章卡片细线框样式 | F-002 增量 US-04 BH-02、BH-09：`PostCard` 改为直角细线框 + 四角十字标记（[post-card-blueprint](../backlog/post-card-blueprint.md)） | 1 |
 | [Sprint 16](sprint-16/_index.md) | completed（发布后按作者要求撤回） | 读者端加载幕布 | F-002 增量 US-01 BH-10、BH-11：两层幕布盖上 / 收走、灯泡点亮、页面准备好即收走（[loading-curtain](../backlog/loading-curtain.md)） | 1 |
-| [Sprint 17](sprint-17/_index.md) | completed（待作者确认、code-review，未发布） | 文章详情页两侧树枝 | F-002 增量 US-08 BH-10–14：树枝自然生长、叶子随阅读进度长出、鼠标互动、点击落叶、滚动摇摆（[growing-branches](../backlog/growing-branches.md)） | 3 |
-| [Sprint 18](sprint-18/_index.md) | completed（待 code-review，未发布） | 滚动条样式 | F-002 增量 US-01 BH-11：全站滚动条参考 macOS，滚动浮出、停下淡出、悬停变粗（[scrollbar-style](../backlog/scrollbar-style.md)） | 2 |
+| [Sprint 17](sprint-17/_index.md) | completed（已发布 1fb629d，待 code-review） | 文章详情页两侧树枝 | F-002 增量 US-08 BH-10–14：树枝自然生长、叶子随阅读进度长出、鼠标互动、点击落叶、滚动摇摆（[growing-branches](../backlog/growing-branches.md)） | 3 |
+| [Sprint 18](sprint-18/_index.md) | completed（已发布 8a33778，待 code-review） | 滚动条样式 | F-002 增量 US-01 BH-11：全站滚动条参考 macOS，滚动浮出、停下淡出、悬停变粗（[scrollbar-style](../backlog/scrollbar-style.md)） | 2 |
+| [Sprint 19](sprint-19/_index.md) | completed（随 Sprint 19 提交发布，待 code-review） | 书影音时间导航与封面背景 | F-005 增量 US-03 BH-24、BH-25：左侧圆点导航、翻开海报时铺封面背景（[media-time-rail-backdrop](../backlog/media-time-rail-backdrop.md)） | 2 |
 
 规划方式：迭代递进（2026-10-13 作者选择）——只详细拆当前 Sprint，下一个 Sprint 在上一个完成后基于最新设计拆分。

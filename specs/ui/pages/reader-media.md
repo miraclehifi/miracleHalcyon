@@ -133,6 +133,31 @@
 - 不出现"在读 / 在看 / 在玩"段；段内进行中的条目在前，其余按标记日期倒序（同 `sortEntries`）
 - 吸顶、GradualBlur、`<h2>` 同上
 
+## 时间导航（`MediaTimeRail`，≥ 768px）
+
+"按时间"打开且不少于 2 段时，固定在视口左侧边距内、垂直居中的一列圆点，每段一个。参数见 [components.md](../components.md)。
+
+| 项 | 表现 |
+|----|------|
+| 收起 | 12px 圆点，每项占高 28；颜色按顺序沿色相均匀取，亮度与彩度固定（见 [design-tokens.md](../design-tokens.md)"海报墙"） |
+| 当前段 | 圆点外 2px `ink` 圈。当前段 = 标题已吸顶的最后一段；都没吸顶时为第一段；滚到页面底部时为最后一段；点击后以点的那段为准，直到读者再次滚动 |
+| 展开 | 鼠标移入或键盘聚焦时，整列同时向右展开成写有段名的胶囊，盖在海报上；上下位置不变；移开收回 |
+| 点击 | 平滑滚到该段，标题贴住顶部；键盘触发时焦点移到该段标题 |
+| 上限 | 12 项。超过时最近的年份各占一项，更早的按年代合并，写实际范围（`2010–2014`，只有一年时写该年）；年代仍放不下时，剩下的合并为一项；"未知年份"始终单独一项 |
+| 减弱动效 | 展开无动画，直接跳转 |
+
+手机不显示：左右边距只有 20px，且没有悬停。
+
+## 封面背景（`MediaBackdrop`）
+
+翻开一张有封面的海报时，整页背景淡入这张封面的模糊大图（0.6s）；换一张时交叉淡化；翻回、切换"按时间"或翻开无封面的海报时淡出。固定在内容下面，不拦截点击，`aria-hidden`。封面加载失败不显示。
+
+| 项 | 规则 |
+|----|------|
+| 对比度 | 封面先压缩明暗再铺，数值见 [design-tokens.md](../design-tokens.md)"海报墙"；有背景时 `ink-faint` 改用 `ink-muted`，保证全黑、全白封面上文字仍 ≥ 4.5:1 |
+| 分段标题 | 有背景时：未吸顶透明；吸顶为 85% `bg` 底 + 背景模糊，下缘 GradualBlur 只模糊、不叠底色 |
+| 减弱动效 | 直接切换 |
+
 ## 条目文本
 
 | 情况 | 表现 |
@@ -181,6 +206,7 @@
 | `PlatformBadge`、`YearBadge` | 新增 | 游戏悬停时的平台（左上）与发售年份（右下） |
 | `MediaTimeHeading` | 已有 | 分段标题，下缘 React Bits GradualBlur |
 | `MediaTimeToggle/On` · `/Off`、`MediaTimeBasis` | 已有 / 新增 | "按时间"开关与依据切换，由 `MediaPosterWall` 渲染到页面槽位 |
+| `MediaTimeRail`、`MediaBackdrop` | 新增 | 左侧时间导航、翻开海报时的封面背景，由 `MediaPosterWall` 渲染 |
 | `EmptyState` | 已有 | 空分类 |
 | `BackLink`、`SiteFooter` | 已有 | — |
 | ~~`MediaCard`、`MediaRow`~~ | 废弃（2026-10-23） | 书、漫画、桌游改为海报墙后不再使用，设计稿移入存档区 |
@@ -189,12 +215,13 @@
 
 ## 设计稿
 
-[admin.pen](../admin.pen)「页面区 · 读者端」：`09 书影音 /media（书；海报墙，同电影）`、`09m 书影音 /media（书 · 移动，海报墙）`、`09c 书影音 /media/boardgame（桌游；海报墙，砖块 1:1）`、`09e 海报墙 · 不按时间（默认）`、`09d 海报墙 · 按时间分段（含一张翻开、一张悬停；工具栏含依据切换）`、`09d-s 分段标题吸顶 + GradualBlur（滚动中）`、`09dm 海报墙（移动）`、`09f 书影音 /media/game（演示五个平台悬停态与一张翻面）`、`09g 书影音 /media/game（按时间 · 发售年份分段）`；组件区"读者端区块" Row 6（海报墙）、Row 7（`PlatformBadge`、`YearBadge`、`MediaTimeBasis`、`MediaPoster/Hover（游戏 · 各平台）`、"游戏卡片翻面交互"）。未采用 / 已废弃方案（实体游戏盒、`GameCard`、`MediaCard`、`MediaRow`）在「存档」区，不实现。
+[admin.pen](../admin.pen)「页面区 · 读者端」：`09 书影音 /media（书；海报墙，同电影）`、`09m 书影音 /media（书 · 移动，海报墙）`、`09c 书影音 /media/boardgame（桌游；海报墙，砖块 1:1）`、`09e 海报墙 · 不按时间（默认）`、`09d 海报墙 · 按时间分段（含一张翻开、一张悬停；工具栏含依据切换）`、`09d-s 分段标题吸顶 + GradualBlur（滚动中）`、`09dm 海报墙（移动）`、`09f 书影音 /media/game（演示五个平台悬停态与一张翻面）`、`09g 书影音 /media/game（按时间 · 发售年份分段）`、`09h` / `09h-d 海报墙 · 时间导航 + 封面背景（亮 / 暗）`；组件区"读者端区块" Row 6（海报墙）、Row 7（`PlatformBadge`、`YearBadge`、`MediaTimeBasis`、`MediaPoster/Hover（游戏 · 各平台）`、"游戏卡片翻面交互"）。未采用 / 已废弃方案（实体游戏盒、`GameCard`、`MediaCard`、`MediaRow`）在「存档」区，不实现。
 
 ## 变更历史
 
 | 日期 | 变更 | 作者 |
 |------|------|------|
+| 2026-12-24 | 新增"时间导航""封面背景"两节（[media-time-rail-backdrop](../../backlog/media-time-rail-backdrop.md)） | miraclehifi |
 | 2026-10-23 | 所有分类统一为满宽海报墙：书、漫画（原 `MediaCard` 网格）与桌游（原 `MediaRow` 列表）改用 `MediaPosterWall`，桌游砖块 1:1；"按时间"扩展到所有分类；`MediaCard`、`MediaRow` 废弃；重做 09 / 09m / 09c（[media-wall-all-types](../../backlog/media-wall-all-types.md)） | miraclehifi |
 | 2026-10-23 | "按时间"可选标记时间或发行年份；游戏悬停加发售年份、背面去掉平台、平台徽标移到左上角；新增 09g（[media-time-basis](../../backlog/media-time-basis.md)） | miraclehifi |
 | 2026-10-23 | 游戏由列表行改为海报墙：封面为 IGDB 外链、保持原比例不裁切，悬停不显示名称、显示平台徽标；09c 改为桌游示例，新增 09f（[game-case-shelf](../../backlog/game-case-shelf.md)） | miraclehifi |

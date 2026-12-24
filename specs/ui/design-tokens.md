@@ -6,7 +6,7 @@
 > 全站（后台 F-001 + 读者端 F-002）共用。风格参考 [潮流周刊 tw93](https://weekly.tw93.fun/posts/284)（见 [Backlog](../backlog/restyle-tw93-reference.md)），强调色改为参考 Aceternity 的蓝色（见 [Backlog](../backlog/restyle-blue-accent.md)）；设计稿变量在 [admin.pen](admin.pen)，实现时映射为 Tailwind CSS 4 `@theme` 变量。
 > 主题：亮色 / 暗色，默认跟随系统（见 [全局 NFR](../product/nfr.md) §4）。
 > **实现**（已实现，`src/styles/tokens.css`）：颜色用 `light-dark()` 定义，`<html data-theme="light|dark">` 强制主题；Tailwind 类名 = 令牌名（`bg-surface`、`text-ink-muted`、`font-body`、`text-caption`），圆角 `rounded-control`（8px）/ `rounded-card`（12px），版心 `max-w-prose`（864px）；Tailwind 默认色板已移除。webfont 加载（`unicode-range` 分片）尚未实现，当前只有字体栈。
-> 气质：像纸质读物，靠字体与留白撑起质感。**不使用**渐变、卡片阴影、emoji 装饰图标。例外：文字按钮 `Button` 的边缘流光 + 柔和投影（见下文"按钮质感"）；组图手风琴的底部渐变、面板投影与 3D 倾斜（见下文"组图手风琴"）；灯箱层叠卡片的投影与 3D 倾斜（见下文"灯箱层叠"）；组图网格卡片的浅渐变底与轻投影（见下文"组图网格"）；图片加载中的斜向扫光（见下文"图片加载"）；悬停提示的投影与弹出 / 滑动动效（见下文"悬停提示"）；后台输入框的轻投影、悬停光晕与渐隐分隔线（见下文"输入框质感"）；书影音海报墙的悬停片名渐变、翻面卡片投影 / 倾斜 / 反光与分段标题下缘渐变模糊（见下文"海报墙"）。
+> 气质：像纸质读物，靠字体与留白撑起质感。**不使用**渐变、卡片阴影、emoji 装饰图标。例外：文字按钮 `Button` 的边缘流光 + 柔和投影（见下文"按钮质感"）；组图手风琴的底部渐变、面板投影与 3D 倾斜（见下文"组图手风琴"）；灯箱层叠卡片的投影与 3D 倾斜（见下文"灯箱层叠"）；组图网格卡片的浅渐变底与轻投影（见下文"组图网格"）；图片加载中的斜向扫光（见下文"图片加载"）；悬停提示的投影与弹出 / 滑动动效（见下文"悬停提示"）；后台输入框的轻投影、悬停光晕与渐隐分隔线（见下文"输入框质感"）；书影音海报墙的悬停片名渐变、翻面卡片投影 / 倾斜 / 反光、分段标题下缘渐变模糊与翻开时的封面背景（见下文"海报墙"）。
 
 ## 颜色
 
@@ -263,8 +263,10 @@
 |----|------|
 | 翻面卡片 | 背面 `flip-surface` 底、`flip-ink` 片名，底层封面镜像 + 灰度 + 30% 不透明并叠 `flip-surface` 渐变；投影黑 25% 模糊 22px，随翻转收窄；悬停倾斜 ≤ 8°、放大 1.02、白色径向反光（中心 22%） |
 | 分段标题 | `bg` 底吸顶，下缘 56px 渐变模糊（最远 24px）并淡入 `bg` |
+| 封面背景 | 翻开的海报封面铺满视口：模糊约 68px、铺到视口的 1.3 倍（模糊的边缘落在视口外）；亮色 `contrast(0.4) brightness(1.5) saturate(1.5)`、不透明度 40%，暗色 `contrast(0.7) brightness(0.5) saturate(1.5)`、不透明度 50%；同时 `ink-faint` 改用 `ink-muted`。最差封面（全黑 / 全白）上 `ink-muted` 对比度：亮 4.62、暗 4.57 |
+| 时间导航圆点 | 亮 `oklch(0.48 0.11 色相)`、暗 `oklch(0.75 0.1 色相)`，色相按顺序均匀取；胶囊文字 `accent-ink`。全部色相下文字对比度 ≥ 5.9（亮）/ 6.5（暗） |
 | 圆角 | 海报 4px |
-| 降级 | `prefers-reduced-motion` 时无入场位移与模糊、翻面不旋转 |
+| 降级 | `prefers-reduced-motion` 时无入场位移与模糊、翻面不旋转、封面背景直接切换 |
 | 设计稿 | Pencil 渐变只取首色；3D 翻转、反光画不出，背面单独画静止态 |
 
 ## 文章状态配色（全站统一）
@@ -304,3 +306,4 @@
 | 2026-12-23 | 新增"灯泡装饰"`bulb-*` 令牌（作者已确认；[falling-bulbs](../backlog/falling-bulbs.md)） | miraclehifi |
 | 2026-12-24 | 新增"树枝装饰"`branch`、`leaf-*`（[Backlog](../backlog/growing-branches.md)） | miraclehifi |
 | 2026-12-24 | 新增"滚动条"一节与 `scrollbar` 令牌，参考 macOS（[Backlog](../backlog/scrollbar-style.md)） | miraclehifi |
+| 2026-12-24 | "海报墙"新增封面背景与时间导航圆点（[Backlog](../backlog/media-time-rail-backdrop.md)） | miraclehifi |

@@ -2,16 +2,20 @@
 // 砖块比例按 posterAspect：书、漫画、电影、剧集 2:3，桌游 1:1，游戏按封面原始比例（无封面 3:4），高 = 列宽 ÷ 比值，封面加载失败时尺寸不变。
 // 服务端 / 水合前渲染 [data-poster-static] 静态网格（Masonry 在服务端量不到宽度）；挂载后换成 vendor Masonry 并播放入场。
 // 受控"当前翻开的海报"（最多一张，跨分段），Esc 翻回；"按时间"开关与分段依据（标记时间 / 发行年份）存 localStorage media:by-time
-// （"0" / "marked" / "release"，旧值 "1" 视为 marked），按钮与依据切换经 portal 挂到页面槽位
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+// （"0" / "marked" / "release"，旧值 "1" 视为 marked），按钮与依据切换经 portal 挂到页面槽位；
+// 分段时左侧渲染 MediaTimeRail（圆点导航）；翻开的海报有封面时整页铺 MediaBackdrop
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ShelfPublicEntry } from "../../domains/shelf/entry";
 import { posterAspect } from "../../lib/reader/shelf";
 import { groupByReleaseYear, groupByTime } from "../../lib/reader/shelf-time";
+import { railItems } from "../../lib/reader/time-rail";
 import Masonry, { type MasonryItem } from "../vendor/react-bits/Masonry";
+import { MediaBackdrop } from "./MediaBackdrop";
 import { MediaPoster } from "./MediaPoster";
 import { MediaTimeBasis, type TimeBasis } from "./MediaTimeBasis";
 import { MediaTimeHeading } from "./MediaTimeHeading";
+import { MediaTimeRail } from "./MediaTimeRail";
 import { MediaTimeToggle } from "./MediaTimeToggle";
 
 export interface MediaPosterWallProps {
@@ -106,6 +110,9 @@ export function MediaPosterWall({ entries }: MediaPosterWallProps) {
     writeByTime(next);
   };
   const byTime = mode !== "off";
+  const groups = useMemo(() => (mode === "off" ? [] : mode === "release" ? groupByReleaseYear(entries) : groupByTime(entries, localToday())), [entries, mode]);
+  const backdrop = openId === null ? null : (entries[Number(openId)]?.cover ?? null); // id 即条目下标
+  const rail = useMemo(() => railItems(groups), [groups]);
 
   if (!mounted) {
     return (
@@ -166,9 +173,9 @@ export function MediaPosterWall({ entries }: MediaPosterWallProps) {
       {width > 0 &&
         (byTime ? (
           <div className="flex flex-col gap-7">
-            {(mode === "release" ? groupByReleaseYear(entries) : groupByTime(entries, localToday())).map((group) => (
-              <section key={group.key} className="flex flex-col gap-4">
-                <MediaTimeHeading label={group.label} meta={group.meta} />
+            {groups.map((group) => (
+              <section key={group.key} data-time-section={group.key} className="flex flex-col gap-4">
+                <MediaTimeHeading label={group.label} meta={group.meta} ambient={backdrop !== null} />
                 {wall(group.entries, group.key)}
               </section>
             ))}
@@ -176,6 +183,8 @@ export function MediaPosterWall({ entries }: MediaPosterWallProps) {
         ) : (
           wall(entries)
         ))}
+      <MediaBackdrop src={backdrop} />
+      {width > 0 && rail.length > 1 && <MediaTimeRail items={rail} scope={rootRef} />}
       {slot &&
         createPortal(
           <div className="flex flex-wrap items-center justify-end gap-2">
