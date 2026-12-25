@@ -39,7 +39,7 @@ for (const [width, defaultMode] of [
 
     await view.getByRole("radio", { name: "预览" }).click();
     await expect(editorPane(page)).toBeHidden();
-    await expect(previewPane(page).getByRole("heading", { level: 1, name: "保持不变" })).toBeVisible();
+    await expect(previewPane(page).getByRole("heading", { level: 2, name: "保持不变" })).toBeVisible();
 
     await view.getByRole("radio", { name: "并排" }).click();
     await expect(page.getByRole("textbox", { name: "正文" })).toHaveValue("# 保持不变");
@@ -69,7 +69,7 @@ for (const [width, height] of [
     expect(toolbar.y + toolbar.height).toBeGreaterThanOrEqual(height - 1);
 
     await tab("预览").click();
-    await expect(previewPane(page).getByRole("heading", { level: 1, name: "窄屏预览" })).toBeVisible();
+    await expect(previewPane(page).getByRole("heading", { level: 2, name: "窄屏预览" })).toBeVisible();
     await expect(editorPane(page)).toBeHidden();
 
     await tab("编辑").click();

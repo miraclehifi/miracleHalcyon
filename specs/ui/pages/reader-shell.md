@@ -57,7 +57,35 @@
 
 ## 页脚 `SiteFooter`
 
-站点名、签名一句话、版权"© 2026 miracleHalcyon"、RSS / GitHub 文字链接；上边框 `line`，内边距 32px 0 48px。
+首页没有页脚（见 [reader-home.md](reader-home.md)"底部"），其他页：站点名、签名一句话、版权"© 2026 miracleHalcyon"、RSS / GitHub 文字链接、季节与天气入口（见下）；上边框 `line`，内边距 32px 0 48px。
+
+### 季节与天气 `AmbienceSwitch`
+
+设计稿 06b / 06b-m。来源 [season-weather-switch](../../backlog/season-weather-switch.md)；除"季节 4 种、天气 2 种、昼夜 2 种，季节只能按顺序前进"为作者要求外，其余为 AI 设计。本节只定义切换与状态，各组合的画面见 [season-scenes.md](season-scenes.md)。
+
+| 维度 | 值 | 默认 | 记忆 |
+|------|----|------|------|
+| 季节 `data-season` | `spring` / `summer` / `autumn` / `winter` | 北京时间月份：3–5 春、6–8 夏、9–11 秋、12–2 冬 | `sessionStorage.season`，只在本次访问（当前标签页）有效 |
+| 天气 `data-weather` | `clear` 晴 / `overcast` 阴 | 按北京日期每天定一种，晴、阴各半，同一天所有读者相同 | `sessionStorage.weather`，同上 |
+| 昼夜 | 即"主题切换"的亮 / 暗，不另设状态 | 跟随系统 | `localStorage.theme`，长期 |
+| 总开关 `data-ambience` | `on` / `off` | `on` | `localStorage.ambience`，长期 |
+
+| 项 | 规则 |
+|----|------|
+| 首屏 | `ReaderLayout` 的 `<head>` 内联脚本在样式前写好属性；只有读者端有，后台不带。从浏览器前进 / 后退恢复的页面重新读取一次 |
+| 存储不可用 | 用自动值，切换只在当前页面有效 |
+| 入口 | 页脚最后一行，12px `ink-faint`，"冬 · 晴 · 夜" + 朝上箭头；文字由 CSS 按属性给出，不等脚本，不闪；关闭时为"季节天气已关 · 夜"。可访问名称带前缀"季节、天气与昼夜："；无 JS 时不显示 |
+| 面板 | 在入口上方 8px、左对齐，宽 320（手机不超出屏幕）；`surface` 底、1px `line` 边、12px 圆角、阴影同 `Popover` |
+| 季节 | "自动"（`aria-pressed`）+ "下一季：春 →"。只前进一季，没有四选一，也没有后退 |
+| 逐季前进 | 点"下一季"把目标推后一季，点"自动"把目标设为当季；页面从当前季节朝目标一季一季前进，每步至少间隔 1.4 秒（`SEASON_STEP_MS`，够旧叶落下、新叶长出），第一步立即执行；目标追上当前季节就停。减弱动效时不停留，仍逐季经过 |
+| 天气 | 单选：自动 / 晴 / 阴 |
+| 昼夜 | 单选：跟随系统 / 昼 / 夜；与顶栏主题按钮双向同步，切换动画相同（圆心为被点的选项） |
+| 总开关 | "显示季节与天气"。关闭后季节、天气两行不可用，昼夜不受影响；季节与天气的状态保留 |
+| 关闭面板 | Esc（焦点回入口）、点面板外、焦点移出 |
+| 键盘 | 单选组方向键切换；手机上所有控件点击区高 ≥ 44px |
+| 读屏 | 季节变化时播报"季节：春" |
+
+**过渡动画的接口**：任一维度实际变化时，在 `document` 上发 `ambiencechange` 事件，`detail` 为 `{ dimension, from, to }`（`dimension`：`season` / `weather` / `theme` / `ambience`，后者的值为 `on` / `off`）；季节的 `from`、`to` 始终相邻，从往返缓存恢复时也是如此。首屏设置初始值不发事件。换季动画变长时同步调大 `SEASON_STEP_MS`。
 
 ## 返回上一级 `BackLink`
 
@@ -95,3 +123,4 @@
 |------|------|------|
 | 2026-10-15 | 初始版本（F-002 design-ui） | miraclehifi |
 | 2026-12-10 | 新增"页面切换"（[page-transitions](../../backlog/page-transitions.md)） | miraclehifi |
+| 2026-12-24 | 页脚新增"季节与天气"入口与面板（[season-weather-switch](../../backlog/season-weather-switch.md)） | miraclehifi |

@@ -9,7 +9,7 @@
 
 | 分组 | 说明 | US 数量 | 状态 |
 |------|------|---------|------|
-| reader-site | 读者端外壳、首页、构建时预渲染与发布后重建 | 3 | draft |
+| reader-site | 读者端外壳、首页、构建时预渲染与发布后重建、季节画面 | 4 | draft |
 | post-browsing | 文章列表、标签页、文章封面 | 3 | draft |
 | post-reading | 文章详情：正文排版、三栏、上一篇 / 下一篇、图片与灯箱 | 4 | draft |
 
@@ -28,6 +28,7 @@
 | US-01 | reader-shell | implemented | 顶栏、主题切换、`> cd ..`、读者端 404 |
 | US-02 | home-intro | implemented | 首页自我介绍（配置文件驱动） |
 | US-03 | static-rebuild | implemented | 读者页构建时预渲染；发布等操作后经 Deploy Hook 重建 |
+| US-11 | season-scenes | done | 首页与文章页的季节 × 天气 × 昼夜画面（Sprint 21） |
 
 ### post-browsing
 
@@ -75,3 +76,4 @@
 |------|------|------|
 | 2026-10-15 | 创建分组 | miraclehifi |
 | 2026-10-15 | write-story：10 个 US | miraclehifi |
+| 2026-12-24 | 新增 US-11 season-scenes | miraclehifi |

@@ -1,0 +1,162 @@
+---
+// 夏季的插画版（season-scenes.md"插画版"）：首页的 05 树荫、06 萤火、07 雷雨、08 远雷。显示条件与分层位置见 painted.css。
+// 会动的枝叶、天气和居民由 live.ts 按 summer.ts 的清单画在一块画布上；这里的静态图只在减弱动效或没有 WebGL2 时用：
+// 四种组合共用白天那一套，夜色和阴天用滤镜调。背景图不显示就不下载
+import "./painted.css";
+import PaintedNight from "./PaintedNight.astro";
+import catUrl from "../../../../assets/season/summer/kitten.webp?url";
+import shadeUrl from "../../../../assets/season/summer/kitten-shade.webp?url";
+import hazeLeftUrl from "../../../../assets/season/summer/haze-left.webp?url";
+import hazeRightUrl from "../../../../assets/season/summer/haze-right.webp?url";
+import leftUrl from "../../../../assets/season/summer/left.webp?url";
+import limbUrl from "../../../../assets/season/summer/limb-front.webp?url";
+import backUrl from "../../../../assets/season/summer/right-back.webp?url";
+import branchUrl from "../../../../assets/season/summer/right-branch.webp?url";
+import tailUrl from "../../../../assets/season/summer/kitten-tail-still.webp?url";
+import followerUrl from "../../../../assets/season/summer/shadow-firefly-still.webp?url";
+import skyUrl from "../../../../assets/season/summer/sky.webp?url";
+import fireflySkyUrl from "../../../../assets/season/summer/sky-firefly.webp?url";
+import stormSkyUrl from "../../../../assets/season/summer/sky-storm.webp?url";
+import thunderSkyUrl from "../../../../assets/season/summer/sky-thunder.webp?url";
+import firefliesUrl from "../../../../assets/season/summer/still-firefly.webp?url";
+import stormUrl from "../../../../assets/season/summer/still-storm.webp?url";
+import thunderUrl from "../../../../assets/season/summer/still-thunder.webp?url";
+import { SUMMER_NIGHT } from "./tone";
+
+const url = (path: string) => `url("${path}")`;
+const skies = [
+  ["clear-day", skyUrl],
+  ["clear-night", fireflySkyUrl],
+  ["rain-day", stormSkyUrl],
+  ["rain-night", thunderSkyUrl],
+];
+const weathers = [
+  ["clear-night", firefliesUrl],
+  ["rain-day", stormUrl],
+  ["rain-night", thunderUrl],
+];
+const motes = [[21, 71], [30, 58], [37, 84], [49, 87], [58, 79], [72, 66], [80, 40], [88, 74]];
+---
+
+<div data-painted="summer" aria-hidden="true" class="pointer-events-none print:hidden">
+  <PaintedNight id="painted-night-summer" tone={SUMMER_NIGHT} />
+  {skies.map(([name, wide]) => <div data-painted-sky={name} style={{ "--wide": url(wide) }} />)}
+  <div data-painted-left>
+    <div data-painted-haze style={{ "--art": url(hazeLeftUrl) }}></div>
+    <div data-painted-still style={{ "--art": url(leftUrl) }}></div>
+  </div>
+  <div data-painted-right>
+    <div data-painted-haze style={{ "--art": url(hazeRightUrl) }}></div>
+    <div data-painted-still style={{ "--art": url(backUrl) }}></div>
+    <div data-painted-branch>
+      <div data-painted-still style={{ "--art": url(branchUrl) }}></div>
+      <div data-painted-resident>
+        <div data-painted-when="clear-day">
+          <div data-painted-still data-painted-shadow style={{ "--art": url(shadeUrl) }}></div>
+          <div data-painted-cat><div data-painted-still style={{ "--art": url(catUrl) }}></div></div>
+          <div data-painted-still data-painted-limb style={{ "--art": url(limbUrl) }}></div>
+        </div>
+        <div data-painted-when="clear-night"><div data-painted-still="follower" style={{ "--art": url(followerUrl) }}></div></div>
+        <div data-painted-when="rain-day"><div data-painted-still="tail" style={{ "--art": url(tailUrl) }}></div></div>
+      </div>
+    </div>
+  </div>
+  <div data-painted-lit>
+    <div data-painted-left><div data-painted-still style={{ "--art": url(leftUrl) }}></div></div>
+    <div data-painted-right>
+      <div data-painted-still style={{ "--art": url(backUrl) }}></div>
+      <div data-painted-branch><div data-painted-still style={{ "--art": url(branchUrl) }}></div></div>
+    </div>
+  </div>
+  {weathers.map(([name, image]) => <div data-painted-when={name}><div data-painted-still="weather" style={{ "--art": url(image) }}></div></div>)}
+  <div data-painted-when="clear-day"><div data-painted-motes>{motes.map(([x, y], i) => <i style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-i * 1.7}s` }} />)}</div></div>
+  <div data-painted-lamp></div>
+</div>
+
+<style is:global>
+  html:has([data-painted-cat]) {
+    touch-action: pan-y pinch-zoom; /* 手指横向来回滑动留给抚摸，上下滚动、双指缩放照旧 */
+  }
+  [data-painted="summer"] {
+    & [data-painted-motes] {
+      display: none;
+      inset: 0;
+    }
+    & [data-painted-motes] i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #f6e59a;
+      animation: painted-mote 14s ease-in-out infinite;
+    }
+    /* 以下按上枝自己的范围（390×410）换算 */
+    & [data-painted-shadow] {
+      inset: 46.34% auto auto 38.46%;
+      width: 58.97%;
+      height: 12.2%;
+    }
+    & [data-painted-cat] {
+      left: 42.56%;
+      top: 36.1%;
+      width: 51.79%;
+      aspect-ratio: 1224 / 680;
+    }
+    & [data-painted-limb] {
+      inset: 50.73% auto auto 68.72%;
+      width: 10.26%;
+      height: 6.83%;
+    }
+    & [data-painted-still="follower"] {
+      inset: 25.56% auto auto 73.85%;
+      width: 23.08%;
+      aspect-ratio: 482 / 566;
+    }
+    & [data-painted-still="tail"] {
+      inset: 30.24% auto auto 46.67%;
+      width: 56.41%;
+      aspect-ratio: 1;
+    }
+  }
+  /* 夜色与阴天：静态图与虚化的枝叶 */
+  html[data-weather="overcast"] [data-painted="summer"] {
+    --painted-filter: saturate(0.8) brightness(0.86);
+  }
+  html[data-theme="dark"] [data-painted="summer"] {
+    --painted-filter: url("#painted-night-summer");
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) [data-painted="summer"] {
+      --painted-filter: url("#painted-night-summer");
+    }
+  }
+  @media (min-width: 1280px) {
+    [data-painted="summer"] {
+      & [data-painted-motes] {
+        display: block;
+      }
+      & [data-painted-left] [data-painted-still] {
+        inset: 7.326% 0 0;
+      }
+      & [data-painted-branch] {
+        inset: 9.768% 0 auto 2.5%;
+        height: 50.06%;
+      }
+    }
+  }
+  @keyframes painted-mote {
+    0%,
+    100% {
+      opacity: 0;
+      transform: translate(0, 10px);
+    }
+    50% {
+      opacity: 0.8;
+      transform: translate(14px, -26px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-painted="summer"] [data-painted-motes] {
+      display: none;
+    }
+  }
+</style>

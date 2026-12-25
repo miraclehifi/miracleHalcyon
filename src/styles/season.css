@@ -1,0 +1,72 @@
+/*
+ * 季节画面的颜色（specs/ui/design-tokens.md"季节画面"）。light-dark()：亮色为白天，暗色为夜里被暖光照到时的颜色。
+ * 四季共用同一组令牌名，按 <html data-season> 取值；总开关关闭时树枝沿用 tokens.css 的淡绿
+ */
+@property --wash-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --wash-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+:root {
+  --rain: light-dark(#9fb4c4, #b9d0e4);
+  --snowflake: light-dark(#bccddc, #f1f6fb);
+  --snow: light-dark(#e6edf4, #dfe8f2);
+  --snow-edge: light-dark(#bccbd9, #93a8bc);
+  --gust: light-dark(#d0c8ba, #6b727a);
+  --lamp: #ffc878;
+  --star: #f4ecd2;
+  --moon: #f3e2b4;
+  --moon-shade: #d9c48f;
+  --firefly: #e3ef7c;
+  --lightning: #c9d6f2;
+  --ink-shadow: #101318; /* 夜晚的小影子 */
+  --ink-shadow-eye: #ffe9b8;
+}
+
+/* leaf / leaf-lime / leaf-mint 为三种主色，leaf-vein 为叶脉与深边；shade 为投在纸上的影子 */
+:root[data-ambience="on"][data-season="spring"] {
+  --branch: light-dark(#cdbcb2, #75625f);
+  --leaf: light-dark(#f8cfd9, #eaa3b6);
+  --leaf-lime: light-dark(#fce4ea, #f4c6d1);
+  --leaf-mint: light-dark(#d9e8c2, #96ae78);
+  --leaf-vein: light-dark(#e79db1, #bd6480);
+  --shade: light-dark(#e9b9c6, #3a2f3a);
+  --wash-a: light-dark(rgb(250 220 228 / 55%), rgb(78 58 96 / 40%));
+  --wash-b: light-dark(rgb(226 238 210 / 55%), rgb(44 62 92 / 45%));
+}
+:root[data-ambience="on"][data-season="summer"] {
+  --branch: light-dark(#bdb199, #5f594b);
+  --leaf: light-dark(#a8d09e, #5c9160);
+  --leaf-lime: light-dark(#c6dfa4, #83a55c);
+  --leaf-mint: light-dark(#93c5a5, #478068);
+  --leaf-vein: light-dark(#78a874, #37593f);
+  --shade: light-dark(#8fb08a, #1c2a28);
+  --wash-a: light-dark(rgb(214 236 196 / 60%), rgb(26 66 74 / 45%));
+  --wash-b: light-dark(rgb(196 228 222 / 55%), rgb(30 52 92 / 45%));
+}
+:root[data-ambience="on"][data-season="autumn"] {
+  --branch: light-dark(#c9b49e, #6e5c4b);
+  --leaf: light-dark(#ec9f83, #cb6547);
+  --leaf-lime: light-dark(#f5d48f, #d9a74e);
+  --leaf-mint: light-dark(#f1b77c, #d0823f);
+  --leaf-vein: light-dark(#c97553, #8a412b);
+  --shade: light-dark(#d9b18a, #33281f);
+  --wash-a: light-dark(rgb(252 226 184 / 60%), rgb(92 58 40 / 40%));
+  --wash-b: light-dark(rgb(246 212 194 / 50%), rgb(48 48 88 / 45%));
+}
+:root[data-ambience="on"][data-season="winter"] {
+  --branch: light-dark(#bfb9b2, #6d7076);
+  --leaf: light-dark(#e6edf4, #dfe8f2);
+  --leaf-lime: light-dark(#eff4f8, #ecf2f8);
+  --leaf-mint: light-dark(#d8e3ed, #c8d6e4);
+  --leaf-vein: light-dark(#bccbd9, #93a8bc);
+  --shade: light-dark(#b9c4d0, #232a35);
+  --wash-a: light-dark(rgb(218 230 242 / 65%), rgb(40 60 104 / 45%));
+  --wash-b: light-dark(rgb(230 228 240 / 55%), rgb(34 44 78 / 45%));
+}

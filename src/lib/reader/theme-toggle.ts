@@ -1,6 +1,8 @@
 // 主题切换（reader-shell.md"主题切换"、reader module-spec §3）：点击在亮 / 暗之间翻转（以当前实际配色为准），
 // 写入 <html data-theme>；从未选择时不设，tokens.css 的 light-dark() 跟随 prefers-color-scheme。
 // 切换动画：View Transitions 以按钮中心为圆心圆形扩散（移植自 Magic UI Animated Theme Toggler 的 circle 变体）
+import { AMBIENCE_EVENT, announce } from "./ambience";
+
 export type Scheme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "theme";
@@ -22,19 +24,29 @@ export function readChoice(): Scheme | null {
   }
 }
 
-export function currentScheme(root: HTMLElement = document.documentElement): Scheme {
+// 页面上强制指定的主题；null 为跟随系统
+export function forcedScheme(root: HTMLElement = document.documentElement): Scheme | null {
   const forced = root.dataset.theme;
-  if (forced === "light" || forced === "dark") return forced;
-  return matches(DARK_SCHEME) ? "dark" : "light";
+  return forced === "light" || forced === "dark" ? forced : null;
 }
 
-export function applyScheme(scheme: Scheme, root: HTMLElement = document.documentElement): void {
-  root.dataset.theme = scheme;
+export function currentScheme(root: HTMLElement = document.documentElement): Scheme {
+  return forcedScheme(root) ?? (matches(DARK_SCHEME) ? "dark" : "light");
+}
+
+// null 为跟随系统；实际配色有变化时通知（ambiencechange，维度 theme），两处切换控件靠它同步
+export function applyScheme(choice: Scheme | null, root: HTMLElement = document.documentElement): void {
+  const from = currentScheme(root);
+  if (choice) root.dataset.theme = choice;
+  else delete root.dataset.theme;
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, scheme);
+    if (choice) localStorage.setItem(THEME_STORAGE_KEY, choice);
+    else localStorage.removeItem(THEME_STORAGE_KEY);
   } catch {
     // 只在本次会话生效
   }
+  const to = currentScheme(root);
+  if (from !== to) announce("theme", from, to);
 }
 
 // 起止 clip-path，坐标用视口百分比：Chrome 在 Windows 小数缩放下，::view-transition-new(root) 上的 px 坐标
@@ -50,21 +62,19 @@ function render(button: HTMLElement, scheme: Scheme) {
   button.setAttribute("aria-label", THEME_LABELS[scheme]);
 }
 
-function toggle(button: HTMLElement) {
+// 切换并播放扩散动画，圆心为 origin 中心；过渡进行中忽略。配色不变（如系统已是暗色时选"夜"）只记住选择，不播动画
+export function switchScheme(choice: Scheme | null, origin: HTMLElement): void {
   const root = document.documentElement;
   if (root.dataset.themeVt === "active") return;
-  const next: Scheme = currentScheme(root) === "dark" ? "light" : "dark";
-  const update = () => {
-    applyScheme(next, root);
-    render(button, next);
-  };
-  if (typeof document.startViewTransition !== "function" || matches(REDUCED_MOTION)) {
+  const update = () => applyScheme(choice, root);
+  const next = choice ?? (matches(DARK_SCHEME) ? "dark" : "light");
+  if (next === currentScheme(root) || typeof document.startViewTransition !== "function" || matches(REDUCED_MOTION)) {
     update();
     return;
   }
 
   // innerWidth / innerHeight（含经典滚动条）：百分比相对快照参照框
-  const { left, top, width, height } = button.getBoundingClientRect();
+  const { left, top, width, height } = origin.getBoundingClientRect();
   const clipPath = circleClipPath(left + width / 2, top + height / 2, window.innerWidth, window.innerHeight);
   // 过渡样式只在本次切换期间生效（global.css），起始 clip-path 先用 CSS 固定，避免 Firefox 在动画开始前露出未裁剪的新主题
   root.dataset.themeVt = "active";
@@ -92,9 +102,14 @@ function toggle(button: HTMLElement) {
 
 export function bindThemeToggle(button: HTMLElement): void {
   render(button, currentScheme());
-  // 未选择时随系统变化；已选择时 currentScheme 取 data-theme，名称不变
+  document.addEventListener(AMBIENCE_EVENT, () => render(button, currentScheme()));
+  // 未选择时随系统变化；已选择时配色不变
   if (typeof window.matchMedia === "function") {
-    window.matchMedia(DARK_SCHEME).addEventListener("change", () => render(button, currentScheme()));
+    window.matchMedia(DARK_SCHEME).addEventListener("change", () => {
+      if (forcedScheme()) return;
+      const to = currentScheme();
+      announce("theme", to === "dark" ? "light" : "dark", to);
+    });
   }
-  button.addEventListener("click", () => toggle(button));
+  button.addEventListener("click", () => switchScheme(currentScheme() === "dark" ? "light" : "dark", button));
 }

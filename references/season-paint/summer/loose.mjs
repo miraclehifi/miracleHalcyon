@@ -1,0 +1,6 @@
+// loose leaves for the falling-leaf animation: 500x500, transparent
+import { prepareLeaf, paintLeaf, paintStalk } from "./leaf.mjs"; import { POSES } from "./types.mjs"; import { svgDoc, renderAll, sharp } from "./render.mjs"; import { resetIds, D2R } from "./lib.mjs";
+const L = [{ ...POSES.open, a: 62, seed: 1 }, { ...POSES.turnB, a: 148, seed: 8, lt: { c: .45, w: .5 } }, { ...POSES.below, a: 104, seed: 4 }, { ...POSES.turn, a: 74, seed: 27, pitch: 22, ph1: -48, bend: -.2, form: "slim" }, { ...POSES.openB, a: 28, seed: 3, dim: .25, sun: .8 }];
+const jobs = L.map((l) => { resetIds(); const lf = prepareLeaf(l), b = lf.base, a = l.a * D2R, t = [b[0] - Math.cos(a + .35) * 62, b[1] - Math.sin(a + .35) * 62]; return { w: 1200, h: 1200, svg: svgDoc(1200, 1200, "-450 -450 900 900", paintStalk(t, b, a, 1.5) + paintLeaf(lf)) }; });
+const T = { r: 0, g: 0, b: 0, alpha: 0 }, out = await renderAll(jobs);
+for (const [i, b] of out.entries()) { const t = await sharp(await sharp(b).trim({ background: T, threshold: 2 }).png().toBuffer()).resize({ width: 476, height: 476, fit: "inside" }).png().toBuffer(), m = await sharp(t).metadata(), l = (500 - m.width) >> 1, p = (500 - m.height) >> 1; await sharp(t).extend({ left: l, right: 500 - m.width - l, top: p, bottom: 500 - m.height - p, background: T }).png({ compressionLevel: 9 }).toFile(`leaf-${i + 1}.png`); }

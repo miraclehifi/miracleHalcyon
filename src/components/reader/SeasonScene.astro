@@ -1,0 +1,87 @@
+---
+// SeasonScene（season-scenes.md）：首页与文章页正文以外的季节画面，纯装饰。固定在视口、位于内容下方，不响应点击
+import "../../styles/season.css";
+import GrowingBranches from "./GrowingBranches.astro";
+import PaintedAutumn from "./scene/painted/PaintedAutumn.astro";
+import PaintedSummer from "./scene/painted/PaintedSummer.astro";
+import PaintedSpring from "./scene/painted/PaintedSpring.astro";
+import PaintedWinter from "./scene/painted/PaintedWinter.astro";
+import SceneResidents from "./scene/SceneResidents.astro";
+
+interface Props {
+  page: "home" | "article";
+}
+const { page } = Astro.props;
+---
+
+<div data-season-scene data-page={page} aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-clip print:hidden">
+  <GrowingBranches />
+  <canvas data-scene-canvas="lit" class="absolute inset-0 size-full"></canvas>
+  <div data-scene-veil class="absolute inset-0"></div>
+  <div data-scene-wash class="absolute inset-x-0 top-0"></div>
+  <canvas data-scene-canvas="glow" class="absolute inset-0 size-full"></canvas>
+  <SceneResidents />
+  <span data-scene-probe hidden></span>
+</div>
+{page === "home" && <><PaintedSpring /><PaintedSummer /><PaintedAutumn /><PaintedWinter /></>}
+
+<style is:global>
+  [data-season-scene]:not([data-on]) > :not([data-growing-branches]),
+  [data-season-scene][data-page="home"]:not([data-on]) {
+    display: none;
+  }
+
+  /* 夜色：用页面底色盖淡下面几层，暖光处开一个柔边的洞；闪电时整体变淡。底色不变，文字对比度不受影响 */
+  [data-scene-veil] {
+    display: none;
+    background: var(--bg);
+    opacity: calc(0.8 - var(--flash, 0) * 0.45);
+    mask-image: radial-gradient(
+      circle 190px at var(--light-x, 80%) var(--light-y, 30%),
+      rgb(0 0 0 / calc(1 - 0.95 * var(--light-hole, 0))) 0,
+      rgb(0 0 0 / calc(1 - 0.7 * var(--light-hole, 0))) 45%,
+      #000 100%
+    );
+  }
+  [data-season-scene][data-scene$="-dark"] [data-scene-veil] {
+    display: block;
+  }
+
+  /* 首页内容不满一屏时，页脚下面不露出画面 */
+  [data-season-scene][data-page="home"] {
+    clip-path: inset(0 0 calc(100% - var(--ground, 100%)) 0);
+  }
+
+  /* 四边淡色：大小不一的几团，像水彩晕开；中间留给正文，在页脚之前淡完 */
+  [data-scene-wash] {
+    height: var(--ground, 100%);
+    background:
+      radial-gradient(34vw 41% at -6% 70%, var(--wash-a), transparent 72%),
+      radial-gradient(30vw 38vh at 104% -4%, var(--wash-a), transparent 70%),
+      radial-gradient(26vw 52% at 105% 62%, var(--wash-b), transparent 72%),
+      radial-gradient(24vw 40vh at -5% 22%, var(--wash-b), transparent 70%);
+    transition:
+      --wash-a 1.4s ease,
+      --wash-b 1.4s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-scene-wash] {
+      transition: none;
+    }
+  }
+
+  /* 页脚与 `> cd ..` 用页面底色盖住画面 */
+  [data-season-scene] ~ footer,
+  [data-season-scene] ~ main > div:last-child > a {
+    background: var(--bg);
+  }
+  [data-season-scene] ~ main > div:last-child > a {
+    box-shadow: 0 0 10px 10px var(--bg); /* 边缘柔和，不切出硬边 */
+  }
+</style>
+
+<script>
+  import { bindSeasonScene } from "./scene/stage";
+
+  document.querySelectorAll<HTMLElement>("[data-season-scene]").forEach(bindSeasonScene);
+</script>

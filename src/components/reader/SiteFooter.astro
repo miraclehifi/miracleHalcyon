@@ -1,6 +1,7 @@
 ---
-// SiteFooter（components.md"读者端区块"）：站点名、签名一句话、版权、RSS / GitHub
+// SiteFooter（components.md"读者端区块"）：站点名、签名一句话、版权、RSS / GitHub、季节与天气入口
 import { site } from "../../config/site";
+import AmbienceSwitch from "./AmbienceSwitch.astro";
 
 const year = new Date().getFullYear();
 const link = "border-b border-transparent transition-colors duration-200 hover:border-current hover:text-ink";
@@ -25,5 +26,6 @@ const link = "border-b border-transparent transition-colors duration-200 hover:b
         )
       }
     </p>
+    <AmbienceSwitch />
   </div>
 </footer>

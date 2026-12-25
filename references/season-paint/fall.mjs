@@ -1,0 +1,3 @@
+import { createRequire } from "node:module"; const sharp = createRequire("D:/Coding/project/miracleHalcyon/package.json")("sharp"); const D = "D:/Coding/project/miracleHalcyon/specs/ui/images/season/";
+const rot = { crimson: 25, vermilion: -40, gold: 70, "orange-folded": -15 };
+for (const n of Object.keys(rot)) { const t = await sharp(await sharp(D + `maple-${n}.png`).rotate(rot[n], { background: "#0000" }).png().toBuffer()).trim({ threshold: 4 }).png().toBuffer(); await sharp(t).resize(76, 76, { fit: "contain", background: "#0000", kernel: "lanczos3" }).png().toFile(D + `maple-${n}-fall.png`); }

@@ -85,6 +85,8 @@
 
 ### 两侧树枝 `GrowingBranches`
 
+> 自 Sprint 21 起属于 [季节画面](season-scenes.md)：叶形、颜色、数量与点击落下的东西随季节变化，夜里由暖光照亮；本节的叶子数量与颜色是总开关关闭时的样子，生长、避让、摇摆规则始终适用。
+
 设计稿 05b（刚打开）/ 05c（读完，暗色）/ 05d（1440）。纯装饰，整层 `aria-hidden`、不拦截点击（点击由页面监听），固定在视口、位于内容下方；页脚与 `> cd ..` 用页面底色盖住它。
 
 | 项 | 规则 |
@@ -147,3 +149,4 @@
 | 2026-10-15 | 初始版本：05 先行稿补左栏同标签文章、文末 `PostPager`、`> cd ..`、"更新于"；05m 目录改为浮动按钮 + 底部抽屉（05m-b），新增进度细条、文末同标签文章 | miraclehifi |
 | 2026-12-03 | 正文新增"歌曲卡片"（`MusicCard`，[spotify-music-card](../../backlog/spotify-music-card.md)） | miraclehifi |
 | 2026-12-24 | 新增"两侧树枝"（05b / 05c / 05d，[growing-branches](../../backlog/growing-branches.md)） | miraclehifi |
+| 2026-12-24 | "两侧树枝"并入季节画面（[season-scenes](../../backlog/season-scenes.md)） | miraclehifi |

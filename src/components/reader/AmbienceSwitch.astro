@@ -1,0 +1,156 @@
+---
+// AmbienceSwitch（reader-shell.md"季节与天气"、admin.pen 06b / 06b-m）：页脚（首页为页面底部居中）的当前季节 · 天气 · 昼夜，点开切换面板。
+// 状态名由 CSS 按 <html> 属性给出，首屏即正确；无 JS 时整块不显示
+import { ArrowRight, ChevronUp } from "lucide-react";
+
+interface Props {
+  align?: "start" | "center"; // center：首页底部居中，铺在画面上，文字深一级
+}
+const { align = "start" } = Astro.props;
+const centered = align === "center";
+
+const weather = [
+  { value: "auto", label: "自动" },
+  { value: "clear", label: "晴" },
+  { value: "overcast", label: "阴" },
+];
+const theme = [
+  { value: "auto", label: "跟随系统" },
+  { value: "light", label: "昼" },
+  { value: "dark", label: "夜" },
+];
+const row = "flex items-center justify-between gap-3 text-meta text-ink-muted";
+const pill =
+  "inline-flex cursor-pointer items-center gap-1.5 rounded-control border border-line bg-bg px-3 py-1.5 text-meta leading-[17px] font-medium text-ink transition-colors duration-200 hover:border-line-strong aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent disabled:cursor-default max-md:min-h-11";
+const segments = "flex items-center gap-0.5 rounded-control bg-surface-sunken p-[3px]";
+const segment =
+  "relative inline-flex cursor-pointer items-center justify-center rounded-[5px] px-3.5 py-1.5 text-meta leading-[17px] text-ink-muted transition-colors duration-200 hover:text-ink has-checked:bg-surface has-checked:font-medium has-checked:text-ink has-checked:shadow-[0_1px_2px_rgb(0_0_0/8%)] has-disabled:cursor-default has-focus-visible:outline-2 has-focus-visible:outline-focus max-md:min-h-11";
+---
+
+<div data-ambience-switch class:list={["relative", centered ? "self-center" : "self-start"]}>
+  <button
+    type="button"
+    data-ambience-trigger
+    aria-expanded="false"
+    aria-controls="ambience-panel"
+    class:list={["inline-flex cursor-pointer items-center gap-1 py-1 text-caption transition-colors duration-200 hover:text-ink max-md:min-h-11", centered ? "text-ink-muted" : "text-ink-faint"]}
+  >
+    <span class="sr-only">季节、天气与昼夜：</span>
+    <span data-ambience-names></span>
+    <ChevronUp size={12} aria-hidden="true" />
+  </button>
+
+  <div
+    id="ambience-panel"
+    data-ambience-panel
+    role="group"
+    aria-label="季节、天气与昼夜"
+    hidden
+    class:list={["absolute bottom-full z-30 mb-2 flex w-80 max-w-[calc(100vw-40px)] flex-col gap-3 rounded-card border border-line bg-surface p-4 shadow-[0_1px_2px_rgb(0_0_0/12%),0_12px_32px_rgb(0_0_0/20%)]", centered ? "left-1/2 -translate-x-1/2" : "left-0"]}
+  >
+    <fieldset data-ambience-controls class="flex min-w-0 flex-col gap-3 transition-opacity duration-200 disabled:opacity-50">
+      <div role="group" aria-label="季节" class={row}>
+        <span aria-hidden="true">季节</span>
+        <div class="flex gap-2">
+          <button type="button" data-season-auto aria-pressed="true" class={pill}>自动</button>
+          <button type="button" data-season-advance class={pill}>
+            <span>下一季：<span data-season-next></span></span>
+            <ArrowRight size={14} aria-hidden="true" className="text-ink-muted" />
+          </button>
+        </div>
+      </div>
+      <div role="radiogroup" aria-label="天气" class={row}>
+        <span aria-hidden="true">天气</span>
+        <div class={segments}>
+          {
+            weather.map(({ value, label }) => (
+              <label class={segment}>
+                <input type="radio" name="ambience-weather" value={value} autocomplete="off" class="sr-only" />
+                {label}
+              </label>
+            ))
+          }
+        </div>
+      </div>
+    </fieldset>
+    <div role="radiogroup" aria-label="昼夜" class={row}>
+      <span aria-hidden="true">昼夜</span>
+      <div class={segments}>
+        {
+          theme.map(({ value, label }) => (
+            <label class={segment}>
+              <input type="radio" name="ambience-theme" value={value} autocomplete="off" class="sr-only" />
+              {label}
+            </label>
+          ))
+        }
+      </div>
+    </div>
+    <label class="flex cursor-pointer items-center justify-between gap-3 border-t border-line pt-3 text-meta text-ink max-md:min-h-14">
+      显示季节与天气
+      <input
+        type="checkbox"
+        role="switch"
+        data-ambience-enabled
+        checked
+        autocomplete="off"
+        class="h-5 w-9 cursor-pointer appearance-none rounded-full bg-input-border p-0.5 transition-colors duration-200 before:block before:size-4 before:rounded-full before:bg-bg before:transition-transform before:duration-200 checked:bg-accent checked:before:translate-x-4 motion-reduce:before:transition-none"
+      />
+    </label>
+  </div>
+  <p data-ambience-status role="status" class="sr-only"></p>
+</div>
+
+<style is:global>
+  html:not([data-js]) [data-ambience-switch] {
+    display: none;
+  }
+  html[data-season="spring"] {
+    --season-name: "春";
+    --season-next: "夏";
+  }
+  html[data-season="summer"] {
+    --season-name: "夏";
+    --season-next: "秋";
+  }
+  html[data-season="autumn"] {
+    --season-name: "秋";
+    --season-next: "冬";
+  }
+  html[data-season="winter"] {
+    --season-name: "冬";
+    --season-next: "春";
+  }
+  html[data-weather="clear"] {
+    --weather-name: "晴";
+  }
+  html[data-weather="overcast"] {
+    --weather-name: "阴";
+  }
+  html {
+    --scheme-name: "昼";
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      --scheme-name: "夜";
+    }
+  }
+  html[data-theme="dark"] {
+    --scheme-name: "夜";
+  }
+  [data-ambience-names]::before {
+    content: var(--season-name) " · " var(--weather-name) " · " var(--scheme-name);
+  }
+  html[data-ambience="off"] [data-ambience-names]::before {
+    content: "季节天气已关 · " var(--scheme-name);
+  }
+  [data-season-next]::before {
+    content: var(--season-next);
+  }
+</style>
+
+<script>
+  import { bindAmbienceSwitch } from "./ambience-switch";
+
+  document.querySelectorAll<HTMLElement>("[data-ambience-switch]").forEach(bindAmbienceSwitch);
+</script>

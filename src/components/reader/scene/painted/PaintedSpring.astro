@@ -1,0 +1,128 @@
+---
+// 春季的插画版（season-scenes.md"插画版"）：首页的 01 春日、02 夜樱、03 春雨、04 夜雨。显示条件与分层位置见 painted.css。
+// 会动的花枝、花瓣、雨和居民由 live.ts 按 spring.ts 的清单画在一块画布上；这里的静态图只在减弱动效或没有 WebGL2 时用：
+// 四种组合共用白天那一套，夜色和阴天用滤镜调，灯照到的地方叠一份原色的（data-painted-lit）
+import "./painted.css";
+import PaintedNight from "./PaintedNight.astro";
+import hazeLeftUrl from "../../../../assets/season/spring/haze-left.webp?url";
+import hazeRightUrl from "../../../../assets/season/spring/haze-right.webp?url";
+import leftUrl from "../../../../assets/season/spring/left.webp?url";
+import peekUrl from "../../../../assets/season/spring/peek-still.webp?url";
+import puffedUrl from "../../../../assets/season/spring/puffed.webp?url";
+import rainUrl from "../../../../assets/season/spring/rain-still.webp?url";
+import backUrl from "../../../../assets/season/spring/right-back.webp?url";
+import branchUrl from "../../../../assets/season/spring/right-branch.webp?url";
+import shadowUrl from "../../../../assets/season/spring/shadow.webp?url";
+import dayUrl from "../../../../assets/season/spring/sky-day.webp?url";
+import dayTallUrl from "../../../../assets/season/spring/sky-day-tall.webp?url";
+import nightUrl from "../../../../assets/season/spring/sky-night.webp?url";
+import nightTallUrl from "../../../../assets/season/spring/sky-night-tall.webp?url";
+import rainSkyUrl from "../../../../assets/season/spring/sky-rain.webp?url";
+import rainSkyTallUrl from "../../../../assets/season/spring/sky-rain-tall.webp?url";
+import rainNightUrl from "../../../../assets/season/spring/sky-rain-night.webp?url";
+import rainNightTallUrl from "../../../../assets/season/spring/sky-rain-night-tall.webp?url";
+import sparrowUrl from "../../../../assets/season/spring/sparrow.webp?url";
+import { SPRING_NIGHT } from "./tone";
+
+const url = (path: string) => `url("${path}")`;
+const skies = [
+  ["clear-day", dayUrl, dayTallUrl],
+  ["clear-night", nightUrl, nightTallUrl],
+  ["rain-day", rainSkyUrl, rainSkyTallUrl],
+  ["rain-night", rainNightUrl, rainNightTallUrl],
+];
+---
+
+<div data-painted="spring" aria-hidden="true" class="pointer-events-none print:hidden">
+  <PaintedNight id="painted-night" tone={SPRING_NIGHT} />
+  {skies.map(([name, wide, tall]) => <div data-painted-sky={name} style={{ "--wide": url(wide), "--tall": url(tall) }} />)}
+  <div data-painted-left>
+    <div data-painted-haze style={{ "--art": url(hazeLeftUrl) }}></div>
+    <div data-painted-still style={{ "--art": url(leftUrl) }}></div>
+  </div>
+  <div data-painted-right>
+    <div data-painted-haze style={{ "--art": url(hazeRightUrl) }}></div>
+    <div data-painted-still style={{ "--art": url(backUrl) }}></div>
+    <div data-painted-branch>
+      <div data-painted-still style={{ "--art": url(branchUrl) }}></div>
+      <div data-painted-resident>
+        <div data-painted-when="clear-day"><div data-painted-still="sparrow" style={{ "--art": url(sparrowUrl) }}></div></div>
+        <div data-painted-when="clear-night"><div data-painted-still="peek" style={{ "--art": url(peekUrl) }}></div></div>
+        <div data-painted-when="rain-day"><div data-painted-still="puffed" style={{ "--art": url(puffedUrl) }}></div></div>
+      </div>
+    </div>
+  </div>
+  <div data-painted-lit>
+    <div data-painted-left><div data-painted-still style={{ "--art": url(leftUrl) }}></div></div>
+    <div data-painted-right>
+      <div data-painted-still style={{ "--art": url(backUrl) }}></div>
+      <div data-painted-branch><div data-painted-still style={{ "--art": url(branchUrl) }}></div></div>
+    </div>
+    <div data-painted-when="rain-night"><div data-painted-still="weather" style={{ "--art": url(rainUrl) }}></div></div>
+  </div>
+  <div data-painted-when="rain-day"><div data-painted-still="weather" style={{ "--art": url(rainUrl) }}></div></div>
+  <div data-painted-when="rain-night"><div data-painted-still="umbrella" style={{ "--art": url(shadowUrl) }}></div></div>
+  <div data-painted-lamp></div>
+</div>
+
+<style is:global>
+  html[data-season="spring"] {
+    --painted-tall: 1.1795; /* 460 / 390 */
+  }
+  [data-painted="spring"] {
+    --branch: 390 / 460;
+
+    /* 以下按上枝自己的范围（390×460）换算 */
+    & [data-painted-still="sparrow"] {
+      inset: 34.7% auto auto 73.23%;
+      width: 25.9%;
+      aspect-ratio: 320 / 282;
+      background-size: 201.25% auto; /* 图集左上角那一格是站姿 */
+    }
+    & [data-painted-still="puffed"] {
+      inset: 33.6% auto auto 72.4%;
+      width: 25.13%;
+      aspect-ratio: 300 / 284;
+      background-size: 165.33% auto;
+    }
+    & [data-painted-still="peek"] {
+      inset: 27.17% auto auto 61.54%;
+      width: 38.46%;
+      aspect-ratio: 300 / 310;
+    }
+    & [data-painted-still="umbrella"] {
+      inset: auto calc(var(--w) * 1.133) calc(var(--w) * 0.253) auto; /* 站的地方，和 spring.ts 里的位置一致 */
+      width: calc(var(--w) * 0.272);
+      aspect-ratio: 229 / 263;
+      background-size: 339.74% auto;
+    }
+  }
+  /* 暖光偏白偏粉，花才留得住樱粉 */
+  [data-painted="spring"] [data-painted-lamp] {
+    background: radial-gradient(closest-side, rgb(255 236 204 / 0.36), rgb(255 214 190 / 0.2) 30%, rgb(232 176 180 / 0.09) 65%, rgb(210 150 170 / 0));
+  }
+  /* 夜色与阴天：静态图与虚化的花团 */
+  html[data-weather="overcast"] [data-painted="spring"] {
+    --painted-filter: saturate(0.84) brightness(0.965);
+  }
+  html[data-theme="dark"] [data-painted="spring"] {
+    --painted-filter: url("#painted-night");
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) [data-painted="spring"] {
+      --painted-filter: url("#painted-night");
+    }
+  }
+  @media (min-width: 1280px) {
+    [data-painted="spring"] {
+      & [data-painted-branch] {
+        inset: 7.326% 0 auto 2.5%;
+        height: 56.166%;
+      }
+      & [data-painted-still="umbrella"] {
+        inset: auto calc(var(--w) * 1.055) calc(var(--w) * 0.0733) auto;
+        width: calc(var(--w) * 0.265);
+      }
+    }
+  }
+</style>

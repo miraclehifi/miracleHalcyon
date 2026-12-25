@@ -1,0 +1,112 @@
+---
+// 冬季的插画版（season-scenes.md"插画版"）：首页的 13 雪后、14 寒星、15 小雪、16 夜雪。显示条件与分层位置见 painted.css。
+// 会动的枝条、雪和居民由 live.ts 按 winter.ts 的清单画在一块画布上；这里的静态图只在减弱动效或没有 WebGL2 时用，四种组合各有一套。
+// 两侧虚化的枝叶和近处的雪坡已经合在远景里
+import "./painted.css";
+import frostBranchUrl from "../../../../assets/season/winter/still-frost-branch.webp?url";
+import frostLeftUrl from "../../../../assets/season/winter/still-frost-left.webp?url";
+import frostRightUrl from "../../../../assets/season/winter/still-frost-right.webp?url";
+import heavyBranchUrl from "../../../../assets/season/winter/still-heavy-branch.webp?url";
+import heavyLeftUrl from "../../../../assets/season/winter/still-heavy-left.webp?url";
+import heavyRightUrl from "../../../../assets/season/winter/still-heavy-right.webp?url";
+import meltBranchUrl from "../../../../assets/season/winter/still-melt-branch.webp?url";
+import meltLeftUrl from "../../../../assets/season/winter/still-melt-left.webp?url";
+import meltRightUrl from "../../../../assets/season/winter/still-melt-right.webp?url";
+import rabbitUrl from "../../../../assets/season/winter/still-resident-13.webp?url";
+import gazerUrl from "../../../../assets/season/winter/still-resident-14.webp?url";
+import earsUrl from "../../../../assets/season/winter/still-resident-15.webp?url";
+import snowBranchUrl from "../../../../assets/season/winter/still-snow-branch.webp?url";
+import snowLeftUrl from "../../../../assets/season/winter/still-snow-left.webp?url";
+import snowRightUrl from "../../../../assets/season/winter/still-snow-right.webp?url";
+import flakesUrl from "../../../../assets/season/winter/still-snow.webp?url";
+import deepTallUrl from "../../../../assets/season/winter/sky-deep-tall.webp?url";
+import deepUrl from "../../../../assets/season/winter/sky-deep.webp?url";
+import duskTallUrl from "../../../../assets/season/winter/sky-dusk-tall.webp?url";
+import duskUrl from "../../../../assets/season/winter/sky-dusk.webp?url";
+import snowTallUrl from "../../../../assets/season/winter/sky-snow-tall.webp?url";
+import snowUrl from "../../../../assets/season/winter/sky-snow.webp?url";
+import starsTallUrl from "../../../../assets/season/winter/sky-stars-tall.webp?url";
+import starsUrl from "../../../../assets/season/winter/sky-stars.webp?url";
+
+const url = (path: string) => `url("${path}")`;
+const looks = [
+  { name: "clear-day", wide: duskUrl, tall: duskTallUrl, left: meltLeftUrl, right: meltRightUrl, branch: meltBranchUrl, resident: rabbitUrl },
+  { name: "clear-night", wide: starsUrl, tall: starsTallUrl, left: frostLeftUrl, right: frostRightUrl, branch: frostBranchUrl, resident: gazerUrl },
+  { name: "rain-day", wide: snowUrl, tall: snowTallUrl, left: snowLeftUrl, right: snowRightUrl, branch: snowBranchUrl, resident: earsUrl },
+  { name: "rain-night", wide: deepUrl, tall: deepTallUrl, left: heavyLeftUrl, right: heavyRightUrl, branch: heavyBranchUrl, resident: null },
+];
+---
+
+<div data-painted="winter" aria-hidden="true" class="pointer-events-none print:hidden">
+  {looks.map(({ name, wide, tall }) => <div data-painted-sky={name} style={{ "--wide": url(wide), "--tall": url(tall) }} />)}
+  <div data-painted-left>
+    {looks.map(({ name, left }) => <div data-painted-when={name}><div data-painted-still style={{ "--art": url(left) }}></div></div>)}
+  </div>
+  <div data-painted-right>
+    <div data-painted-rest></div>
+    <div data-painted-resident>
+      {looks.map(({ name, resident }) => resident && <div data-painted-when={name}><div data-painted-still={name === "clear-day" ? "rabbit" : "guest"} style={{ "--art": url(resident) }}></div></div>)}
+    </div>
+    {looks.map(({ name, right }) => <div data-painted-when={name}><div data-painted-still="lower" style={{ "--art": url(right) }}></div></div>)}
+    <div data-painted-branch>
+      {looks.map(({ name, branch }) => <div data-painted-when={name}><div data-painted-still style={{ "--art": url(branch) }}></div></div>)}
+    </div>
+  </div>
+  <div data-painted-when="rain-day"><div data-painted-still="weather" style={{ "--art": url(flakesUrl) }}></div></div>
+  <div data-painted-when="rain-night"><div data-painted-still="weather" class="opacity-40" style={{ "--art": url(flakesUrl) }}></div></div>
+  <div data-painted-lamp></div>
+</div>
+
+<style is:global>
+  html[data-season="winter"] {
+    --painted-tall: 1.1795; /* 460 / 390 */
+    --painted-veil-strength: 0.62; /* 雪地最亮、村子最碎，字下垫厚一点 */
+  }
+  [data-painted="winter"] {
+    --branch: 390 / 460;
+
+    /* 灯没人管时停在这里：手机在枝条下方，电脑同设计稿（1190, 478） */
+    & [data-painted-rest] {
+      left: 23%;
+      top: 74%;
+      width: 1px;
+      height: 1px;
+    }
+    /* 静态图里的居民，连脚下的雪一起 */
+    & [data-painted-still="rabbit"] {
+      inset: auto auto -24px -69.23%;
+      width: 71.8%;
+      aspect-ratio: 280 / 179;
+    }
+    & [data-painted-still="guest"] {
+      inset: auto auto -24px -48.72%;
+      width: 51.28%;
+      aspect-ratio: 200 / 179;
+    }
+  }
+  @media (max-width: 1279.98px) {
+    [data-painted="winter"] [data-painted-still="lower"] {
+      display: none !important; /* 手机只有居民上方那根枝条 */
+    }
+  }
+  @media (min-width: 1280px) {
+    [data-painted="winter"] {
+      & [data-painted-rest] {
+        left: 37.5%;
+        top: 58.36%;
+      }
+      & [data-painted-branch] {
+        inset: 7.326% 0 auto 2.5%;
+        height: 56.166%;
+      }
+      & [data-painted-still="rabbit"] {
+        inset: auto auto 0 -65%;
+        width: 70%;
+      }
+      & [data-painted-still="guest"] {
+        inset: auto auto 0 -45%;
+        width: 50%;
+      }
+    }
+  }
+</style>

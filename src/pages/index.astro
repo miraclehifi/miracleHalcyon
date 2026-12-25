@@ -1,14 +1,21 @@
 ---
 // 首页（reader-home.md，US-02）：自我介绍，不列文章；只有主题切换的原生脚本，不加载 React（ADR-008）
+import AmbienceSwitch from "../components/reader/AmbienceSwitch.astro";
 import HomeIntro from "../components/reader/HomeIntro.astro";
+import SeasonScene from "../components/reader/SeasonScene.astro";
 import ReaderLayout from "../layouts/ReaderLayout.astro";
 import { site } from "../config/site";
 
 export const prerender = true;
 ---
 
-<ReaderLayout title="miracleHalcyon" description={site.bio[0]} width="narrow">
+<ReaderLayout title="miracleHalcyon" description={site.bio[0]} width="narrow" footer={false}>
+  <SeasonScene page="home" slot="before-main" />
   <div class="pt-10 pb-10 max-md:pt-2">
     <HomeIntro />
+  </div>
+  <div data-painted-room></div>
+  <div data-scene-avoid class="mt-auto flex flex-col self-center">
+    <AmbienceSwitch align="center" />
   </div>
 </ReaderLayout>

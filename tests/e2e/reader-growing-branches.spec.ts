@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // 文章详情页两侧树枝（reader-post-detail.md"两侧树枝"，US-08 BH-10–14）。数据：reader-fixture 的 hello
+// 总开关"显示季节与天气"关闭时为原来的淡绿叶；四季枝叶见 reader-season-branches.spec.ts
+test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem("ambience", "off")));
+
 const layer = (page: Page) => page.locator("[data-growing-branches]");
 const leaves = (page: Page) => page.locator("[data-leaf]");
 const grown = (page: Page) => page.locator("[data-leaf][data-out]");
@@ -24,6 +27,7 @@ test("[TC-US08-10] 树枝生长，叶子随阅读进度长出且不压文字", a
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto("/posts/hello");
   await expect(layer(page)).toHaveAttribute("aria-hidden", "true");
+  await expect(page.locator('[data-leaf]:not([data-kind="leaf"])')).toHaveCount(0);
   await expect(page.locator('[data-branch-side="left"] [data-branch]').first()).toBeAttached({ timeout: 15_000 });
   await expect(page.locator('[data-branch-side="right"] [data-branch]').first()).toBeAttached();
   const total = await leaves(page).count();

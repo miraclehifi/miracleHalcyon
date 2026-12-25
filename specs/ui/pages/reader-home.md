@@ -27,6 +27,10 @@
 
 > 已实现（Sprint 4，add-home-intro）：`src/pages/index.astro`、`src/components/reader/HomeIntro.astro`；占位头像 `public/avatar.png`（192×192 渐变，作者提供真实头像后替换）。
 
+## 底部
+
+首页没有页脚（作者 2026-12-24：去掉页脚，画面铺满一屏）。季节入口 `AmbienceSwitch` 移到页面底部居中，12px `ink-muted`，面板在它上方居中展开。版权、RSS、签名只在其他页的页脚出现。
+
 ## 内容来源 `src/config/site.ts`
 
 | 字段 | 类型 | 规则 |
@@ -48,3 +52,5 @@
 | 日期 | 变更 | 作者 |
 |------|------|------|
 | 2026-10-15 | 初始版本：06 先行稿拆为首页（自我介绍）与 `/posts`；链接行"RSS / 关于我"改为"摄影 / 邮箱"（RSS 在顶栏） | miraclehifi |
+| 2026-12-24 | 去掉页脚，季节入口移到底部居中 | miraclehifi |
+| 2026-12-24 | 简介以外的空白处新增 [季节画面](season-scenes.md)（[season-scenes](../../backlog/season-scenes.md)） | miraclehifi |

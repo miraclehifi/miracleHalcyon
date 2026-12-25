@@ -5,9 +5,9 @@ import ArticleContent from "../../components/reader/ArticleContent.astro";
 import { ArticleHeader } from "../../components/article/ArticleHeader";
 import { ARTICLE_PAPER } from "../../components/article/article-paper";
 import ArticleImagesIsland from "../../components/reader/ArticleImagesIsland";
-import GrowingBranches from "../../components/reader/GrowingBranches.astro";
 import PostPager from "../../components/reader/PostPager.astro";
 import ReadingProgress from "../../components/reader/ReadingProgress.astro";
+import SeasonScene from "../../components/reader/SeasonScene.astro";
 import TableOfContents from "../../components/reader/TableOfContents.astro";
 import TocDrawer from "../../components/reader/TocDrawer.astro";
 import TagPostsNav from "../../components/reader/TagPostsNav.astro";
@@ -41,7 +41,7 @@ const tags = post.tags.map((tag) => ({ label: tag, href: tagHref(slugOf(tag)) })
 
 <ReaderLayout title={`${post.title} · miracleHalcyon`} description={post.summary || undefined} current="posts" back="/posts" width="wide">
   <ReadingProgress slot="before-main" />
-  <GrowingBranches slot="before-main" />
+  <SeasonScene page="article" slot="before-main" />
   <!-- 三栏（≥ 1280）：同标签文章 190 · 纸张 840 · 目录 220，间距 44；没有同标签文章时不渲染左栏，其余整体居中 -->
   <div class="flex items-start justify-center gap-11">
     <TagPostsNav items={related} variant="aside" />

@@ -1,0 +1,5 @@
+// node view.mjs [guides] -> view.png (1440x819 composite)
+import { sharp } from "./render.mjs"; const D = "D:/Coding/project/miracleHalcyon/specs/ui/images/season/", O = { left: 0, top: 0 };
+const half = (f) => sharp(f).resize(1440, 819, { kernel: "lanczos3", fit: "fill" }).png().toBuffer(), g = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="819" fill="none" stroke="#c33" stroke-dasharray="4 4"><path d="M385 0V819M1062 0V819"/><rect x="1130" y="0" width="270" height="58"/><rect x="30" y="0" width="170" height="60"/><rect x="1296" y="185" width="136" height="140"/></svg>`);
+const guides = process.argv[2];
+await sharp(D + "autumn-bg.jpg").resize(1440, 819, { fit: "fill" }).composite([{ input: await half("left.png"), ...O }, { input: await half("right.png"), ...O }, { input: await sharp(D + "squirrel-at2x.png").resize({ width: 118 }).toBuffer(), left: 1308, top: 189 }, ...(guides ? [{ input: g, ...O }] : [])]).png().toFile(guides ? "work/view-guides.png" : "view.png");

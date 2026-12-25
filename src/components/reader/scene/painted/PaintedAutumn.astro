@@ -1,0 +1,123 @@
+---
+// 秋季的插画版（season-scenes.md"插画版"）：首页的 09 秋阳、10 秋月、11 湖雨、12 秋雨。显示条件与分层位置见 painted.css。
+// 会动的枝叶、水面和居民由 live.ts 按 autumn.ts 的清单画在一块画布上；这里的静态图只在减弱动效或没有 WebGL2 时用，四种组合各有一套。
+// 两侧虚化的枝叶已经合在远景里
+import "./painted.css";
+import lakeTallUrl from "../../../../assets/season/autumn/sky-lake-tall.webp?url";
+import lakeUrl from "../../../../assets/season/autumn/sky-lake.webp?url";
+import moonTallUrl from "../../../../assets/season/autumn/sky-moon-tall.webp?url";
+import moonUrl from "../../../../assets/season/autumn/sky-moon.webp?url";
+import nightLakeTallUrl from "../../../../assets/season/autumn/sky-night-lake-tall.webp?url";
+import nightLakeUrl from "../../../../assets/season/autumn/sky-night-lake.webp?url";
+import sunTallUrl from "../../../../assets/season/autumn/sky-sun-tall.webp?url";
+import sunUrl from "../../../../assets/season/autumn/sky-sun.webp?url";
+import boatUrl from "../../../../assets/season/autumn/still-boat.webp?url";
+import lampBranchUrl from "../../../../assets/season/autumn/still-lamp-branch.webp?url";
+import lampLeftUrl from "../../../../assets/season/autumn/still-lamp-left.webp?url";
+import lampRightUrl from "../../../../assets/season/autumn/still-lamp-right.webp?url";
+import leavesDayUrl from "../../../../assets/season/autumn/still-leaves-day.webp?url";
+import leavesNightUrl from "../../../../assets/season/autumn/still-leaves-night.webp?url";
+import moonBranchUrl from "../../../../assets/season/autumn/still-moon-branch.webp?url";
+import moonLeftUrl from "../../../../assets/season/autumn/still-moon-left.webp?url";
+import moonRightUrl from "../../../../assets/season/autumn/still-moon-right.webp?url";
+import rainDayUrl from "../../../../assets/season/autumn/still-rain-day.webp?url";
+import rainNightUrl from "../../../../assets/season/autumn/still-rain-night.webp?url";
+import reedsBranchUrl from "../../../../assets/season/autumn/still-reeds-branch.webp?url";
+import reedsLeftUrl from "../../../../assets/season/autumn/still-reeds-left.webp?url";
+import reedsRightUrl from "../../../../assets/season/autumn/still-reeds-right.webp?url";
+import shadowUrl from "../../../../assets/season/autumn/still-shadow.webp?url";
+import squirrelUrl from "../../../../assets/season/autumn/still-squirrel.webp?url";
+import sunBranchUrl from "../../../../assets/season/autumn/still-sun-branch.webp?url";
+import sunLeftUrl from "../../../../assets/season/autumn/still-sun-left.webp?url";
+import sunRightUrl from "../../../../assets/season/autumn/still-sun-right.webp?url";
+
+const url = (path: string) => `url("${path}")`;
+// 11 的栈桥、松鼠和荷叶已经画在 right（电脑）和 branch（手机）里
+const looks = [
+  { name: "clear-day", wide: sunUrl, tall: sunTallUrl, left: sunLeftUrl, right: sunRightUrl, branch: sunBranchUrl, guest: squirrelUrl, weather: leavesDayUrl },
+  { name: "clear-night", wide: moonUrl, tall: moonTallUrl, left: moonLeftUrl, right: moonRightUrl, branch: moonBranchUrl, guest: shadowUrl, weather: leavesNightUrl },
+  { name: "rain-day", wide: lakeUrl, tall: lakeTallUrl, left: reedsLeftUrl, right: reedsRightUrl, branch: reedsBranchUrl, guest: null, weather: rainDayUrl },
+  { name: "rain-night", wide: nightLakeUrl, tall: nightLakeTallUrl, left: lampLeftUrl, right: lampRightUrl, branch: lampBranchUrl, guest: null, weather: rainNightUrl },
+];
+---
+
+<div data-painted="autumn" aria-hidden="true" class="pointer-events-none print:hidden">
+  {looks.map(({ name, wide, tall }) => <div data-painted-sky={name} style={{ "--wide": url(wide), "--tall": url(tall) }} />)}
+  <div data-painted-left>
+    {looks.map(({ name, left }) => <div data-painted-when={name}><div data-painted-still style={{ "--art": url(left) }}></div></div>)}
+  </div>
+  <div data-painted-right>
+    {looks.map(({ name, right }) => <div data-painted-when={name}><div data-painted-still="lower" style={{ "--art": url(right) }}></div></div>)}
+    <div data-painted-branch>
+      {looks.map(({ name, branch }) => <div data-painted-when={name}><div data-painted-still={name === "rain-day" ? "corner" : ""} style={{ "--art": url(branch) }}></div></div>)}
+      <div data-painted-resident>
+        {looks.map(({ name, guest }) => guest && <div data-painted-when={name}><div data-painted-still="guest" style={{ "--art": url(guest) }}></div></div>)}
+      </div>
+    </div>
+    <div data-painted-when="rain-night"><div data-painted-still="boat" style={{ "--art": url(boatUrl) }}></div></div>
+  </div>
+  {looks.map(({ name, weather }) => <div data-painted-when={name}><div data-painted-still="weather" style={{ "--art": url(weather) }}></div></div>)}
+  <div data-painted-rest></div>
+  <div data-painted-lamp></div>
+</div>
+
+<style is:global>
+  [data-painted="autumn"] {
+    /* 灯没人管时停在这里：手机在枝条左上方，电脑同设计稿左侧两根枝条之间（226, 436） */
+    & [data-painted-rest] {
+      right: calc(var(--w) * 0.86);
+      bottom: calc(68px + var(--w) * 0.62);
+      width: 1px;
+      height: 1px;
+    }
+    /* 以下按上枝自己的范围（390×410）换算 */
+    & [data-painted-still="guest"] {
+      inset: 29.51% auto auto 64.1%;
+      width: 35.9%;
+      aspect-ratio: 1;
+    }
+    /* 芦花比枝条的范围高，往左上多取一截（稿 1010, 330 起 430×489） */
+    & [data-painted-still="corner"] {
+      inset: -19.51% 0 auto -10.26%;
+      height: 119.27%;
+    }
+    & [data-painted-still="boat"] {
+      inset: auto auto -36px -77.4%;
+      width: 88.2%;
+      aspect-ratio: 344 / 310;
+    }
+  }
+  @media (max-width: 1279.98px) {
+    [data-painted="autumn"] [data-painted-still="lower"] {
+      display: none !important; /* 手机只有上面那根枝条 */
+    }
+    /* 远景随页面走：月亮留在枝条旁，不会滑到文字背后；湖岸和画布上的水面、栈桥对齐 */
+    [data-painted="autumn"] [data-painted-sky] {
+      position: absolute;
+    }
+  }
+  @media (min-width: 1280px) {
+    [data-painted="autumn"] {
+      /* 窗口比设计稿扁时远景要裁掉一截：裁下边，不然月亮会顶到导航文字背后 */
+      & [data-painted-sky="clear-night"] {
+        background-position: center top;
+      }
+      & [data-painted-rest] {
+        right: auto;
+        left: calc(var(--w) * 0.565);
+        bottom: calc(var(--w) * 0.9575);
+      }
+      & [data-painted-branch] {
+        inset: 7.326% 0 auto 2.5%;
+        height: 50.06%;
+      }
+      & [data-painted-still="corner"] {
+        display: none !important; /* 电脑上已经画在右侧整块里 */
+      }
+      & [data-painted-still="boat"] {
+        inset: auto auto 0 -85%;
+        width: 86%;
+      }
+    }
+  }
+</style>

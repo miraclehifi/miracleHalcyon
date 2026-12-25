@@ -6,7 +6,7 @@
 > 全站（后台 F-001 + 读者端 F-002）共用。风格参考 [潮流周刊 tw93](https://weekly.tw93.fun/posts/284)（见 [Backlog](../backlog/restyle-tw93-reference.md)），强调色改为参考 Aceternity 的蓝色（见 [Backlog](../backlog/restyle-blue-accent.md)）；设计稿变量在 [admin.pen](admin.pen)，实现时映射为 Tailwind CSS 4 `@theme` 变量。
 > 主题：亮色 / 暗色，默认跟随系统（见 [全局 NFR](../product/nfr.md) §4）。
 > **实现**（已实现，`src/styles/tokens.css`）：颜色用 `light-dark()` 定义，`<html data-theme="light|dark">` 强制主题；Tailwind 类名 = 令牌名（`bg-surface`、`text-ink-muted`、`font-body`、`text-caption`），圆角 `rounded-control`（8px）/ `rounded-card`（12px），版心 `max-w-prose`（864px）；Tailwind 默认色板已移除。webfont 加载（`unicode-range` 分片）尚未实现，当前只有字体栈。
-> 气质：像纸质读物，靠字体与留白撑起质感。**不使用**渐变、卡片阴影、emoji 装饰图标。例外：文字按钮 `Button` 的边缘流光 + 柔和投影（见下文"按钮质感"）；组图手风琴的底部渐变、面板投影与 3D 倾斜（见下文"组图手风琴"）；灯箱层叠卡片的投影与 3D 倾斜（见下文"灯箱层叠"）；组图网格卡片的浅渐变底与轻投影（见下文"组图网格"）；图片加载中的斜向扫光（见下文"图片加载"）；悬停提示的投影与弹出 / 滑动动效（见下文"悬停提示"）；后台输入框的轻投影、悬停光晕与渐隐分隔线（见下文"输入框质感"）；书影音海报墙的悬停片名渐变、翻面卡片投影 / 倾斜 / 反光、分段标题下缘渐变模糊与翻开时的封面背景（见下文"海报墙"）。
+> 气质：像纸质读物，靠字体与留白撑起质感。**不使用**渐变、卡片阴影、emoji 装饰图标。例外：文字按钮 `Button` 的边缘流光 + 柔和投影（见下文"按钮质感"）；组图手风琴的底部渐变、面板投影与 3D 倾斜（见下文"组图手风琴"）；灯箱层叠卡片的投影与 3D 倾斜（见下文"灯箱层叠"）；组图网格卡片的浅渐变底与轻投影（见下文"组图网格"）；图片加载中的斜向扫光（见下文"图片加载"）；悬停提示的投影与弹出 / 滑动动效（见下文"悬停提示"）；后台输入框的轻投影、悬停光晕与渐隐分隔线（见下文"输入框质感"）；书影音海报墙的悬停片名渐变、翻面卡片投影 / 倾斜 / 反光、分段标题下缘渐变模糊与翻开时的封面背景（见下文"海报墙"）；首页与文章页正文以外的季节画面（四边淡色、暖光、光影，见"季节画面"）。
 
 ## 颜色
 
@@ -72,6 +72,19 @@
 | `leaf-lime` | `#E8EFD6` | `#4D553F` | 叶子：黄绿 |
 | `leaf-mint` | `#D5E8DC` | `#3D544D` | 叶子：薄荷绿 |
 | `leaf-vein` | `#BCD0B2` | `#62786A` | 叶脉 |
+
+**季节画面**（`SeasonScene`、`GrowingBranches`；只做图形，不做文字；规则见 [season-scenes.md](pages/season-scenes.md)）。色值定义在 `src/styles/season.css`，不在此重复；设计稿用变量的 `season` 主题轴（`off` / `spring` / `summer` / `autumn` / `winter`，默认 `off` 即原来的淡绿）取同一组值：
+
+| 令牌 | 用途 |
+|------|------|
+| `branch`、`leaf`、`leaf-lime`、`leaf-mint`、`leaf-vein` | 与"树枝装饰"同名，总开关打开时按季节取值：春粉、夏绿、秋红黄、冬雪色 |
+| `shade` | 投在纸上的叶影、花影 |
+| `wash-a`、`wash-b` | 四边淡色，换季时渐变 |
+| `rain`、`snowflake`、`snow`、`snow-edge`、`gust` | 雨、雪花、积雪、风线 |
+| `lamp`、`star`、`moon`、`moon-shade`、`firefly`、`lightning` | 夜里自己发光的东西 |
+| `ink-shadow`、`ink-shadow-eye`、`resident-*` | 小影子与动物 |
+
+亮色值是白天，暗色值是夜里被暖光照到时的颜色；没照到的部分由夜色层用 `bg` 盖淡，页面底色不变。
 
 **滚动条**（见下文"滚动条"）：
 
@@ -307,3 +320,4 @@
 | 2026-12-24 | 新增"树枝装饰"`branch`、`leaf-*`（[Backlog](../backlog/growing-branches.md)） | miraclehifi |
 | 2026-12-24 | 新增"滚动条"一节与 `scrollbar` 令牌，参考 macOS（[Backlog](../backlog/scrollbar-style.md)） | miraclehifi |
 | 2026-12-24 | "海报墙"新增封面背景与时间导航圆点（[Backlog](../backlog/media-time-rail-backdrop.md)） | miraclehifi |
+| 2026-12-24 | 新增"季节画面"令牌，"不使用渐变"增加例外（[season-scenes](../backlog/season-scenes.md)） | miraclehifi |

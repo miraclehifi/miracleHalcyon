@@ -1,6 +1,6 @@
 ---
-// GrowingBranches（reader-post-detail.md"两侧树枝"）：文章详情两侧会生长的树枝与叶子，纯装饰。
-// 固定在视口、位于内容下方，不响应点击；枝叶由脚本绘制，无 JS、视口 < 1280 时为空
+// GrowingBranches（reader-post-detail.md"两侧树枝"、season-scenes.md）：首页与文章详情两侧会生长的树枝，叶、花、积雪随季节，纯装饰。
+// 固定在视口、位于内容下方，不响应点击；枝叶由 growing-branches.ts 绘制（舞台 scene/stage.ts 绑定），无 JS、视口 < 1280 时为空
 ---
 
 <div data-growing-branches aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-clip max-xl:hidden print:hidden">
@@ -9,6 +9,12 @@
 </div>
 
 <style is:global>
+  /* 叶子的浓淡：平涂、第二层、边线的不透明度 */
+  [data-growing-branches] {
+    --wash: 0.8;
+    --tint: 0.2;
+    --edge: 0.55;
+  }
   [data-branch] {
     fill: none;
     stroke: var(--branch);
@@ -18,14 +24,65 @@
   [data-branch][data-still] {
     stroke-dasharray: none;
   }
+  /* 由粗到细的木质：细线长到头后慢慢显出；总开关关闭时只留细线 */
+  [data-bark] {
+    fill: var(--branch);
+    stroke: color-mix(in oklab, var(--branch) 78%, var(--ink));
+    stroke-width: 0.5;
+    stroke-opacity: 0.45;
+    animation: bark-in 1.4s ease both;
+  }
+  :root[data-ambience="on"] [data-branch] {
+    stroke-width: 1;
+  }
+  [data-bark][data-still] {
+    animation: none;
+  }
+  :root[data-ambience="off"] [data-bark] {
+    visibility: hidden;
+  }
+  [data-turning] :is([data-branch], [data-bark]) {
+    transition:
+      stroke 1.2s ease,
+      fill 1.2s ease;
+  }
   [data-leaf] {
-    fill: var(--leaf);
+    --tone: var(--leaf);
   }
   [data-leaf="1"] {
-    fill: var(--leaf-lime);
+    --tone: var(--leaf-lime);
   }
   [data-leaf="2"] {
-    fill: var(--leaf-mint);
+    --tone: var(--leaf-mint);
+  }
+  [data-leaf] path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  [data-leaf] .wash {
+    fill: var(--tone);
+  }
+  /* 水彩：平涂半透明，叠一层错开的深色，边缘一圈薄薄的积色 */
+  [data-leaf]:not([data-kind="leaf"]) .wash {
+    fill-opacity: var(--wash);
+  }
+  [data-leaf] .tint {
+    fill: var(--leaf-vein);
+    fill-opacity: var(--tint);
+  }
+  [data-leaf] .edge {
+    stroke: var(--leaf-vein);
+    stroke-width: 0.5;
+    stroke-opacity: var(--edge);
+  }
+  [data-leaf] .core {
+    stroke: var(--leaf-vein);
+    stroke-width: 1.1;
+  }
+  [data-leaf] .stalk {
+    stroke: var(--branch);
+    stroke-width: 0.8;
   }
   /* 从叶柄处展开：原点就是叶柄 */
   [data-leaf] .blade {
@@ -35,19 +92,65 @@
   [data-leaf][data-out] .blade {
     animation: leaf-grow 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  /* 积雪从枝条上慢慢堆高 */
+  [data-kind="drift"] .blade {
+    transform: scale(0.8, 0);
+  }
+  [data-kind="drift"][data-out] .blade {
+    animation-name: snow-pile;
+    animation-timing-function: ease-out;
+  }
+  [data-kind="drift"] {
+    --wash: 0.96;
+    --edge: 0.9;
+  }
+  /* 冬晴夜只有一层薄霜 */
+  [data-kind="drift"] .frost {
+    display: none;
+    fill: var(--tone);
+  }
+  [data-scene="winter-clear-dark"] [data-kind="drift"] .frost {
+    display: inline;
+  }
+  [data-scene="winter-clear-dark"] [data-kind="drift"] :is(.wash, .tint, .edge) {
+    display: none;
+  }
+  [data-kind="blossom"] {
+    --tint: 0.17;
+  }
+  /* 春天的嫩叶不用花的深粉描边 */
+  [data-kind="sprig"] {
+    --leaf-vein: color-mix(in oklab, var(--leaf-mint) 62%, var(--branch));
+  }
   [data-leaf][data-still] .blade {
     transform: none;
     animation: none;
   }
   [data-leaf] .vein {
-    fill: none;
     stroke: var(--leaf-vein);
     stroke-width: 0.7;
+  }
+  [data-leaf]:not([data-kind="leaf"]) .vein {
+    stroke-width: 0.4;
+    stroke-opacity: 0.6;
   }
 
   @keyframes branch-grow {
     to {
       stroke-dashoffset: 0;
+    }
+  }
+  @keyframes bark-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes snow-pile {
+    from {
+      transform: scale(0.8, 0);
+    }
+    to {
+      transform: none;
     }
   }
   @keyframes leaf-grow {
@@ -58,19 +161,4 @@
       transform: none;
     }
   }
-
-  /* 页脚与 `> cd ..` 用页面底色盖住树枝 */
-  [data-growing-branches] ~ footer,
-  [data-growing-branches] ~ main > div:last-child > a {
-    background: var(--bg);
-  }
-  [data-growing-branches] ~ main > div:last-child > a {
-    box-shadow: 0 0 10px 10px var(--bg); /* 边缘柔和，不切出硬边 */
-  }
 </style>
-
-<script>
-  import { bindGrowingBranches } from "./growing-branches";
-
-  document.querySelectorAll<HTMLElement>("[data-growing-branches]").forEach(bindGrowingBranches);
-</script>

@@ -1,6 +1,6 @@
 # 任务总览
 
-**最后更新**: 2026-12-24
+**最后更新**: 2026-12-25
 
 ## Sprint 列表
 
@@ -25,5 +25,7 @@
 | [Sprint 17](sprint-17/_index.md) | completed（已发布 1fb629d，待 code-review） | 文章详情页两侧树枝 | F-002 增量 US-08 BH-10–14：树枝自然生长、叶子随阅读进度长出、鼠标互动、点击落叶、滚动摇摆（[growing-branches](../backlog/growing-branches.md)） | 3 |
 | [Sprint 18](sprint-18/_index.md) | completed（已发布 8a33778，待 code-review） | 滚动条样式 | F-002 增量 US-01 BH-11：全站滚动条参考 macOS，滚动浮出、停下淡出、悬停变粗（[scrollbar-style](../backlog/scrollbar-style.md)） | 2 |
 | [Sprint 19](sprint-19/_index.md) | completed（随 Sprint 19 提交发布，待 code-review） | 书影音时间导航与封面背景 | F-005 增量 US-03 BH-24、BH-25：左侧圆点导航、翻开海报时铺封面背景（[media-time-rail-backdrop](../backlog/media-time-rail-backdrop.md)） | 2 |
+| [Sprint 20](sprint-20/_index.md) | completed（随 Sprint 21 发布，待 code-review） | 季节 / 天气 / 昼夜切换开关 | F-002 增量 US-01 BH-12、BH-13：页脚入口与面板，四季按顺序前进，昼夜与顶栏主题同步，留出过渡动画接口（[season-weather-switch](../backlog/season-weather-switch.md)） | 1 |
+| [Sprint 21](sprint-21/_index.md) | completed（随本次提交发布，待真机与完整 code-review） | 季节 × 天气 × 昼夜的 16 种画面 | F-002 增量 US-11：舞台与暖光、四季枝叶、天气、居民（[season-scenes](../backlog/season-scenes.md)） | 9 |
 
 规划方式：迭代递进（2026-10-13 作者选择）——只详细拆当前 Sprint，下一个 Sprint 在上一个完成后基于最新设计拆分。

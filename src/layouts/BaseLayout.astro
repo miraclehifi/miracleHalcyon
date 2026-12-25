@@ -4,9 +4,10 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  fill?: boolean; // 至少占满一屏，主体撑开剩余高度（首页）
 }
 
-const { title, description } = Astro.props;
+const { title, description, fill = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,7 +30,7 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
   </head>
-  <body>
+  <body class:list={[fill && "relative flex min-h-svh flex-col"]}>
     <slot />
     <script>
       import { bindScrollbars } from "../lib/scrollbar";

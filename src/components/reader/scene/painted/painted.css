@@ -1,0 +1,255 @@
+/* 首页插画版的公用样式（season-scenes.md"插画版"）：显示条件、分层位置。各季自己的部分写在 PaintedSpring.astro、PaintedSummer.astro、PaintedAutumn.astro、PaintedWinter.astro。
+   尺寸以设计稿（1440×819）为准：左右两块各 400 宽、贴底，按 --w 等比缩放 */
+
+/* 显示条件只写这一处（stage.ts 的 PAINTED 与它一致）：--painted-display 给插画，--plain-display 给矢量画面。
+   四季的四种组合都有插画。--day-*、--night-* 给同一季里只在白天、夜里出现的层 */
+html {
+  --painted-display: none;
+  --painted-opacity: 0;
+  --plain-display: block;
+  --day-display: block;
+  --day-opacity: 1;
+  --night-display: none;
+  --night-opacity: 0;
+}
+html[data-theme="dark"] {
+  --day-display: none;
+  --day-opacity: 0;
+  --night-display: block;
+  --night-opacity: 1;
+}
+html:is([data-season="spring"], [data-season="summer"], [data-season="autumn"], [data-season="winter"]):not([data-ambience="off"]) {
+  --painted-display: block;
+  --painted-opacity: 1;
+  --plain-display: none;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --day-display: none;
+    --day-opacity: 0;
+    --night-display: block;
+    --night-opacity: 1;
+  }
+}
+[data-season-scene][data-page="home"][data-on] {
+  display: var(--plain-display);
+}
+
+[data-painted] {
+  --w: clamp(240px, 68vw, 390px);
+  --branch: 390 / 410; /* 窄屏那根枝条的宽高比 */
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: clip;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+
+  & div,
+  & i {
+    position: absolute;
+    background: no-repeat 0 0 / 100% 100%;
+  }
+  & [data-painted-sky] {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center bottom;
+    background-image: var(--wide);
+    transition: opacity 0.9s ease;
+  }
+  /* 名字是"天气-昼夜"：远景用 data-painted-sky，只在某种组合出现的层用 data-painted-when */
+  & :is([data-painted-sky$="day"], [data-painted-when$="day"]) {
+    display: var(--day-display);
+    opacity: var(--day-opacity);
+  }
+  & :is([data-painted-sky$="night"], [data-painted-when$="night"]) {
+    display: var(--night-display);
+    opacity: var(--night-opacity);
+  }
+  & :is([data-painted-resident], [data-painted-when]) {
+    inset: 0;
+  }
+  & [data-painted-still="weather"] {
+    background-position: center bottom;
+    background-size: cover;
+  }
+  /* 暖光 */
+  & [data-painted-lamp] {
+    display: var(--night-display);
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: 380px;
+    height: 380px;
+    translate: calc(var(--lamp-x, -400px) - 50%) calc(var(--lamp-y, -400px) - 50%);
+    opacity: var(--lamp-k, 0);
+    background: radial-gradient(closest-side, rgb(255 219 140 / 0.5), rgb(244 192 102 / 0.32) 30%, rgb(215 155 78 / 0.11) 65%, rgb(201 138 69 / 0));
+  }
+  /* 静态图里被灯照到的地方：叠一份原色的 */
+  & [data-painted-lit] {
+    display: none;
+    inset: 0;
+    mask-image: radial-gradient(circle 210px at var(--lamp-x, 0) var(--lamp-y, 0), rgb(0 0 0 / var(--lamp-k, 0)), rgb(0 0 0 / calc(var(--lamp-k, 0) * 0.6)) 40%, transparent);
+  }
+  & [data-painted-left],
+  & [data-painted-haze],
+  & [data-painted-still] {
+    display: none;
+  }
+  /* 图写在 --art 里、由这里取用：直接写成行内背景图，浏览器会在样式表生效前把四季的全下载一遍 */
+  & [data-painted-haze],
+  & [data-painted-still] {
+    inset: 0;
+    background-image: var(--art);
+  }
+  & [data-painted-right] {
+    right: 0;
+    bottom: 68px; /* 季节入口的高度 */
+    width: var(--w);
+    aspect-ratio: var(--branch);
+  }
+  & [data-painted-branch] {
+    inset: 0;
+  }
+  & canvas {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  &[data-live] canvas {
+    opacity: 1;
+  }
+}
+/* 换走的等淡完再收起，同一季里换天气时交叠着淡过去。画面就位后才启用（stage.ts 写 data-scene-moves）：
+   样式表晚到时，浏览器会把各季"从显示到收起"也当成一次过渡，于是都闪现一下，图也全下载了 */
+html[data-scene-moves] :is([data-painted], [data-painted-sky]) {
+  transition:
+    opacity 0.9s ease,
+    display 0.9s allow-discrete;
+}
+/* 换走时淡出，换来时淡入 */
+html[data-season="spring"] [data-painted="spring"],
+html[data-season="summer"] [data-painted="summer"],
+html[data-season="autumn"] [data-painted="autumn"],
+html[data-season="winter"] [data-painted="winter"] {
+  display: var(--painted-display);
+  opacity: var(--painted-opacity);
+}
+@starting-style {
+  html[data-season="spring"] [data-painted="spring"],
+  html[data-season="summer"] [data-painted="summer"],
+  html[data-season="autumn"] [data-painted="autumn"],
+  html[data-season="winter"] [data-painted="winter"] {
+    opacity: 0;
+  }
+}
+
+html[data-weather="clear"] :is([data-painted-sky^="rain"], [data-painted-when^="rain"]),
+html[data-weather="overcast"] :is([data-painted-sky^="clear"], [data-painted-when^="clear"]) {
+  display: none !important;
+  opacity: 0 !important;
+}
+/* 换昼夜时主题的扩散动画会截取此刻的画面，不能还在渐变 */
+html[data-theme-vt] :is([data-painted], [data-painted-sky]) {
+  transition: none !important;
+}
+/* 夜色与阴天：静态图与虚化的枝叶。--painted-filter 由各季给出 */
+[data-painted] > :is([data-painted-left], [data-painted-right]) :is([data-painted-haze], [data-painted-still]:not([data-painted-when] *)) {
+  filter: var(--painted-filter, none);
+}
+@media (max-aspect-ratio: 500 / 819) {
+  [data-painted] [data-painted-sky] {
+    background-image: var(--tall, var(--wide));
+  }
+}
+
+/* 矮窗口里远景贴着底边往上顶，山和雪地会到简介背后：在字下垫一层柔边的底色 */
+@media (min-width: 1280px) and (max-height: 800px) {
+  section[data-scene-avoid] {
+    position: relative;
+  }
+  section[data-scene-avoid]::before {
+    content: "";
+    display: var(--painted-display);
+    position: absolute;
+    inset: 120px -24px -20px;
+    z-index: -1;
+    border-radius: 48px;
+    background: light-dark(var(--bg), #151d2e);
+    opacity: var(--painted-veil-strength, 0.45);
+    filter: blur(24px);
+    pointer-events: none;
+  }
+}
+@media print {
+  [data-painted],
+  [data-painted-room],
+  section[data-scene-avoid]::before {
+    display: none !important;
+  }
+}
+
+/* 简介下方给枝条留的高度；枝条上缘是空的，少留一点 */
+[data-painted-room] {
+  display: var(--painted-display);
+  height: calc(clamp(240px, 68vw, 390px) * var(--painted-tall, 1.0513) - 24px);
+}
+
+@media (min-width: 1280px) {
+  [data-painted-room] {
+    display: none;
+  }
+  [data-painted] {
+    --w: min(48.84svh, (100vw - 640px) * 0.5634); /* 贴满视口高度，且不碰 640 宽的正文 */
+
+    & [data-painted-left],
+    & [data-painted-haze] {
+      display: block;
+    }
+    & [data-painted-left] {
+      left: 0;
+      bottom: 0;
+      width: var(--w);
+      aspect-ratio: 400 / 819;
+    }
+    & [data-painted-right] {
+      bottom: 0;
+      aspect-ratio: 400 / 819;
+    }
+  }
+}
+/* 静态图：没有 WebGL2 时 */
+[data-painted][data-still] [data-painted-still] {
+  display: block;
+}
+[data-painted][data-still] [data-painted-haze] {
+  display: none;
+}
+[data-painted][data-still] [data-painted-lit] {
+  display: var(--night-display);
+}
+@media (max-width: 1279.98px) {
+  [data-painted] [data-painted-right] > [data-painted-still] {
+    display: none !important; /* 手机只有居民那根枝条 */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-painted],
+  [data-painted] * {
+    transition: none !important;
+    animation: none !important;
+  }
+  [data-painted] [data-painted-haze] {
+    display: none !important;
+  }
+  [data-painted] [data-painted-still] {
+    display: block !important;
+  }
+  [data-painted] [data-painted-lit] {
+    display: var(--night-display);
+  }
+}

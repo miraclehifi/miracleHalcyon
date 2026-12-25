@@ -5,8 +5,10 @@ import {
   circleClipPath,
   currentScheme,
   readChoice,
+  switchScheme,
   THEME_LABELS,
 } from "../../../src/lib/reader/theme-toggle";
+import { AMBIENCE_EVENT, type AmbienceChange } from "../../../src/lib/reader/ambience";
 
 // matchMedia 替身：可切换系统配色 / 减少动效，并触发 change
 function mockMedia({ dark = false, reduced = false } = {}) {
@@ -135,5 +137,29 @@ describe("主题切换", () => {
     bindThemeToggle(button);
     button.click();
     expect([start.mock.calls.length, document.documentElement.dataset.theme, document.documentElement.dataset.themeVt]).toEqual([0, "dark", undefined]);
+  });
+
+  // [SC-SHELL-12] 页脚面板与顶栏按钮共用
+  it("switchScheme：传 null 回到跟随系统并清除存储；实际配色变化时才通知，按钮名称随之同步", () => {
+    const media = mockMedia({ dark: false });
+    const changes: AmbienceChange[] = [];
+    const record = (event: Event) => changes.push((event as CustomEvent<AmbienceChange>).detail);
+    document.addEventListener(AMBIENCE_EVENT, record);
+    const button = mountButton();
+    bindThemeToggle(button);
+    switchScheme("dark", button);
+    expect([button.getAttribute("aria-label"), localStorage.getItem("theme")]).toEqual(["主题：暗色", "dark"]);
+    switchScheme(null, button);
+    expect([button.getAttribute("aria-label"), document.documentElement.dataset.theme, localStorage.getItem("theme")]).toEqual(["主题：亮色", undefined, null]);
+    switchScheme("light", button); // 系统就是亮色，画面没有变化
+    expect(changes).toHaveLength(2);
+    switchScheme(null, button);
+    media.setDark(true);
+    document.removeEventListener(AMBIENCE_EVENT, record);
+    expect(changes).toEqual([
+      { dimension: "theme", from: "light", to: "dark" },
+      { dimension: "theme", from: "dark", to: "light" },
+      { dimension: "theme", from: "light", to: "dark" },
+    ]);
   });
 });
